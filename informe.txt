@@ -1,0 +1,142 @@
+# Disecciones de un hipercubo
+! Problema de Erdős 769   /   Ivaj · Preprint con asistencia de IA   /   27 de diciembre de 2026
+Se divide [0,1)^{d} en k hipercubos de lados positivos, paralelos a los ejes. El umbral c(d) es el menor entero a partir del cual todos los recuentos se realizan. Si h(d) es el mayor recuento imposible, entonces c(d) = h(d) + 1.
+## Resultado general propuesto
+> c(d) ≥ ⌈3^{d} / 18⌉     para todo d ≥ 3.
+La prueba de las páginas 2 a 4 no requiere un programa. Demuestra algo más preciso. Si al menos una longitud de lado difiere de todas las potencias 2^{−j} con j entero no negativo, se necesitan al menos 3^{d} / 18 piezas. La construcción de colocar un cubo de lado 2 en uno de lado 3 y rellenar con unidades usa 3^{d} − 2^{d} + 1 piezas. El mínimo bajo esta condición geométrica tiene por tanto orden 3^{d}. La tasa de crecimiento de c(d) sigue sin determinarse.
+## Dimensión tres
+> c(3) ≤ 48. Una disección en 47 exigiría al menos cuatro longitudes.
+Se clasifican, por cálculo exacto, todos los recuentos hasta 47 cuando se permiten como máximo tres longitudes distintas. La reducción a una lista finita se demuestra para lados reales. No se presupone una rejilla, ni se impone que los cortes sean de guillotina. Las páginas 5 y 6 explican el alcance de esta restricción y el conflicto entre fuentes.
+## Dimensión cuatro
+> 52 ≤ c(4) ≤ 689.
+Se propone excluir 51 mediante congruencias y una verificación finita (páginas 7 a 9). La cota superior es de Josepho. Se han vuelto a comprobar sus quince disecciones por cobertura de celdas. La mayor tiene 703 piezas y da el umbral 689.
+! Estado de la nota
+Se incluyen las pruebas y los datos. La prueba escrita y el código se han elaborado y revisado con IA. No hay arbitraje humano ni formalización en Lean. Las búsquedas bibliográficas de la página 10 no certifican prioridad. La refutación formal previa de c(d) ≫ d^{d} es compatible con los resultados de esta nota.
+---
+# 1   El área que queda en el plano
+! Lema principal   /   Se permiten lados reales y secciones desconectadas
+En una disección de un cuadrado de lado entero, llamemos activos a los cuadrados de lado no entero. Sean A el área de su unión, N su número y m la menor longitud activa. A es entero porque se han eliminado cuadrados de lado entero. En casi toda recta horizontal o vertical la longitud total activa L también es entera. Se omiten las rectas que pasan por bordes. Toda recta con L positiva corta al menos dos cuadrados activos.
+> Si 0 < A < 9, entonces m ≤ 1/2   o   9m² ≤ A.
+Supongamos lo contrario. Cada longitud activa es mayor que 1/2 y que √A / 3. Entonces N ≤ 8 y toda longitud positiva L es al menos 2. Al integrar en la dirección perpendicular se ve que cada proyección tiene medida a lo sumo A/2. Una recta con longitud L obliga a que la proyección en su propia dirección mida al menos L. En particular 4 ≤ A ≤ 8 y L ∈ {2,3,4}.
+## Las rectas con dos o tres unidades
+Si L = 4 en alguna recta genérica, entonces A = 8 y casi toda perpendicular activa tiene longitud 2. En tal caso trabajamos sólo con esa familia de perpendiculares. En las rectas con L = 2 hay dos cuadrados, ya que tres tendrían longitud mayor que √A ≥ 2. Si L = 3, entonces A ≥ 6 y caben a lo sumo tres, pues 4√6 / 3 > 3.
+Supongamos que en una dirección el número de cuadrados cortados coincide casi siempre con L. Al integrar resulta Σs = A, donde s recorre los lados activos. De aquí
+= Σ(s − 1)² = N − A,       N < 3√A.
+En una recta con dos cuadrados de suma 2, cada lado dista de 1 menos de 1/3. En una recta con tres de suma 3, dista menos de 2(1 − √6 / 3) < 3/8. Elegimos la dirección anterior, sin rectas de longitud 4. Si N ≤ 7, la suma de cuadrados es menor que 63/64. Si N = 8, entonces A > 64/9 y por tanto A = 8. En ambos casos N − A = 0, imposible con lados activos.
+! Resta el único fallo posible de esa igualdad
+Podemos suponer que no hay rectas genéricas de longitud 4 y que una de longitud 3 corta sólo dos cuadrados. El mayor tiene lado a ≥ 3/2.
+---
+# 2   El cuadrado de lado grande
+Toda recta genérica por ese cuadrado lleva longitud activa 3. La longitud 2 no deja sitio a otro lado mayor que 1/2. Tampoco caben dos acompañantes en longitud 3, pues A ≥ 6 y 3/2 + 2√6 / 3 > 3. Por tanto cada recta tiene un solo acompañante de lado b = 3 − a.
+## Separar las dos direcciones
+Si a = b = 3/2, toda recta que corte uno de esos cuadrados corta dos de ellos. La unión de los cuadrados de lado 3/2 tiene ambas proyecciones de medida al menos 3 y en cada recta activa de esa unión hay longitud 3. Su área es al menos 9, una contradicción.
+Si a > b, hace falta cubrir casi toda la proyección de longitud a con los acompañantes de cada dirección. Los dos grupos son disjuntos, ya que un cuadrado que coincidiera en ambas proyecciones con el de lado a lo solaparía interiormente.
+* Si a > 2b hacen falta al menos tres acompañantes en cada dirección. Entonces A ≥ a² + 6b² > 10b² > A.
+* Si b < a ≤ 2b hacen falta dos en cada dirección. Como a + b = 3, se tiene b ≥ 1 y, por ser activo, b > 1. Por tanto A ≥ (3 − b)² + 4b² > 8, pues la expresión es creciente para b ≥ 1.
+Esto termina el lema de la página anterior.
+## Dos estimaciones para áreas pequeñas
+Pongamos p = d − 2 > 0. Si A = 1 o 2, en una dirección todas las rectas activas tienen longitud 1, salvo excepciones de medida cero. En efecto, una recta de longitud 2 obliga a que la proyección mida al menos 2 y agota toda el área disponible en las perpendiculares. Así Σs ≥ 2A y, por Cauchy, N ≥ 4A. La convexidad de u ↦ u^{−p/2} da
+= Σ s^{−p} ≥ N (N/A)^{p/2} ≥ 4 · 2^{p}.
+Si A = 3, hay una recta genérica de longitud 1, ya que de otro modo cada longitud positiva sería al menos 2 y el área sería al menos 4. En esa recta la suma de los lados activos es 1 y hay al menos dos. Por convexidad, Σs^{−p} ≥ 2 · 2^{p}.
+## La proyección usada en las pruebas
+Si U es una unión finita de cajas de volumen total R^{d}, para cada p existe una proyección sobre p ejes de medida ≥ R^{p}. En efecto, sea X uniforme en U. La entropía diferencial de X es d log R. Para un subconjunto S de p coordenadas, la entropía de X_{S} no supera el logaritmo de la medida proyectada. Por la regla de la cadena y porque condicionar reduce la entropía, es al menos la suma sobre i de S de h(X_{i} | X_{1},…,X_{i−1}). La media de esas sumas es p log R. Esto prueba el caso requerido de la desigualdad de Bollobás y Thomason. Las densidades marginales aquí son escalonadas con soporte acotado.
+---
+# 3   Una cota exponencial
+! De las secciones a la disección completa
+Escalamos por 2^{j}, j = 0,1,2,… y mantenemos sólo los cubos de lado no entero en esa escala. Sea U su unión y R = vol(U)^{1/d}, en las nuevas unidades. Al pasar al siguiente j, R crece a lo sumo por un factor 2. Si algún lado original no es 2^{−i}, hay una escala en que está activo con lado al menos 3/2. Para una fracción diádica reducida con numerador impar ≥ 3 se toma la escala inmediatamente anterior a que se haga entera. En los demás casos el lado sigue activo. En esa escala R es al menos el lado de dicha pieza.
+Para 3 ≤ d ≤ 7 la clausura de cada pieza propia contiene como máximo una esquina. Así 2^{d} − 1 es imposible y c(d) ≥ 2^{d} ≥ ⌈3^{d}/18⌉. Supongamos d ≥ 8. Sean p = d − 2, x = p/2, α = x/(x + 1) y K = (101/200) 3^{p}. Partiendo de R ≤ 1, elegimos el primer j con R ≥ (3/2)√α. Así
+= (3/2)√α ≤ R < 3√α.
+Por la desigualdad de proyecciones de Bollobás y Thomason, alguna proyección de U sobre p coordenadas tiene medida al menos R^{p}. Al fijar esas p coordenadas se obtiene una disección plana del cuadrado de lado 2^{j}. En cada sección activa genérica usaremos el peso
+= w(s) = β s²/R² + (1 − β)(R/s)^{p}/K .
+Cada pieza activa se ve sobre una proyección de medida s^{p}. Si Σw ≥ 1 en cada sección activa genérica y k' es el número de cubos activos, al integrar resulta R^{p} ≤ β R^{p} + (1 − β) R^{p} k'/K. Bastará por tanto demostrar esa desigualdad para algún β fijo en (0,1).
+## Verificación de los pesos
+Si R² ≤ 117/40, tomamos β = 117/160. El primer término suma al menos A/4. Para A = 1, 2 el segundo suma al menos (800/101)(1 − β)α^{x} > 3/4, y para A = 3 al menos la mitad, por la página 3 y α^{x} > 1/e > 4/11. Para A ≥ 4 ya basta el primero.
+Si R² > 117/40, tomamos β = α. Basta el primer término si A ≥ R²/α. Si no, A < 9. Cuando 9m² ≤ A, la suma domina αu + (1 − α)u^{−x} ≥ 1, con u = A/R², pues (R/m)^{p} ≥ 3^{p}u^{−x} y la media aritmética ponderada domina la geométrica. Si m ≤ 1/2 basta el segundo término, al menos (200/101)(13/10)^{x}/(1 + x) ≥ 1. Para x ≥ 3, Bernoulli da (13/10)^{x} ≥ 1,69[1 + 0,3(x − 2)] ≥ 0,507(1 + x).
+Todo recuento menor que K sólo usa lados 2^{−i}. Al multiplicar la identidad de volúmenes por una potencia de 2^{d}, se obtiene k ≡ 1 módulo 2^{d} − 1. Los dos enteros que flanquean 3^{d}/18 son consecutivos y menores que K, pues K − 3^{d}/18 = 3^{p}/200 > 1 para d ≥ 8. Al menos uno es imposible. El umbral supera a ese entero, luego es como mínimo ⌈3^{d}/18⌉.
+---
+# 4   Qué se sabe en dimensión tres
+! El problema de las 47 piezas
+Prather, sección 4, y MathWorld presentan h(3) = 47 como un hecho. La introducción de Connor y Marmorino dice expresamente que falta una prueba de la imposibilidad de 47. La segunda nota de Hickerson en la OEIS transcribe la nota editorial de 1947. Ésta atribuye a Scott construcciones que cubren todos los números superiores a 54. No da una exclusión de 47. La construcción posterior de 54 cierra la cota superior 48. En las fuentes consultadas no encontré la prueba geométrica general de la exclusión.
+## Las siete construcciones
+Una subdivisión binaria suma siete. Basta dar un ejemplo en cada clase. La siguiente tabla da las piezas de lado mayor que uno, salvo para la clase trivial. Se rellenan con unidades los huecos. Las coordenadas exactas se generan en verificar.py.
+| Residuo;Piezas;Lado exterior;Cubos grandes
+| 0;49;6;4 de lado 3 y 9 de lado 2
+| 1;1;1;El cubo entero
+| 2;51;6;5 de lado 3 y 5 de lado 2
+| 3;38;4;1 de lado 3
+| 4;39;6;6 de lado 3 y 3 de lado 2
+| 5;54;8;6 de lado 4, 2 de lado 3 y 4 de lado 2
+| 6;20;3;1 de lado 2
+El recuento 54 usa cuatro cubos de lado 2. El texto de Prather imprime ocho en una fórmula, una errata que se detecta por volumen y por recuento. El criterio general para bases k_{r} módulo M es c ≤ 1 + máx(k_{r} − M).
+## Resultado restringido
+Con a lo sumo tres longitudes distintas, la lista completa de recuentos hasta 47 es
+> 1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46.
+Para realizarlos se parte de 1, 20, 38 o 39. En los tres primeros se subdivide cada vez una pieza mayor. Para pasar de 39 a 46 se subdivide una de lado 2. El código comprueba la cobertura y las longitudes. La exclusión de los demás casos se expone a continuación.
+---
+# 5   Por qué basta una búsqueda finita
+! El argumento de los caminos funciona en toda dimensión d ≥ 2
+En cada eje se hace un grafo con los valores de coordenadas de las caras perpendiculares. Cada cubo da una arista orientada de su coordenada inicial a la final. Cada arista pertenece a un camino de 0 a 1 siguiendo una recta genérica por su interior. Con r longitudes distintas, el vector de recuentos de un camino da una ecuación lineal entera sobre esas longitudes, con término independiente 1.
+Esas filas, reunidas sobre los ejes, tienen rango r. Si un vector u está en el núcleo, la suma de sus entradas a lo largo de un camino hasta cualquier vértice define un potencial en ese eje. Es independiente del camino, pues se puede añadir la misma continuación hasta 1. Los potenciales en 0 y 1 valen cero. El producto de los incrementos de dos potenciales y de las longitudes ordinarias en los demás ejes es aditivo por telescopado en la rejilla de todas las caras. En el cubo completo da cero, pero sumando por piezas da Σ u_{i}² s_{i}^{d−2}, con el índice de la longitud de cada pieza. Por tanto u = 0. Las longitudes son racionales, y las coordenadas también, por sumas a lo largo de caminos.
+## Acotar las filas para k ≤ 47
+Sean a > b > c en la escala unidad. Para dos longitudes se omite c. Por volumen 1/a < 4. Si 1/a no es entero, toda recta genérica atraviesa una pieza menor y por proyección 46b² ≥ 1. Si 1/a = q, entonces q es 2 o 3. Con n piezas mayores, n ≤ q³ − 1 y b³ ≥ (1 − n/q³)/(47 − n) ≥ 1/567. Por tanto los coeficientes máximos de una fila son 3, 8 y 45. La media del número de piezas en una recta paralela a un eje es Σs² ≤ 47^{1/3} < 4, así que hay una fila de longitud 2 o 3 que se completa a una base.
+perfiles.cpp toma el producto vectorial de dos diferencias de filas para hallar las proporciones, o un vector perpendicular con dos tamaños. Se prueban las multiplicidades enteras compatibles con el volumen. A escala entera Q, el número de lados ≥ s es como máximo ⌊Q/s⌋³, por los puntos de una retícula de paso s en el cubo semiabierto, desplazada para minimizar su número. Algún lado divide Q. Si ninguno lo hiciera, se elegiría una frecuencia 1/s en un eje distinto por lado. Al integrar el producto de las exponenciales con factor 2πi, cada pieza daría cero pero el cubo completo no.
+## Filtros de secciones
+Quedan 426 perfiles de dos o tres longitudes. En cada paso de dimensión h+1 a h, la media de los recuentos por sección es (n_{i}s_{i}/Q) y debe pertenecer a la envolvente convexa de los perfiles permitidos. Se comprueba de 2 a 1 y de 3 a 2. Bastan dos coordenadas, pues la tercera viene fijada por el volumen. Quedan 87 perfiles. Para 47 quedan Q = 6, 7, 9 y 12.
+Se prueba cada perfil de sección plana colocando el siguiente cuadrado en la primera posición libre de la fila más baja. Toda solución entera debe hacerlo. Al apilar secciones, cada inicio de lado s permanece s capas consecutivas. Se conservan todos los historiales posibles de inicios sin exigir que coincidan sus posiciones. Esta relajación conserva 37 perfiles y ninguno de 47. El caso de una longitud sólo aporta cubos perfectos.
+---
+# 6   El criterio modular en dimensión cuatro
+! Herramienta de Cinna Davis [8] y forma integrada
+Tomamos una representación entera de lado exterior Q con máximo común divisor de todos los lados y Q igual a 1. La página anterior justifica su existencia. Para T divisor de Q son activos los lados s que no son múltiplos de T. Escribamos δ(t) para la distancia a un entero. Davis prueba que, en un rectángulo de lados enteros teselado por cuadrados con al menos un lado no entero, la suma de esas distancias es al menos 2.
+## Resumen verificable del lema plano
+Para cada lado no entero escribimos s = n + σδ con σ = ±1. Marcamos en la circunferencia de perímetro uno el arco corto desde la coordenada inicial de cada intervalo hasta la final, en sentido σ. En caso de empate se usa el mismo signo en ambos ejes. Sean X e Y los indicadores de que dos puntos de corte genéricos u y v están en estos arcos. El incremento de la parte fraccionaria de la coordenada menos el corte vale σ(δ − X) o σ(δ − Y). Por aditividad de productos de incrementos en las dos direcciones,
+= M(u,v) = ΣXY = ΣδX + ΣδY − E,       E = Σδ² > 0.
+Sustituyendo uno de los incrementos por la longitud ordinaria obtenemos ΣσsX = Σσsδ = ΣσsY. Si Σδ < 2, en cada dirección hay un corte cubierto a lo sumo una vez. No pueden estar ambos descubiertos por la identidad de M, ni sólo uno por la identidad con signo. Están ambos cubiertos una vez por cuadrados i, j del mismo lado y distancia b. Así M en ese par de cortes es 2b − E, entero no negativo menor que 1. Vale cero y E = 2b.
+Por separación de variables, para todos los cortes M(u,v) = X_{j}(u) + Y_{i}(v). Si algún arco tuviera longitud mayor que b, sus dos arcos permitirían escoger cortes fuera de los indicados a la derecha y dentro de ambos del cuadrado en cuestión. Luego toda δ ≤ b y E ≤ bΣδ < 2b, contradicción.
+## Promediar antes de aplicar Cauchy
+Escalamos por h/T para h coprimo con T. Las piezas activas no cambian. Sea w(s) el promedio de δ(hs/T) sobre tales residuos. Para la unión activa de volumen V > 0, elegimos una proyección sobre dos ejes de área al menos √V, como en la página 4. Integramos en las secciones complementarias y después aplicamos Cauchy.
+> 2√V ≤ Σ w(s)s²,        4 ≤ Σ w(s)².
+En igualdad en la segunda, s² debe ser proporcional a w(s) sobre los activos. Todas las estimaciones posteriores usan este criterio o su versión por sección. Las identidades se aplican sólo fuera de los bordes, que no afectan a las integrales.
+---
+# 7   Excluir 51 si Q tiene divisor impar
+Para un primo impar p que divide Q, el promedio de los activos es (p + 1)/(4p). Una sección plana activa contiene al menos 8p/(p + 1) cuadrados activos por el lema de Davis. Para p ≥ 5 son al menos ocho. Sólo hay que descartar siete si p = 5,7. Para 5, si x de ellos son ±1, las áreas módulo 5 exigen 2x − 7 ≡ 0, mientras los multiplicadores 1 y 2 exigen 3 ≤ x ≤ 4. Para 7 los tres multiplicadores 1, 2, 3 deben alcanzar la media exacta. La matriz de distancias, multiplicada por 7, tiene filas (1,2,3), (2,3,1), (3,1,2). Sus ecuaciones exigen los tres recuentos iguales, imposible. Al integrar, Σs² ≥ 8√V y por Cauchy hay al menos 64 piezas activas.
+## El caso p = 3
+El número plano de activos es múltiplo de 3 por área y al menos seis. Para seis, por integridad de las coordenadas antes de dividir por 3, agrupamos los arcos de la página 7 en los tres tercios horizontales y verticales. Sean r y c los recuentos de cada tercio. El número de cuadrados en una casilla es (r + c − 2)/3. Los triples ordenados de cada margen son (0,0,6), (0,3,3), (1,1,4) o (2,2,2), por integridad. Un cero obliga al otro margen a ser (2,2,2) y a que la suma con signo de cada pareja sea cero. Esto exigiría lados iguales con residuos opuestos módulo 3. Sólo quedan dos márgenes (1,1,4).
+Las casillas 1 × 1 están vacías, las de márgenes 1 y 4 contienen una pieza y la de márgenes 4 y 4 contiene dos. Los cuatro cuadrados de las líneas simples tienen el mismo lado L y signo por la identidad con signo. Los otros dos tienen suma con signo igual al opuesto de uno de esos cuatro. Dividiendo por L, sus lados x,y satisfacen x+y=1 o |x−y|=1. En ambos casos
+= (Σs²)(Σs^{−2}) = (4 + x² + y²)(4 + x^{−2} + y^{−2}) > 45.
+En el primer caso el producto es al menos 54. En el segundo, con t = xy, basta 8t³ − 21t² + 12t + 5 > 0. Para 0 < t ≤ 1 es al menos 5 − t. Para t ≥ 1 vale (t − 3/2)²(8t + 3) + 3t − 7/4. Para nueve o más activos basta Cauchy. En cada sección activa la semisuma de Σs²/√V y √V Σs^{−2}/45 supera uno. Al integrar se obtiene (1 + n/45)/2 > 1, donde n es el número total de activos. Por volumen módulo 3, n = 48 o 51 si k = 51.
+## Últimos residuos
+Si 9 divide Q, la suma de pesos cuadrados es a lo sumo 48(7/27)² + 3/9 < 4. Si Q = 3 cabe como máximo un lado 2 y hacen falta al menos 66 piezas. Queda Q = 3 · 2^{a}, a ≥ 1. Sean x,v las cantidades de impares respectivamente coprimos con 3 y múltiplos de 3. Por volumen y el criterio con T = 2, x+v es 16, 32 o 48. Si es 16 todos esos lados son iguales por igualdad en Cauchy. Para T = 6 se exige 4 ≤ n/9 − x/12 + v/4, luego x+v ≤ 4(n−36)/3 + 4v ≤ 28. Así x+v = 16 y, al ser iguales los impares y v ≤ 3, x = 16, v = 0. Si n = 48, hay igualdad y la proporcionalidad forzaría razón 2 entre cuadrados enteros positivos, imposible. Con n = 51 y 12 divisor de Q, sea y el número de lados pares no divisibles por 4. T = 4 exige y ≥ 12 y T = 12 exige 1 + y/36 + (35−y)/9 ≥ 4, incompatible. En Q = 6, los lados posibles son 1,2,4,5. A lo sumo uno supera 3 y la ecuación de volumen falla.
+---
+# 8   Excluir 51 si Q es potencia de dos
+Si todos los lados son potencias de dos, por volumen k ≡ 1 módulo 15, lo cual descarta 51. Sea A el mayor lado que no lo es. Escogemos la potencia de dos entera t tal que 3t ≤ A < 6t. En particular Q es múltiplo de 4t y A no lo es de 2t. Al promediar en una potencia de dos T, el peso es 1/2 para los múltiplos impares de T/2 y 1/4 para los demás activos, por simetría de las fracciones impares con denominador reducido ≥ 4.
+## Primera escala
+Los activos para 4t tienen volumen j(4t)^{4}, con j entero positivo. Fuera quedan potencias de dos de lado ≥ 4t, y su recuento es congruente con 1 − j módulo 15. Queda un presupuesto B = 51 − [(1 − j) mod 15], tomando el residuo no negativo. Los m activos que se vuelven inactivos para 2t tienen lado 2t. Los demás tienen volumen r(2t)^{4}, donde r = 16j − m.
+Se cumple r ≥ 12. Si A ≥ 4t basta el volumen de esa pieza. Si A < 4t, cada recta que la atraviesa tiene longitud activa para 2t de al menos 4t. Al contar las cuatro familias de rectas por la pieza, las partes adicionales en direcciones distintas son disjuntas salvo bordes. El volumen es al menos A^{4} + 4(4t−A)A³ ≥ 189t^{4}, por monotonía en [3t,4t]. Así 16r ≥ 189 y r es entero. El criterio de la página 7 para 4t y Cauchy en el segundo grupo dan
+= 32√j ≤ 2m + √[r(B − m)].
+Esto obliga a m ≥ 1 y (32 − 4√51)√j ≤ 102. Por tanto j < 1156. Con estos límites y 1 ≤ m ≤ B quedan exactamente 287 parejas.
+## Segunda escala
+Entre los activos para 2t, sean l, a, b las cantidades de lados t, 3t y 5t. El resto, activo para t, usa a lo sumo n = B − m − l − a − b piezas y tiene volumen wt^{4}, donde w = 16r − l − 81a − 625b. Si w > 0 son necesarias al menos 16 por el criterio de la página 7. Aplicándolo ahora a 2t y usando Cauchy sobre ese resto, es necesario
+= 32√r ≤ 2(l + 9a + 25b) + √(nw).
+Se recorren todas las ternas no negativas con n,w ≥ 0. Ninguna pasa ambas pruebas. La función dyadic de verificar.py usa sólo enteros. Compara u + √v con √z comprobando z − v − u² ≤ 0 o, en caso contrario, 4u²v ≥ (z − v − u²)². No se restringe t ni se enumeran posiciones de cubos.
+> Con la página 8 se excluyen todas las representaciones enteras de 51.
+---
+# 9   Procedencia y reproducción
+! Las referencias en azul se abren al pulsarlas
+@ [1] Erdős Problem a Day, enunciado y contribuciones|https://erdosproblemaday.com/problem/769
+@ [2] Formal Conjectures, archivo 769 y formulación exacta|https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean
+@ [3] Hudelson (1998), Dissecting d-Cubes into Smaller d-Cubes|https://doi.org/10.1006/jcta.1997.2837
+@ [4] Connor y Marmorino (2018), Decomposing cubes into smaller cubes|https://doi.org/10.1007/s00022-018-0424-4
+@ [5] Prather (2019), Hypercubic Self-Tilings, §§ 4 y 7, tabla 2|https://arxiv.org/pdf/1910.06206
+@ [6] Hickerson, nota del 10 de noviembre de 2007 sobre A014544|https://oeis.org/A014544/a014544.txt
+@ [7] Josepho (21/12/2026), c(4) ≤ 689, informe y certificados|https://erdosproblemaday.com/submission/6ag3es
+@ [8] Cinna Davis y OpenAI Codex, Distance to the nearest integer in a cubical dissection|https://itsdavis.com/solved-conjectures/docs/research-results/erdos-769-cube-dissection/nearest-integer/
+@ [9] Ficha de resultados, referencias y anuncios de cotas adicionales|https://erdosproblems.ai/wiki/problems/discrete_geometry/E0769
+@ [10] MathWorld, Hadwiger Problem|https://mathworld.wolfram.com/HadwigerProblem.html
+@ [11] Josepho, desglose de las quince clases y método de búsqueda|https://github.com/josepho-erdos/erdos-769-c4/blob/main/WRITEUP.md
+@ [12] Prueba de Star Fleet Math en Lean para la pregunta asintótica refutada|https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-769/Research/Solution.lean
+## Cómo comparar las cotas
+Hudelson da O((2d)^{d−1}) y c(d) < 6^{d} bajo la condición de coprimalidad de 2^{d} − 1 y 3^{d} − 1. Connor y Marmorino demuestran c(d) ≥ 2^{d+1} − 1 para d ≥ 3. La ficha [9] comenta también trabajos y anuncios más recientes, entre ellos una cota inferior de orden d·2^{d} anunciada por Samuel Korsky para dimensiones pares grandes. La base 3 que se propone aquí mejora asintóticamente esas cotas inferiores. Se consultaron el resumen de [3], el resumen y la introducción de [4], el texto de [5] y las referencias enlazadas. No se ha revisado exhaustivamente la literatura ni se ha recompilado [12].
+En cuatro dimensiones, Prather pasa de h(4) ≤ 808 a h(4) ≤ 733. Josepho usa cortes de guillotina y particiones planas en cinco rectángulos para buscar ejemplos. Esa restricción no interviene en la comprobación geométrica ni en las exclusiones de esta nota.
+## Reproducción local
+El paquete incluye perfiles.cpp, verificar.py, bloques4.json y la salida de referencia. Se compila con C++17 y se ejecuta con Python 3 sin bibliotecas externas. El fichero de bloques recodifica los datos geométricos de Josepho omitiendo unidades y agrupando cubos contiguos. El programa restaura cada unidad y comprueba límites y cobertura. Se rechazan tres mutaciones deliberadas.
+! La parte general es una prueba escrita. Los cálculos finitos son certificados revisables, sin verificación formal de que el código implemente las reducciones matemáticas.

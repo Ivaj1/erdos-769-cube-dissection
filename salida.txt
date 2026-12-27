@@ -1,0 +1,10 @@
+Scalar controls and small-prime cases OK
+4D, modulus 3: possible row and column patterns [((1, 1, 4), (1, 1, 4))]
+4D, odd divisors: exclusions for 51 checked
+4D power-of-two board, K <= 51 first filter 287 final survivors 0
+3D after hulls: 87 after stacking: 37
+3D k <= 47 with <= 3 side lengths: [1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46]
+3D at 47, after hulls: [6, 7, 9, 12]
+3D constructive controls: [1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46]
+3D bases mod 7: [49, 1, 51, 38, 39, 54, 20] cutoff <= 48
+4D Josepho: [435, 1, 497, 693, 499, 320, 66, 502, 653, 534, 370, 131, 447, 703, 584] cutoff <= 689 mutations rejected
