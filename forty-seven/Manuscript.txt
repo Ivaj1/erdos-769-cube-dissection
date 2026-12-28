@@ -1,0 +1,198 @@
+# Can a cube be cut into 47 cubes?
+! Erdős 769   /   Ivaj   /   Computer-assisted partial result   /   28 December 2026
+> **Restricted exclusion, computer-assisted.** Any axis-parallel dissection of a cube into exactly 47 cubes must have at least six distinct side lengths. Its primitive integer outer side Q must satisfy 16 ≤ Q ≤ 407,347,200.
+Allow arbitrary positive real side lengths and disjoint interiors. The parent cube is the unit cube. Assign boundaries by the half-open convention. A length means a distinct inner side, and r counts those lengths. A primitive profile records the least positive integer Q that makes the sides integral after scaling, their decreasing integer values and their multiplicities.
+## What is proved here
+**Uniform reduction.** A suitably chosen planar section introduces at most thirteen squares of previously unselected lengths. All its directed coordinate paths encounter at most six such squares. This gives
+= Q ≤ 3 · 6^{r−1}.
+A separate graph argument bounds Q in terms of the number of pieces alone. Both reductions work for arbitrary r. A weighted determinant argument and the small catalogs narrow the first outstanding case to **16 ≤ Q ≤ 1,620 when r = 6**. The unrestricted scale bound is still large.
+**Finite checks.** Sections and directed paths generate a complete superset of profiles for r ≤ 5. Layer and interval tests reject every one of them. A separate bounded calculation treats r ≥ 6 and Q ≤ 15. No geometric inference is drawn from the absence of examples outside a proved search domain.
+**Constructive search.** A separate exact closure of recursively joined boxes, allowing full cuts and five-block pinwheels, also misses 47 at every scale. It recovers 45, 46 and the other familiar attainable counts below 47.
+## What 47 would decide
+Write c(3) for the least integer from which every count occurs. Splitting any cube into eight equal cubes adds seven. The witnesses on page 11 establish that all counts from 48 occur, as do 45 and 46. An unrestricted exclusion at 47 would therefore prove c(3) = 48. A construction at 47 would prove c(3) ≤ 45. Equality at 45 would then require excluding 44.
+> **Open in this note.** For six or more lengths within the stated bounds, outside the two recursive families, we have no general exclusion or construction. The real-geometric arguments are written proofs. Separate programs check the finite calculations.
+---
+# 1   A section with few new squares
+! All lengths on this page are in units of the original cube.
+## Real lengths and coordinates
+Take the rational vector space spanned by 1, all sides and all face coordinates. For any rational-linear f on this finite-dimensional space with f(1) = 0, assign a box of dimensions a, b, c the weight f(a) f(b) c. Subdivision along the common grid of face planes preserves the total by additivity in each argument. Writing n(s) for the number of cubes of side s gives
+= 0 = ∑ n(s) s f(s)^{2}.
+Every side is positive, so each f(s) vanishes. A basis extending 1 and any irrational side would give a contradicting functional. Thus every side is rational. A generic coordinate line through a tile gives each of its endpoints on that axis as a prefix sum of sides. This proves integrality of all coordinates on the primitive grid. In particular gcd(Q, s₁, …, s_{r}) = 1 for the scaled sides s_{i}. The same prefix argument applies to a planar section on its own grid.
+## The selection lemma
+Suppose some distinct lengths have been selected. Call all other lengths fresh, and let U be the union of the N cubes of fresh lengths. Assume N > 0. Let P be the largest of the three measures of the projections of U onto single coordinate axes. Choose a maximizing axis. Its transverse sections meeting U occupy a set of parameters of measure P.
+For a generic such section, let x_{i} be its distinct fresh lengths, m_{i} the corresponding square counts, and put
+= M = ∑ m_{i},      A = ∑ m_{i} x_{i}^{2},      W = ∑ m_{i} / x_{i}.
+Integrating W over the parameter gives N, since a cube of side x contributes 1/x throughout an interval of length x. The integrand is piecewise constant. There is a nonempty generic section with PW ≤ N. Its fresh part lies in the product of the other two projection sets. Thus A ≤ P^{2}. Hölder's inequality gives
+= M^{3} ≤ A W^{2} ≤ N^{2} ≤ 47^{2},      hence M ≤ 13.
+If j lengths were already selected, N ≤ T = 47 − j. We may use this weaker bound before knowing any multiplicities. Only the lengths appearing as fresh in this one section are now added. Repeating the selection strictly increases j until all lengths have been found.
+> A section may run through a completely general dissection. The argument does not require the existence of an internal cutting plane.
+**After the first step.** The first section tiles the whole square by proper squares. Each corner requires a different tile, so at least four cubes have lengths selected in this step. At every later step one may use T = 43. The enumerator uses 47 − j, while the sharper bound 43 will be useful for the analysis of six lengths.
+---
+# 2   Directed paths and short equations
+! The distinction between a straight line and a path is essential.
+## Spanning after projection
+For each of the two axes of the chosen square section, make a directed graph. Its vertices are the distinct endpoint coordinates, identified even at different transverse locations. A square contributes an edge from its lower to its upper endpoint, labelled by its length. A generic straight line through the square puts this edge on a complete path from 0 to 1.
+Pool **all** complete directed paths of both graphs. Suppose a vector u on the lengths present in the section has zero scalar product with every count row. The sum of edge weights u along a path to any vertex is well-defined, since any two prefixes have a common continuation to 1. This gives two vertex potentials with zero values at 0 and 1.
+The product of the two potential increments on a rectangle is additive under subdivision. Summing over the section gives ∑ m(s) u(s)^{2} = 0, with all square counts m(s) positive. Hence u = 0. Extending an annihilator by zero on old columns shows that the projected rows on the ℓ fresh lengths span all ℓ columns. A path may change transverse locations at a shared endpoint. Straight lines alone need not span. Each path belongs to a single axis, and its successive edges have strictly increasing endpoint coordinates.
+## Quantitative bounds
+On any path let v count fresh labels, h = ∑ v_{i}, and b = ∑ v_{i} x_{i}. Fresh intervals on the path have disjoint interiors and lie in a projection of U. Thus b ≤ P, and no edge repeats, so v_{i} ≤ m_{i}. Cauchy gives
+= h^{2} ≤ b ∑ v_{i} / x_{i} ≤ PW ≤ T,      hence h ≤ 6.
+There is a nonzero row with h ≤ 3. Let L be the larger axial projection measure of the fresh squares in this section. Then L ≥ √A. Integrating counts on parallel lines parametrized by this projection gives mean ∑ m_{i} x_{i} / L ≤ √M < 4 on active lines. Use such a row and extend it to a basis.
+## A bound for r lengths
+With q the primitive scale of the selected lengths, initially 1, the ℓ rows give V(qx) = β with positive integer right sides after subtracting old lengths. Cramer's rule makes the new scale divide q |det V|. Hadamard gives |det V| ≤ 3 · 6^{ℓ−1}. Multiplying over all batches proves Q ≤ 3 · 6^{r−1}. No assertion about a divisor of a three-length profile is used.
+## A weighted determinant
+Scale column i by √(x_{i}/(P m_{i})). Each row now has squared norm ∑ v_{i}^{2} x_{i}/(P m_{i}) ≤ ∑ v_{i} x_{i}/P ≤ 1. Thus
+= |det V|^{2} ≤ ∏ (P m_{i}/x_{i}) ≤ (PW/ℓ)^{ℓ} ≤ (T/ℓ)^{ℓ}.
+The last two inequalities use arithmetic–geometric mean and PW ≤ T. The integer extension factor is bounded by the floor of the smaller of 3 · 6^{ℓ−1} and (T/ℓ)^{ℓ/2}. Denote this bound by D(T,ℓ).
+---
+# 3   A bound independent of r
+! For this separate argument, select every length already integral on the current grid.
+Start with q = 1. Call a cube fresh when q times its side is nonintegral. If N fresh cubes remain, choose a generic axis-parallel section with the **minimum positive** number m of fresh squares over all three directions. Page 2 proves m^{3} ≤ N^{2}. Every active line through the section contains at least two fresh squares, since exactly one would have integral length in q units. With L as on page 3,
+= 2L ≤ ∑ m_{i} x_{i} ≤ √(m A) ≤ √m L.
+Thus m ≥ 4 and N ≥ 8. For m = 4 equality forces all fresh squares in the section to be equal, and an active line meets exactly two almost everywhere. The two equal fresh contributions have integral sum in q units, since all other contributions are integral. Doubling q thus incorporates the four squares.
+## Why m ≤ 12
+If m ≥ 13 then N = 47 and every tile is fresh. Integrating the number of squares in parallel sections gives ∑ s ≥ 13, summing over the 47 cubes. The mean number of cubes on coordinate lines is ∑ s^{2} ≤ 47^{1/3} < 4 by Hölder. Choose a line with h ≤ 3 cubes. Their sides sum to 1. Jensen on these and the other 47 − h cubes gives
+= 1 = ∑ s^{3} ≥ 1/h^{2} + 12^{3}/(47 − h)^{2} > 1      (h = 1, 2, 3).
+## Two contracted graphs
+Use the coordinate graphs of the section, in q units. In each, identify the two outer endpoints and contract every integral edge. Each contracted vertex has a representative coordinate z, well-defined modulo integers. Every fresh edge has distinct ends, since its length is nonintegral. Each graph is connected. Let B and C be their signed vertex-edge incidence matrices, using the same ordered list of m squares, with a minus at each tail and a plus at its head.
+Map each original coordinate to the basis vector of its contracted vertex. On every rectangle take the outer product of the two endpoint differences. This matrix weight is additive on the full grid of endpoints, vanishes on the outer square and vanishes on old squares. Therefore
+= B C^{T} = 0.
+The row spaces are orthogonal. Choose the graph of smaller rank a, say B. Then 1 ≤ a ≤ ⌊m/2⌋ and the graph has a + 1 vertices by connectedness.
+---
+# 4   From a graph to the next grid
+! Each step incorporates at least m cubes and controls the new denominator.
+Let y be the vector of fresh square sides measured in q units. At any interior coordinate the total length of squares ending there equals the total length of squares starting there. This follows by comparing the covered intervals immediately to either side, cancelling squares crossing that coordinate. The two exterior imbalances cancel upon identification. Summing within contracted vertices gives By = 0. Also y − B^{T}z has integer entries.
+Delete one row of B to get D, and set the corresponding potential to zero by subtracting a constant. For the other potentials z′ we obtain
+= D D^{T} z′ has integer entries.
+The determinant τ of D D^{T} counts spanning trees. Indeed, Cauchy–Binet sums the squared maximal minors of D. A cycle gives dependence, and a tree gives absolute determinant 1 by deleting leaves. Thus τ > 0. The adjugate identity makes τz′ integral, so τy is integral as well. Multiplying q by τ incorporates all m squares. The least needed factor divides τ.
+## An explicit local bound
+There are at most binom(m,a) trees. The a positive eigenvalues of B B^{T} sum to 2m. Their product equals the sum of all principal minors of order a, namely (a + 1)τ. Arithmetic–geometric mean therefore bounds τ by (2m/a)^{a}/(a + 1). Let H(m) be the maximum, over the ranks from page 4, of the smaller of these two integer upper bounds, using the floor. For m = 4 we bound the required multiplier directly by 2 using the equality argument. This special bound need not bound the number of trees.
+| m|H(m)|m|H(m)
+| 4|2|9|82
+| 5|8|10|170
+| 6|16|11|274
+| 7|25|12|585
+| 8|51| |
+For 0 ≤ n < 8 put F(n) = 1. For 8 ≤ n ≤ 47 take the maximum of H(m) F(j) over 4 ≤ m ≤ 12 with m^{3} ≤ n^{2} and 0 ≤ j ≤ n − m. This bounds the product of the necessary scale factors by induction on the number of remaining fresh cubes. Starting at 1 exhibits a common grid, so the primitive scale is at most that product.
+> **Uniform conclusion.** F(47) = 407,347,200. A maximizing sequence in this relaxed recurrence is 12, 10, 6, 6, 5, 4. Every prime factor of Q is at most 585. The calculation in bound.py uses only integer arithmetic.
+---
+# 5   Enumerating up to five lengths
+! This computation uses the selection lemma of page 2 and the path bound of page 3.
+## Mathematical input and output
+The input is a target of 47 positive cubes and at most five lengths. A state consists of j selected lengths in decreasing order, represented on their least common grid q. The empty state has q = 1. Each extension adds ℓ from 1 through 5 − j. Let T = 47 − j and let M_{0} be the greatest integer with M_{0}^{3} ≤ T^{2}. Denote the selected integer sides by a_{i}. Enumerate the finite set of positive remainders
+= β = q − ∑ c_{i} a_{i},      c_{i} ≥ 0 integral,      ∑ c_{i} ≤ 46.
+A nonzero projected path uses at most 46 old squares. For each remainder take every nonnegative integer row v of length ℓ with 1 ≤ ∑ v_{i} ≤ 6. Choose ℓ independent rows with remainders, including one of sum at most 3. Solve V(qx) = β for fresh sides 1 > x_{1} > … > x_{ℓ} > 0, distinct from all selected sides. If qx = p/d with integer p and d > 0, take g = gcd(d,p₁,…,p_{ℓ}). Multiply q and every old integer side by d/g and use p/g for the fresh sides. This is primitive since the previous board and sides had joint gcd 1. Sort the union. Retain all distinct resulting states that pass the necessary tests. Merging equal states is safe because subsequent extensions consult only their lengths.
+## How to prune a basis
+Let b_{i} be the maximum of 1 and all entries so far in column i. The witness section has m_{i} ≥ b_{i}. Hence ∑ b_{i} ≤ M_{0}. For a path with h fresh squares, separate these from all the others. Applying page 3 to the path and page 2 to the remaining fresh squares, whose area is at most P^{2}, gives
+= T ≥ PW ≥ h^{2} + (M − h)^{3/2}.
+Thus a row of sum 6 precludes M ≥ 11, and one of sum 5 precludes M ≥ 13. Rows are sorted by sum. An independent basis containing a short row can always be examined in this order.
+For independent rows u, v with right sides α, β, the cumulative sums of βu − αv must take both signs. Indeed the scalar product with x is zero and equals the sum of those cumulative sums times the strictly positive gaps x_{i} − x_{i+1}, with x_{ℓ+1} = 0. Independence prevents all cumulative sums from vanishing.
+## The induction behind completeness
+Given any real solution using at most five lengths, start with the empty prefix. Select a witness section as on page 2 and a basis as on page 3. That very set of rows occurs in the enumeration. Its solution is the genuine set of fresh sides. All necessary tests are satisfied by the section or the whole solution. Thus at least one successor still represents a genuine prefix. The process terminates in at most five steps, and the volume search then includes the genuine counts. No canonical choice of section is assumed.
+---
+# 6   Section and volume screens
+! Omitting an optional rejection test enlarges the candidate set.
+## Solving the finite systems
+For a candidate basis, the first ℓ − 1 independent rows in gap coordinates leave one free gap. The code expresses the other gaps as affine functions by fraction-free elimination. Positivity and the upper bound q on the free gap in scaled units restrict it to an open interval. The last row fixes the parameter. Each retained solution is checked against the original rows. The alternate build uses cofactor determinants, tries a different free-column order and omits the interval cost test.
+Let w be the largest chosen β/q, so w ≤ P. If U_{i} is an upper bound on x_{i}, then ∑ b_{i} w/U_{i} ≤ T. The interval test takes U_{i} from the larger affine endpoint value. The completed solution uses U_{i} = x_{i} and also requires ∑ b_{i} x_{i}^{2} ≤ 1. Each cost summand is rounded **down** to thousandths with integers.
+For the witness section, try positive fresh multiplicities totalling M ≤ M_{0} and nonnegative old multiplicities, at most 47 squares altogether. Require total area 1, each individual count at side s at most ⌊1/s⌋^{2}, and A W^{2} ≤ T^{2} with 1/x_{i} rounded down to thousandths. Counts in this screen may differ from the basis bounds, a safe relaxation. The old area test uses unbounded square-area coins and the minimum number needed.
+Except when five lengths are reached from a nonempty state, a further optional test tiles the section. At the leftmost lowest point of the current skyline, try every remaining square fitting the flat run to its right. This is exhaustive since an extending square would hit occupied cells to its left or below. A budget of 1,500 nodes returns possible on exhaustion.
+## The two largest sides
+Distinct cubical sides A ≥ B on the integer board satisfy A + B ≤ Q by disjointness. Here A and B denote the largest two. Volume forces Q < 4A. If A does not divide Q, every line meets a smaller tile, so Q^{2} ≤ 46B^{2}. Otherwise u = Q/A is 2 or 3. At most u^{3} − 1 largest cubes occur. With t such cubes, B^{3} ≥ (Q^{3} − tA^{3})/(47 − t), a decreasing function of t. Thus B^{3} ≥ Q^{3}/[u^{3}(48 − u^{3})] ≥ Q^{3}/567. In both cases Q < 9B. Apply these last two size tests only to candidate complete states.
+**Partial states.** The pairwise inequality A + B ≤ Q applies even to a partial set of lengths. The two further size tests are used after generating the catalogs, and also early at exactly five labels, where a five-label candidate of the main search must be complete. Consequently only the catalogs through four labels are used as unrestricted prefixes on page 13.
+---
+# 7   From profiles to unit layers
+! Integers throughout. Each row has format Q s₁ n₁ s₂ n₂ … with strictly decreasing sides.
+For each final state solve ∑ n_{i} = 47 and ∑ n_{i} s_{i}^{3} = Q^{3} in positive integers. Iterate all but the last two counts and solve the two linear equations for those. Require ∑ n_{i} s_{i}^{2} ≥ 2Q^{2}, since every generic line meets at least two cubes. A single size would require 47 to be a cube.
+## Packing at every threshold
+In dimension d the number of disjoint pieces of side at least s is at most ⌊Q/s⌋^{d}. In one dimension select ⌊Q/s⌋ equally spaced interior points with both end gaps and every intervening gap strictly less than s, possible by spacing them at Q/(⌊Q/s⌋ + 1). Every interval of length at least s contains one in its interior. Take Cartesian products. This applies in dimensions 1, 2 and 3.
+## Necessary layer conditions
+Take a stock vector n of d-dimensional pieces. Enumerate all layer vectors v satisfying 0 ≤ v ≤ n, ∑ v_{i} s_{i}^{d−1} = Q^{d−1} and the preceding packing bounds in dimension d − 1. A layer is sampled halfway between consecutive integer coordinates. The same test applies to a square profile when d = 2.
+For each i, each tile of side s_{i} occurs on s_{i} consecutive layers. For each residue of layer indices modulo s_{i}, the sum of their i-th counts is therefore exactly n_{i}. The class sizes are ⌊Q/s_{i}⌋ and, if different, ⌈Q/s_{i}⌉. For each occurring size require that many allowed entries to sum to n_{i}, allowing repetitions. Delete a vector if any one entry cannot participate in any such class. Repeat up to five filtering passes.
+The possible sums use bitsets truncated above 63. The targets are at most 47 and summands nonnegative. For each nonempty subset of labels and weights either all 1 or the respective s_{i}, the weighted layer mean ∑ w_{i} n_{i} s_{i}/Q must fall between the extrema of ∑ w_{i} v_{i} on the surviving set, using this subset only. Failure of any test rejects the stock.
+> All these conditions are necessary. Satisfying them alone would leave geometric compatibility undecided.
+---
+# 8   Interval schedules and results
+! Two separate implementations check the final 244 candidates.
+## The schedule test
+At height t keep the stock of tiles not yet started and the multiset of expiration heights of active tiles, with labels. Initially t = 0 and none are active. For each allowed layer histogram subtract the live counts. Require a nonnegative difference within the unused stock. Start those tiles at t and set their expirations to t + s_{i} ≤ Q. Remove the earliest expiring group and advance to its expiration. The section was full until then, so no start in the intervening layers is possible. At Q demand empty stock and no live tiles.
+An actual tiling gives such a schedule. The converse is unnecessary. The main program retains a branch if it exhausts 5,000 visits on a plane or 50,000 on a cube. Failed states alone are memoized. First apply the residue and mean tests to plane choices. Then test every candidate plane by line residues, means and scheduling, and rerun the plane filters. Finally schedule the cube.
+## Reproducible census for 47
+| Lengths|Size sets|Profiles|Largest profile Q
+| 2|10|0|—
+| 3|70|5|15
+| 4|1,715|300|81
+| 5|118,959|21,637|243
+## Rejections by stage
+| Lengths|First filter|Plane tests|Final schedule
+| 3|1|2|2
+| 4|151|125|24
+| 5|13,728|7,691|218
+The two tables respectively count generated states and first failures. The largest grid in the five-length state catalog is 300. Assertions check upper bounds of 100 on input scales and 300 on output scales. Exceeding either would abort the run. Neither bound discards states. The 21,942 profiles leave zero survivors.
+**Cross-checks.** The cofactor build reproduces all four catalogs and the profile file byte for byte. The separate calendar program checks the 244 last-stage cases one unit at a time, carrying the full table of future coverage. It omits packing, uses only componentwise residue extrema, and has no node budget. All 244 fail. A looser direct Cramer enumeration through four lengths gives 11 three-length and 1,247 four-length profiles. A Python schedule check rejects them all. A separate implementation in independent/ recovers all catalogs and inventories and eliminates every candidate using weaker layer filters. The implementations share the written geometric reductions.
+---
+# 9   Bounded checks and parity
+! This page makes only finite-board claims. It also checks the regression figures explicitly.
+## Boards through eight
+Enumerate multiplicities by allocating excess volume Q^{3} − 47. A cube of side s replaces one unit in the count and costs s^{3} − 1. Apply threshold packing at every step and the inequality for the two largest sides. With at least four sizes the lists for Q ≤ 6 are empty. For Q = 7 the only profile in decreasing side order 4, 3, 2, 1 has counts 1, 6, 11, 29.
+Reflections and permutations of coordinates leave the four lower corners below for side 4. For each, enumerate all unordered disjoint sets of six side-3 placements avoiding it. Form the union of cells of **all still feasible side-2 placements**. Every side-2 cube uses one cell of each of the eight parity triples. The least parity population of that union bounds the number that can be packed. Counting every empty cell would weaken the test.
+| Side-4 corner|Sets of six|Max. capacity|Required
+| (0,0,0)|45,904|7|11
+| (0,0,1)|1,656|4|11
+| (0,1,1)|0|—|11
+| (1,1,1)|0|—|11
+For Q = 8 the five profiles have n_{4} = 2,…,6, n_{3} = 2, n_{2} = 59 − 9n_{4}, n_{1} = 8n_{4} − 14. A parity class has 64 cells. Each side 4 uses eight. One side 3 uses eight of its lower-corner parity, the other at least one of that class. Capacities 39, 31, 23, 15, 7 compare to demands 41, 32, 23, 14, 5. This excludes the first two. Page 9 covers all five.
+## Six or more lengths
+Through Q = 15 use the same inventory recursion, keeping only gcd(Q, s_{1}, …) = 1. By board the candidate counts are zero through 10, then 15, 257, 539, 917 and 4,401 for 11 through 15. Use the layer tests on pages 8–9 with a supplemental planar skyline test retaining all cases exceeding 2,000 nodes.
+> All 6,129 profiles fail. Of these, 75 fail the first filter, 5,765 fail the plane tests and 289 fail the last schedule. The bound Q ≥ 16 for 47 follows only in conjunction with the global five-length exclusion.
+---
+# 10   A constructive search at all scales
+! Recursive box joins permit arbitrary positive real dimensions. Both families are restricted.
+Start with a single cube. Allow a full cut into two recursively constructed cuboids with a common face. In the larger family also allow a five-rectangle pinwheel extruded through the depth of a box, each child again constructed recursively. Rotations and reflections are free. Use the sorted primitive integer triple of box dimensions up to similarity.
+## Why the recurrence is exact
+For a full cut, orient two child triples to expose similar faces, normalize both faces to the same size, then add the perpendicular heights. For a pinwheel choose its centre and its top and bottom arms. A quarter turn if needed ensures that the total cost of these two arms is at most that of the other two. Reflect to fix the winding. Scale the chosen boxes to common depth. Let the centre have width u and height v, the top width l + u and height t, and the bottom width r + u and height b. Require l, r > 0. The left arm must then measure l by b + v and the right arm r by t + v. Look both up at that depth and require the costs to sum to the target. The parent measures l + u + r by t + v + b.
+% pinwheel
+Induction on cost proves completeness for these rules. Every child has smaller cost. Relative scales are fixed by the common face or depth, so all ratios are rational starting from one cube. Conversely, each successful join constructs the indicated box. Store all outcomes at every exact cost, even if a box occurs at a smaller cost. The search imposes no outer grid limit.
+At cost 47 the full-cut rule gives 302 triples, the larger grammar 321. Over all costs through 47 the latter adds 99 box-count pairs. Both grammars give exactly the following cubic counts through 47.
+= 1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46.
+## Positive controls and the threshold
+The coordinate file contains examples for all these counts and for 49, 51, 54. For residues 0 through 6 modulo 7 use the bases 49, 1, 51, 38, 39, 54, 20. The largest base minus seven is 47. Pairwise disjointness, containment and exact volume verify every witness. All 17 nontrivial examples pass both main and small-board layer programs, including a 43-piece example with six sizes. Overlap, outside placement and gap mutations fail the geometric verifier.
+---
+# 11   Sources and audit boundary
+! This paper treats the count 47 in dimension three. The two general bounds in the earlier report are unchanged.
+## The original question
+Erdős, p. 199, §II, considers homothetic cubes, writes k ≥ c(n) and attributes c(3) = 48 to Meier as a conjecture. The separate proposed growth lower bound of order d^{d} has been refuted and formalized. This note concerns only the three-dimensional question. Some sources use h(3) for the largest impossible count, so c(3) = h(3) + 1.
+@ P. Erdős, Remarks on some problems in number theory, 1974, p. 199, §II|https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3
+@ Problem statement and contributions · Erdős Problem a Day|https://erdosproblemaday.com/problem/769
+@ Problem record · E0769|https://erdosproblems.ai/wiki/problems/discrete_geometry/E0769
+@ Formal record of the negative asymptotic result · Star Fleet Math|https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-769/Research/Solution.lean
+## Reading the claims about 47
+Prather, §4, and MathWorld report 47 as the largest gap. Prather gives constructions and refers to corner and edge counts for the exclusion. We verify the upper threshold using coordinates. We have not located a complete unrestricted exclusion in the material checked. The general dimensional bounds in the literature do not decide this case.
+@ M. Hudelson, Dissecting d-Cubes into Smaller d-Cubes, 1998|https://doi.org/10.1006/jcta.1997.2837
+@ P. Connor and P. Marmorino, Decomposing cubes into smaller cubes, 2018|https://doi.org/10.1007/s00022-018-0424-4
+@ B. Prather, Hypercubic Self-Tilings, 2019, §4|https://arxiv.org/pdf/1910.06206#page=4
+@ E. W. Weisstein, Hadwiger Problem, MathWorld|https://mathworld.wolfram.com/HadwigerProblem.html
+@ Josepho, four-dimensional construction search using full cuts and pinwheels|https://github.com/josepho-erdos/erdos-769-c4/blob/main/WRITEUP.md
+## Baseline and reproduction
+The corrected three-length work uses all directed paths. We keep that distinction and derive a new selection rule in dimension two. The prior review of three lengths did not cover this extension.
+The script defect.py repeats the reviewers’ counterexample. In a cube of side 6 divided into eight blocks of side 3, keep four alternating blocks intact and put a side-2 cube at the lower corner of each other block. Fill with units. The resulting 84 cubes have straight-line types (1,1,1) and (1,0,3) in decreasing side order. The paths include (2,0,0) and (0,0,6), and their pooled rank is three.
+@ Ivaj, corrected snapshot 5d8d2e60375cd5bffa122ab852eb1de4b328c31d|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/5d8d2e60375cd5bffa122ab852eb1de4b328c31d
+@ Review record for the earlier submission b59afa|https://erdosproblemaday.com/submission/b59afa
+In this directory run **bash run.sh audit** and **bash independent/replay.sh** with GNU C++17 and Python 3.10+. Both checks run offline. OpenAI Codex assisted Ivaj in the mathematics, writing, software and audit. The new results have no Lean formalization. No human review is claimed. See page 13 for the six-length bound.
+---
+# 12   The first remaining case
+! A shorter search interval for six lengths, using the weighted determinant on page 3.
+> **Corollary.** If exactly six lengths occur in a 47-cube dissection, its primitive scale satisfies 16 ≤ Q ≤ 1,620. No search of this whole interval is claimed.
+## Prefix information that survives the change of target
+Run the selection of page 2 with no cap on the final number of labels. For j ≤ 4 every prefix of j lengths thereby reached is in the corresponding generated set. Indeed all extensions ending at j ≤ 4 are generated, with no test requiring that these be all the lengths in the dissection. A batch that skips over j simply makes no assertion at j.
+Let U(j) bound the primitive scale of a prefix after complete batches with a total of j labels. U(0) = 1. For a first batch with one label, U(1) = 3 by the short row. The largest catalog scales for two, three and four labels are 9, 30 and 90. We set U(j) to these values. **Do not use the five-label catalog maximum of 300 as a prefix bound.** That catalog contains a test for a complete state.
+## The last batch
+The number of fresh cubes is at most 47 initially and at most 43 after the first batch. From page 3, the bounds D(T,ℓ) for ℓ = 1 through 6 are
+= T = 47      3, 18, 62, 138, 270, 480
+= T = 43      3, 18, 54, 115, 216, 368.
+If the previous completed prefix has j labels and the new prefix has k, the new scale is at most U(j) D(T,k−j). For k = 5, use the initial value of T when j = 0 and the second value otherwise. The five bounds for j = 0 through 4 are
+= 270, 345, 486, 540, 270.
+Hence U(5) = 540 is valid for prefixes. For k = 6 the six bounds are
+= 480, 648, 1,035, 1,620, 1,620, 1,620.
+This exhausts all possible sizes of the last batch, including a single initial section containing every length. The script six.py reads only the two-, three- and four-label catalogs and checks the integer arithmetic.
+> The bound depends on the completeness of those prefix catalogs. The unrestricted bound on pages 4–5 is independent of them.

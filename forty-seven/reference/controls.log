@@ -1,0 +1,21 @@
+bases in residue order [49, 1, 51, 38, 39, 54, 20]
+constructed below 48 [1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46]
+invalid controls rejected 3
+positive 8 profile 2 1 8
+positive 15 profile 4 2 7 1 8
+positive 20 profile 3 2 1 1 19
+positive 22 profile 8 4 7 2 7 1 8
+positive 27 profile 6 4 1 2 18 1 8
+positive 29 profile 16 8 7 4 7 2 7 1 8
+positive 34 profile 12 8 1 4 18 2 7 1 8
+positive 36 profile 32 16 7 8 7 4 7 2 7 1 8
+positive 38 profile 4 3 1 1 37
+positive 39 profile 6 3 6 2 3 1 30
+positive 41 profile 24 16 1 8 18 4 7 2 7 1 8
+positive 43 profile 64 32 7 16 7 8 7 4 7 2 7 1 8
+positive 45 profile 8 6 1 2 36 1 8
+positive 46 profile 12 6 6 4 3 2 29 1 8
+positive 49 profile 6 3 4 2 9 1 36
+positive 51 profile 6 3 5 2 5 1 41
+positive 54 profile 8 4 6 3 2 2 4 1 42
+all proper geometric controls retained 17

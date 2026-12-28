@@ -1,0 +1,24 @@
+stage 0 starts 1
+ +1 tries 3 distinct 2 maxq 3 total 2
+ +2 tries 198 distinct 5 maxq 8 total 5
+ +3 tries 11530 distinct 6 maxq 10 total 6
+ +4 tries 791600 distinct 2 maxq 11 total 2
+ +5 tries 39064730 distinct 6 maxq 30 total 6
+stage 1 starts 2
+ +1 tries 15 distinct 7 maxq 9 total 10
+ +2 tries 2610 distinct 22 maxq 30 total 25
+ +3 tries 407840 distinct 266 maxq 75 total 268
+ +4 tries 47299204 distinct 8737 maxq 138 total 8740
+stage 2 starts 10
+ +1 tries 171 distinct 55 maxq 27 total 70
+ +2 tries 72036 distinct 804 maxq 90 total 961
+ +3 tries 27582548 distinct 29522 maxq 297 total 35021
+stage 3 starts 70
+ +1 tries 3024 distinct 1212 maxq 90 total 1715
+ +2 tries 3389364 distinct 47426 maxq 300 total 72101
+stage 4 starts 1715
+ +1 tries 183750 distinct 81773 maxq 270 total 118959
+2 sizes 0 preliminary profiles
+3 sizes 5 preliminary profiles
+4 sizes 300 preliminary profiles
+5 sizes 21637 preliminary profiles

@@ -1,0 +1,50 @@
+old 0 fresh 1 cliques 2 screens 2 cumulative 2
+sizes 1 states 2 maximum grid 3 profiles 0
+old 0 fresh 2 cliques 30 screens 21 cumulative 5
+old 1 fresh 1 cliques 13 screens 5 cumulative 10
+sizes 2 states 10 maximum grid 9 profiles 0
+old 0 fresh 3 cliques 1533 screens 171 cumulative 6
+old 1 fresh 2 cliques 458 screens 127 cumulative 25
+old 2 fresh 1 cliques 161 screens 54 cumulative 70
+sizes 3 states 70 maximum grid 30 profiles 5
+old 0 fresh 4 cliques 149616 screens 1433 cumulative 2
+old 1 fresh 3 cliques 73340 screens 1772 cumulative 268
+old 2 fresh 2 cliques 14529 screens 2415 cumulative 961
+old 3 fresh 1 cliques 2954 screens 836 cumulative 1715
+sizes 4 states 1715 maximum grid 90 profiles 300
+old 0 fresh 5 cliques 16434304 screens 10947 cumulative 6
+old 1 fresh 4 cliques 24996491 screens 21097 cumulative 8740
+old 2 fresh 3 cliques 6659348 screens 63659 cumulative 35021
+old 3 fresh 2 cliques 753273 screens 103881 cumulative 72101
+old 4 fresh 1 cliques 182035 screens 47749 cumulative 118959
+sizes 5 states 118959 maximum grid 300 profiles 21637
+tree bounds [2, 8, 16, 25, 51, 82, 170, 274, 585] global 407347200
+batch bounds 5 [270, 345, 486, 540, 270]
+batch bounds 6 [480, 648, 1035, 1620, 1620, 1620]
+small board 2 0
+small board 3 0
+small board 4 0
+small board 5 0
+small board 6 0
+small board 7 0
+small board 8 0
+small board 9 0
+small board 10 0
+small board 11 15
+small board 12 257
+small board 13 539
+small board 14 917
+small board 15 4401
+controlled counts [1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46, 49, 51, 54] residue bases [49, 1, 51, 38, 39, 54, 20]
+catalog2 independent 10 reference 10 symmetric difference 0
+catalog3 independent 70 reference 70 symmetric difference 0
+catalog4 independent 1715 reference 1715 symmetric difference 0
+catalog5 independent 118959 reference 118959 symmetric difference 0
+profiles independent 21942 reference 21942 symmetric difference 0
+small independent 6129 reference 6129 symmetric difference 0
+666c5e2864fa516f101925f79f12a9ec35af3f16c8e5fd8a01b7832585e57c02  triples.txt
+contracted graph examples 735 including 135 with four fresh squares
+all.txt tested 21942 retained 0 cumulative plane/cube schedules 120540/1633 cutoffs 101/0
+small-direct.txt tested 6129 retained 0 cumulative plane/cube schedules 140631/5535 cutoffs 117/0
+positive.txt tested 17 retained 17 cumulative plane/cube schedules 140725/5552 cutoffs 118/0
+The retained list matches exactly the 17 nontrivial positive controls.
