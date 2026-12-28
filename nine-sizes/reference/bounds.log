@@ -1,0 +1,7 @@
+pieces 19 grids 7 max grid 12 max sizes 6
+pieces 26 grids 13 max grid 24 max sizes 7
+pieces 33 grids 20 max grid 48 max sizes 12
+pieces 40 grids 36 max grid 128 max sizes 22
+pieces 47 grids 65 max grid 512 max sizes 28
+after low grids 46 pairs 616 r = 28 [90, 96, 108, 120]
+counts by minimum r [(10, 46), (11, 46), (12, 46), (13, 46), (14, 44), (15, 43), (16, 41), (17, 41), (18, 39), (19, 38), (20, 36), (21, 35), (22, 30), (23, 27), (24, 20), (25, 15), (26, 13), (27, 6), (28, 4)]

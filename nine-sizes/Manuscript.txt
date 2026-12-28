@@ -1,0 +1,329 @@
+# Forty-seven cubes on a primitive grid
+! An exclusion through nine side lengths and a reduction at all higher orders
+> **Ivaj · Computer-assisted partial result.** If 47 positive axis-parallel cubes tile a cube, their number r of distinct side lengths satisfies 10 ≤ r ≤ 28. Their least integral scale Q belongs to a list of 46 integers from 27 through 512.
+This note continues the audited eight-length work at revision 692a343. It allows arbitrary real lengths and does not impose a cutting order or require internal faces to match. A profile specifies counts and lengths. It need not come from a tiling.
+## What drives the bounds
+At an even primitive scale, fewer than sixteen odd cubes force a reduction by seven pieces. We prove this even for separated odd cubes. For a factor of three a different obstruction requires at least twenty cubes off the preceding grid. The proof uses the cost of planes through one large cube and those missing it.
+A calculation with two perpendicular families of intervals classifies the possible lengths in low-cost sections. We use its conclusions twice. First they bound all scales by descent. Then they force particular sets of lengths in the inventory search for nine labels. The upper bounds Q ≤ 512 and r ≤ 28 are independent of the new schedule exclusions.
+## What remains
+No tiling at 47 has been constructed here. The higher orders in the displayed range remain undecided, subject to the 616 grid and label-count pairs on page 17. None of the remaining grid values is asserted feasible.
+The known constructions realize every count from 48. An unrestricted exclusion at 47 would give c(3) = 48. A construction at 47 would give c(3) ≤ 45, since 45 and 46 also occur. The older asymptotic conjecture in Erdős problem 769 has already been refuted.
+---
+# 1   The initial data
+! Inputs from the audited eight-length calculation are identified by hashes in the accompanying repository.
+Normalize the exterior side to 1. The side lengths are rational. Indeed take any rational-linear functional L on the rational span of all coordinates and 1, vanishing at 1. Give a rectangular box of side lengths a, b, c the weight L(a)L(b)c. This is additive on each grid subdivision. Every cube contributes s L(s)² ≥ 0 and the outside box contributes zero. Varying L proves s rational. Generic lines then give coordinates as sums of side lengths. Write Q for the least common denominator.
+## Three inexpensive sections
+For K pieces, a generic perpendicular plane cuts out a square tiling. Its cost is the sum of 1/s over the section. Integrating over the position gives K. Choose one section of cost at most K in each direction. Hölder bounds its number of squares by K^{2/3}. We use the 17 possible square inventories at K ≤ 47 and the 138 rows of the triple table in the preceding work.
+A row gives a primitive grid q, an area bound B and a list of known sides and counts. In q units those sides are integers. The counts are a lower bound on the stock. They come from the union of three sections with their three intersection lines and their common cube accounted for by inclusion and exclusion. On any further section the old cross occupies area at least B. Any complete coordinate line or directed coordinate path in a section meets an initial cube, since it crosses one of the chosen perpendicular planes.
+The union must have fewer than K pieces to use these tables. For K = 47, 40, 33, 26 this follows from three times the square count bound. At 19 a seven-square tiling would have a line meeting at most two squares by the mean line count. They span the whole side. The cost is at least 4 + √250 > 19 by page 3 with u = 1, and eight squares already cost more by Hölder. At 12 each plane has just four half-side squares. If all three chosen planes are uniform halves, deleting the three slabs in succession removes 4 + 2 + 1 cubes. Along each normal line the deletion removes one interval, even with staggered endpoints. The remaining scale is Q/2 after rescaling. At 12 this would leave five pieces, impossible by the eight corners.
+---
+# 2   Active sections
+! Work in units in which the exterior side is an integer q dividing Q.
+Call cubes of nonintegral side active. Let N be their number, bounded by T. Let P be the largest of the measures of the three projections of their union on the axes. The projections can have gaps. Along an axis attaining P take an active section whose sum W of reciprocal active sides satisfies PW ≤ N. This follows by the same integration as before, now in q units.
+Write m for its active square count, y for the list of their sides and A for their total area. A ≤ P². For a subcollection of this section its area and cost satisfy the same upper bounds. The integral-width property below uses the full active part. In particular m³ ≤ T².
+Every active line through this section has integral active width and meets at least two active squares. For the larger in-plane projection of measure L, integration gives
+= 2L ≤ ∑ yᵢ ≤ √(mA) ≤ √m L.
+Thus m ≥ 4. At m = 4 all four sides are equal, both projections have measure twice that side and the side is half-integral. The earlier five-square exclusion applies for T ≤ 37. For m ≥ 6 we recall the earlier lower bound T ≥ 16. Only m = 6 and T = 15 need examination. In that case the mean count on active lines is at least m²/T > 2. Three squares on such a line have sum at most P. The estimate below gives 9 + √(27 · 3/2) > 15.
+## A useful cost estimate
+For h squares whose projections on one axis are pairwise disjoint in their interiors, let their total side be uP, so u ≤ 1. Their area is at least u²P²/h. By Cauchy and Hölder applied separately to these squares and the rest,
+= T ≥ h²/u + (m − h)^{3/2} / √(1 − u²/h).
+For h ≥ √m and h ≥ 2 the right side is minimized at u = 1 on this interval. In the absence of a remainder keep only the first term. The earlier argument excludes m = 11 at T ≤ 37 using h = 4, so m ≤ 10 in that range.
+---
+# 3   The odd cubes
+! Here an odd cube has odd integral side in a box of even integral side.
+> **Lemma.** If the odd cubes are nonempty and fewer than sixteen, there are exactly eight and all have the same side.
+In every generic layer the number of odd squares is divisible by four, by area modulo four. On every generic line the number of odd intervals is even. Also the sum of all odd side lengths is zero modulo eight, because an odd cube of side s has s³ ≡ s modulo eight.
+Fix a direction. The first and last active layers have disjoint sets of odd cubes. A common cube would extend from the lowest to the highest active coordinate. A normal line through its interior could then contain no other odd cube. Each extreme has at least four. Their counts thus have the form 4 and 4 or 4 and 8 up to reversal. At a four-square extreme the four sides are equal by the argument on the preceding page, with the grid halved. Their projected intervals in the chosen direction coincide because all four share that extreme endpoint.
+## A one-dimensional count
+Consider an interval family of odd lengths with coverage a multiple of four everywhere off the endpoints. Suppose 4b intervals start at its first coordinate and fewer than four others start later. After this first event the coverage cannot increase. Every drop has size divisible by four and must end at least one original interval. Every drop time measured from the first event is therefore odd. Integrating the coverage by counting the drops with multiplicity gives total length congruent to 4b modulo eight.
+If the extremes have four each, discard both groups. The discarded length is zero modulo eight and the remaining coverage is still divisible by four. If any intervals remain, there are at most seven. They must start with four, giving a contradiction modulo eight.
+For extremes of four and eight discard the four and start at the end with eight. At most three further intervals remain. The discarded length is four modulo eight and the remaining length is zero modulo eight, again impossible.
+Exactly eight remain possible. In half-scale units each active layer along the largest projection has PW ≥ 8. Equality in the mean forces equality throughout. Each layer has four equal active squares of side P/2. This proves the lemma.
+---
+# 4   Removing a separated octet
+! Equality in the projection bound supplies a product even when the union is disconnected.
+Let s be the common odd side in the original integral units. All three projections have measure at most 2s, and the volume is (2s)³. Thus the union fills the product of its three projections up to boundaries. On fixing two generic coordinates in the product, the remaining projection consists of two intervals of length s, possibly adjacent.
+Suppose there is a gap between the intervals on the first axis. On a normal line through the product, the even cubes in the gap begin at odd first coordinates. The even cubes preceding the first odd interval begin at even coordinates. On lines missing the product every beginning is even.
+Consequently an even cube filling this gap projects entirely inside each of the other two projections. Otherwise an interior normal line missing the product would start that cube at an even coordinate. The gap cylinder is therefore tiled by whole even cubes, none of which can cross its ends. Each of the two transverse projections must be connected. A gap there would give an interval of odd length s partitioned into even lengths upon slicing this cylinder.
+Remove the eight cubes and translate the gap tiling towards the first interval by s. This leaves exactly a cube of side 2s at the other end of the cylinder. If none of the three projections has a gap, the octet is already a cube. Replace by one cube and divide all lengths by two. The resulting tiling has K − 7 pieces and primitive scale Q/2. Any common divisor of the reduced integers would divide the original scale, the old even lengths and s.
+## Small budgets on any intermediate grid
+Put d = Q/q > 1. If N ≤ 15, the selected layer has four equal half-integral squares. Double q. At most eleven pieces remain active. Any nonempty active set has at least eight cubes by PW ≥ m^{3/2}. Repeating the argument would leave at most seven after the next doubling, so d is 2 or 4. For d = 4 the odd group has eight cubes. Compressing them leaves N − 7 active cubes at q, hence N ≥ 15. At equality those eight active cubes after compression are equal. The original group then had eight of side s and seven of side 2s. With nine labels this would compress to the excluded 40-piece eight-label case.
+> Outside the octet reduction, every proper intermediate grid has at least sixteen nonintegral pieces.
+---
+# 5   Weighted projections
+! These inventory inequalities also apply when a layer need not be part of the initial triple.
+On the primitive integral scale fix a divisor d > 1 of Q. Keep cubes whose side is nonzero modulo d. Sum over occurrences. For any k coprime to d let wᵢ be the least positive residue of ksᵢ. On every line meeting a retained cube, the sum of these weights is a positive multiple of d. Put
+= V = ∑ sᵢ³,     C = ∑ sᵢ²wᵢ,     S = ∑ sᵢwᵢ².
+Write P for the greatest axial projection length of their union, B for the largest planar projection area, and a for d times the ceiling of the largest retained side divided by d. A line through that cube has total retained length at least a. Hence P ≥ a. A section through such a line has retained area at least da by integrating perpendicular lines. Thus B ≥ da and V ≥ dB ≥ d³.
+In a section with larger projection L, line integration and Cauchy give dL ≤ ∑ sᵢwᵢ ≤ L√(∑ wᵢ²), with sums over that section. Each active section therefore contributes at least d². Integrate over the axis of projection P. Similarly integrate the line inequality over the planar projection of area B. This gives
+= S ≥ d²P,      C ≥ dB,      P³ ≥ V,      B³ ≥ V².
+The last bound is the Loomis–Whitney inequality. For completeness let f(x,y), g(x,z), h(y,z) be the three projection indicators. Bound the volume by the integral of fgh. Cauchy in x bounds the inner integral of fg by the product of the two section norms. Cauchy in (y,z) with h then gives the square root of the product of the three projected areas. When all cubes are retained, B = Q².
+## Through one retained cube
+Fix a cube of side x and weight w. Partner sets on lines through it are disjoint across directions, since simultaneous overlap of all three projections would give interior overlap. For planes, another cube can meet at most two of the three axial intervals. Integrating the two inequalities through the chosen cube gives, with that occurrence omitted,
+= ∑ min(x,sᵢ)² wᵢ ≥ 3x²(d − w),     2∑ min(x,sᵢ)wᵢ² ≥ 3x(d² − w²).
+Counting one partner instead of the weights also gives ∑ sᵢ² ≥ 4x² when the chosen occurrence is included.
+---
+# 6   Two projections of a section
+! The first finite test uses an actual list of candidate lengths. Section dimensions are measured in grid units.
+The preceding work bounds the maximum active width c along a directed path in either coordinate graph of the section. It is a positive integer no greater than P. Every active square lies on complete paths, and the product of longest-path increments gives A ≤ c². Write f for the least denominator of all active sides in these units, tᵢ = fyᵢ and R = cf.
+We start from the 8,106 records of choices.txt. A record gives a support mask, c, f, a lower energy E = ∑ ⌊10000 R/tᵢ⌋ and the ordered tᵢ. A record with a zero mask is still available beyond the designated initial supports. The construction in the earlier paper enumerates the signed residues, all lifts and necessary partner conditions. Its budget is 37 for c ≤ 3, 35 through 5, 33 at 6 and 32 through 10.
+## Projection events with lengths prescribed
+In units 1/f each active square projects onto two intervals of length tᵢ with integral endpoints. All other sides are multiples of f, so this follows by straight lines in the section. In each projection close gaps containing no active interval by translating whole components. This preserves positive overlaps and the lists of active squares. The resulting projection length L satisfies
+= L ≤ fP,       EL ≤ 10000 R T.
+Start at zero. At an event remove expired intervals. Try all submultisets of unused occurrences as new starts, including the empty choice if some interval remains live. The total width must be positive, a multiple of f and at most R. The next event can be a start before any expiration in an arbitrary interval family. Here a start without an expiration would increase the width by a multiple of f. If any unused nonempty group has total width divisible by f and no greater than the remaining width capacity, advance one tick. Otherwise jump to the next expiration. The one-tick step allows the empty choice again while there is positive coverage.
+For each order record the pairs of intervals overlapping in positive length. Two perpendicular projections must have disjoint pair sets. Minimize the larger of their energy lower bounds, rounded upwards after division by 10000 R. A limit on either search keeps the record with the old lower bound.
+Of the 8,106 lifts the corrected screen retains 51. The example in eventexample.txt has a start between expirations. No visit limit is reached. This table is used for all reported general bounds.
+---
+# 7   Endpoint orders before lengths
+! We now bound denominators even when the path width cap is too large for a lift table.
+Use the prior signed lists of residues rᵢ modulo f. The letters X and Y describe projections on the two axes. At every generic position along X the active mask is the subset of intervals covering that place. Its transverse width has zero residue sum. Each change of mask thus changes at least two memberships. From empty to empty there are at most m changes. Each individual square is present on a nonempty consecutive run of masks.
+Enumerate the orders of changes, allowing an empty gap and changes with starts alone. In the first projection, order equal residues by their start event and then by their end event. This only relabels equal residues. After each change demand that a possible perpendicular row still covers each occurrence. A perpendicular mask cannot contain a pair that occurs together in the first projection.
+## Residue of a shared endpoint
+Once X is fixed, take a mask in Y. The corresponding X intervals in that row are disjoint and ordered by their starts. Every intervening omitted width is integral in the original grid. The residue of each starting endpoint is therefore the sum of the preceding rᵢ in that mask, modulo f. Add the square's own residue for its ending endpoint.
+These assignments must agree for all occurrences of each event of X. Impose the same test with axes exchanged. Identical intervals force equal residues, and strict interval containments force strict length inequalities. A cycle of strict inequalities is impossible.
+## Projected lengths as linear forms
+Give each nonempty strip a positive duration in units 1/f. Make a matrix H with one row per square. Each X strip contributes its indicator column and each Y strip its negative. The duration vector belongs to the kernel of H because each square has the same length on each axis. Empty gaps have no effect on these equations and were retained in the endpoint ordering.
+Apply integer row operations. A nonzero row with only nonnegative entries precludes a strictly positive solution. In a one-dimensional kernel choose its primitive positive generator. The actual durations are integral, so they are a common positive integer multiple of this generator. Require some multiplier modulo f producing every residue. Also require that the larger of the two sums of durations times the reciprocal cost of the induced sides does not exceed the budget, with each term rounded down.
+---
+# 8   Counting forced equalities
+! The row equations can bound how many different lengths a selected section contributes.
+After elimination, write each length as a rational linear form of the free duration variables, using just its X strips. Scale all forms by the same positive common denominator. Identical coefficient vectors imply equal lengths for every actual section. To test the possibility of at least j different lengths, keep only pairs of orders with at least j different vectors.
+Elimination uses products of two entries followed by subtraction and division by the row gcd. The implementation asserts a magnitude below 10⁷ after normalization and for the common denominator. Products, sums over at most 18 columns and the reciprocal cost calculations fit signed 64-bit integers. The signs of pivots are positive.
+## Results beyond the small lift table
+For m = 6, 7, 8 check the 249 signed records with f ≥ 3, permitting masks of size up to six. The preceding work gives h² ≤ 37, so larger masks are unnecessary. The two-order test leaves 15 signed records and reaches no search limit in this run.
+| m|Remaining f ≥ 3|Records|Max. distinct
+| 6|3|3|3
+| 7|4|2|3
+| 8|4, 5|10|4
+The last column comes from new runs seeking at least four different lengths in the first two rows and at least five in the last. They return no records. For eight squares and f = 2 we keep the trivial bound eight. For four squares take f = 2 with just one length. The earlier cost thresholds still apply.
+A search limit always keeps its current signed record as possible. Counts in the table refer to retained records. They say nothing about the existence of a dissection realizing those records.
+## A bound on disjoint intervals
+When at most h squares can be disjoint on an axis, at most h points suffice to meet all its open intervals. Repeatedly take a point immediately before the earliest remaining end and discard the intervals it meets. The triggering intervals are pairwise disjoint. At most h squares can meet a point because their projections on the other axis are disjoint. Thus after b such points at least m − h(h − b) squares must have been met. This also applies to a partial order once the end events in question have been assigned.
+---
+# 9   Nine active squares
+! This page concerns the number of squares in one plane. It places no restriction on the total number of side lengths.
+> For m = 9 and T ≤ 29, four disjoint projected intervals on either axis are impossible.
+Suppose four disjoint intervals have total length uP. Among the other five squares at least one has side zP ≤ P/3. To see this, close gaps on the two axes, preserving all overlaps of positive length. All squares now lie in a square of side P. Five squares with side strictly larger than P/3 would violate the two-by-two point bound.
+The four disjoint intervals cost at least 16/u after scaling by P and use area at least u²P²/4. Apply Hölder to the last four squares, after reserving the square of side zP. This gives
+= T ≥ 16/u + 1/z + 8 / √(1 − u²/4 − z²).
+Both partial derivatives are negative throughout 0 < u ≤ 1 and 0 < z ≤ 1/3. Their maxima are at the upper corner, where they are −16 + 2(36/23)^{3/2} and −9 + (8/3)(36/23)^{3/2}. Hence T ≥ 19 + 48/√23 > 29.
+## Order tests
+With h = 3 the order test on all 1,736 nine-square records with f ≥ 4 returns none. The test seeking four or more different lengths over all 1,746 records with f ≥ 3 also returns none. Thus in this range only f = 3 is needed and we charge at most three lengths.
+For T = 30 we use h = 4, since five disjoint intervals already require more by page 3. On 1,683 records with f ≥ 6, the order test keeps fourteen, including two kept on the one-million-visit limit. All have f = 6 or 7. When the recursion reaches T = 30 beyond the small table the cap is at most twelve. The program asserts this at every such call.
+Lift those fourteen lists for all c through twelve. There are 88 candidates. Repeating the full two-projection test at budget 30 gives none, with no cutoff. We can therefore keep only f ≤ 5 here. For nine equal-cost squares at T = 27 the earlier equality rule still applies.
+---
+# 10   The duration cone
+! We need exact side patterns in the later steps of the recursion. Two-axis orders allow us to find them without enumerating scales.
+Assume PW ≤ 30. Every mask has at most five entries by Cauchy, since the intervals on the transverse axis are disjoint. For m = 6, 7, 8 and f ≥ 3 start with the 15 records on page 9. Enumerate every passing pair of orders, keeping the cost cutoff 30 in the one-dimensional kernel test. For m = 9, f = 3 and PW ≤ 29 use masks of size at most three by page 10.
+A separate calculation for m = 6 and f = 3 starts with all seven sign multiplicities directly. This lets us use its conclusion on arbitrary sections with that denominator and PW ≤ 30.
+| Input|Order pairs|Mask pairs|Limits
+| m = 6 to 8|4,116|590|0
+| All 6 at f = 3|220|26|0
+| All 9 at f = 3|6,912|36|0
+The second row is a check on part of the first. To obtain the third column merge durations belonging to identical nonempty masks on each axis. Discard the order and identify an exchange of the axes. Every genuine duration vector survives this operation.
+## Computing the rays
+Write D for the number of columns of the resulting matrix H. Choose a rational basis of its kernel and write t = Uv for the duration vector. Let d be the number of free parameters. We require Uv ≥ 0 and consider its extreme rays. There is no line in this cone because U is injective.
+Intersect the cone with ∑ tᵢ = 1. This is a bounded polytope. At every vertex at least d − 1 independent coordinate constraints are tight, since otherwise one could perturb in both directions. Conversely all vertices are reached by choosing d − 1 rows of U and solving the homogeneous equations when they have rank d − 1. Check both signs, discard mixed signs and normalize by gcd. At d = 1 use the empty choice. Every feasible vector is a nonnegative combination of the resulting rays.
+---
+# 11   Classifying the patterns
+! The files rays.log, rays6.log and rays9.log list the sorted coefficient columns and both projection lengths.
+For each ray record all square lengths and the two projection lengths. Use the same ray order for all entries of a given pair. An empty set of rays or a zero length forced on all rays is impossible. Group the squares whose lengths have identical coefficient vectors. Each group must have constant residue.
+For m = 6 the two-ray case has groups of four and two. Every passing signed list has an odd number of each sign. For m = 8 and f = 4 the extra groups have sizes six and two. No passing signed list has that split or only one sign. At m = 8 and f = 5, the four-plus-four and four-plus-two-plus-two splits are impossible because no surviving residue multiset is a coarsening of these groups.
+## The remaining two-ray case
+At m = 8, f = 5 the only other case has lengths b, a + b, a + 2b, a + 3b, each twice, with a ≥ 0, b > 0. The larger projection is 3a + 6b in those units. Put x = a/b. The lower bound for PW on the first line simplifies to the second.
+= 6 (x + 2) (1 + 1/(x + 1) + 1/(x + 2) + 1/(x + 3))
+= 6 (x + 5 + 1/(x + 1) − 1/(x + 3)) > 30.
+The remaining patterns are multiples of the integer lists below. A superscript on a side in this table denotes multiplicity. The last row is for PW ≤ 29. The minimum integer budget is the ceiling of the larger projection length times the reciprocal sum.
+| m|f|Side pattern|Min. budget
+| 6|3|2, 1^{5}|17
+| 7|4|2^{3}, 1^{4}|22
+| 8|4|3, 1^{7}|30
+| 8|5|3, 2^{3}, 1^{4}|30
+| 9|3|1^{9}|27
+Each row contains a unit entry. In units of 1/f its multiplier is therefore a positive integer g coprime to f. The area in the original grid units equals g², so g ≤ c.
+---
+# 12   Completing the small budgets
+! The number of distinct sizes in a witness matters as much as its denominator.
+For the remaining case m = 9, T = 30 and f = 3, 4 or 5, lift all 63 signed lists for c ≤ 12 and use the corrected projection sweep. Of 951 lifts only eight remain. Each has nine equal squares and denominator three. Together with page 10 this accounts for all nine-square witnesses at such a call.
+## Eight half-integral squares
+Take m = 8, f = 2 and PW ≤ 30. Every active line contains a positive even number of squares. For each projection of length L the mean line count is ∑ yᵢ / L ≥ 64/(PW) > 2. So a line of at least four exists in each direction. Select four squares on each of those lines.
+The two groups intersect in at most one square. If disjoint their reciprocal cost times P is at least 32 by Cauchy. Otherwise mark their seven squares with weights 1, except for the common one with weight 2. Their weighted side sum is at most 2P. The eighth square has side at most P. Another application of Cauchy gives
+= PW ≥ (6 + √2)² / 2 + 1 > 28.
+Only T = 29 and 30 thus need work beyond the small lift table. All such calls have b ≤ 15 at T = 29 and b ≤ 12 at T = 30. Both inequalities are checked by assertions. Lift for c ≤ 12 at 30 and for 13 ≤ c ≤ 15 at 29. The full projection test uses the looser budget 30 throughout.
+Among 612 lifts, four pass with no cutoff. Their caps c are 2, 6, 10 and 11. The first three have numerators (3a,a,a,a,a,a,a,a) for a = 1, 3 and 5 respectively. The last has (15,7,7,5,5,5,5,5). Each needs the integer budget 30. See best8.txt.
+## Scope of the classification
+At four squares take four copies of g/2 with g odd and g ≤ c. These cases and the previous tables cover every later step with T ≤ 30. At larger budgets only the explicit small lift table is used.
+---
+# 13   A factor of three costs twenty pieces
+! This bound applies at the final division by three, even when the initial family is unknown.
+> **Proposition.** Suppose the primitive scale Q is divisible by three. At least 20 pieces have side nonzero modulo three. At equality they have just two different lengths.
+Use units of three primitive grid steps. Consider those N nonintegral pieces. The number m of active squares in every generic section meeting them is a multiple of three by area modulo three. Thus m ≥ 6. Take an axis with maximum active projection P. We use the cost of every active layer on it, calling a layer inexpensive if PW < 27. If none is inexpensive then N ≥ 27.
+An inexpensive layer has m = 6 by Hölder. The direct seven-multiplicity test on page 11 and the rays on page 12 give one square of side 2y and five of side y. Its cost is 11/(2y). Its area 9y² implies 3y ≤ P.
+## A single large piece
+Let αP be the largest active side. If α ≤ 1/2, every inexpensive layer has PW ≥ 22, and the same lower bound holds on average. For α > 1/2, the largest cube is unique. Every other side is at most (1 − α)P because the two cubes must be separated on some axis, whose active projection has measure at most P.
+When α > 2/3 the large piece cannot occur in an inexpensive layer. Any other possible large square of that pattern has side below P/3, also impossible at PW < 27. It remains to consider 1/2 < α ≤ 2/3.
+On the portion of length αP occupied by the largest piece the scaled cost PW is at least 11/α. On the complement within the active projection it is at least min(27,11/(1 − α)). Integrating gives
+= N ≥ 11 + min(27(1 − α),11) ≥ 20.
+Equality requires α = 2/3. On the large piece every layer is then of the six-square type. Outside, PW = 27 almost everywhere. A six-square layer there would cost at least 33 or fail the direct classification. Thus m = 9 and equality in Hölder forces all nine sides to be P/3. Every piece contributes on a positive interval, proving the claim.
+---
+# 14   Checks on the numerical reductions
+! The programs in the repository use integers for every exclusion. The reported wall and CPU times play no mathematical role.
+The duration calculation outputs the full list of mask sequences. Each row gives the number of X masks, the X masks, the number of Y masks, the Y masks, then m and f. Discard zero masks in forming H. For every other mask use +1 on its members in X and −1 on its members in Y.
+In the cone logs the first m tuples are the coefficients of the square lengths across the rays. The remaining tuples give one pair of projected lengths per ray. The two axes may be exchanged together. The first order file has 590 reduced pairs in 20 classes, including infeasible classes. The direct six-square file gives two classes and the nine-square file just one. A verifier may retain all duplicates. Tracking the original residue assignment removes 716 of the first 4,116 pairs by equality of forms and 168 by zero lengths. The remaining 3,232 have the homogeneous patterns on page 12. The two-ray cost argument there works even if the residue assignment is forgotten.
+## Rounding
+For a positive denominator all reciprocal contributions are rounded down before summing. A lower bound E in units of 1/10000 produces the integer threshold ⌈E/10000⌉. For exact duration rays the order program uses a finer scale of 100000. The area, count, divisibility and volume tests use exact integers. Cubes of the projection moments use signed 128-bit arithmetic.
+## Completeness of the transition rules
+In the small table first assign the nonzero residues and all lifts, then apply the two-axis overlap test. At higher caps use the homogeneous patterns whenever the classification applies. Their multipliers g range from one through the cap, subject to coprimality. At eight half-integral squares use the four explicit alternatives. The nine-square bound at T = 30 also uses its explicit cap.
+The bounds on b at the expensive calls are part of the computation. A failed assertion is a failed proof. The tables never reject an order on a search cutoff. At T = 30 every retained high-denominator record, including the two cutoffs, is checked by an unrestricted lift sweep within its proven cap.
+The new denominator and multiplicity conclusions concern the chosen active sections. A general plane through a tiling can have many more squares. The direct factor-three argument uses only the cases where its displayed cost cutoff actually holds.
+---
+# 15   Recursion on the remaining stock
+! The calculation yields a superset of scales and an upper bound on the number of lengths at each scale.
+For a K-piece tiling, first include twice every scale obtained at K − 7, increasing its length bound by one. This covers both uniform half deletion and odd octet compression. In the other branch assume neither reduction applies. All proper intermediate grids have N ≥ 16 by page 5.
+For every other initial row, let q be its primitive grid, j its number of labels, a its total count, b the grid side less the smallest known side, and H the grid side less the largest known side. No other cube can have side exceeding H by disjointness. We have T = K − a. With no active step include q and at most j plus the number of unused integral lengths through H, capped by the number of pieces available.
+## A step on a nonempty active set
+A witness contributes m occurrences, at most w different lengths, and factor f. Increase the grid by f. The number of pieces that cease to be active is at least m. For each possible number p from m through T, charge at most w + p − m lengths. There are at most H(f − 1) newly integral choices, the positive integers through Hf not divisible by f. At the first step also allow old-grid missing integral lengths and their stock in p.
+Continue with (T − p, bf, Hf), multiplying the later factor by f. Include factor 1 with zero more labels at every later state. A genuine continuation has one such p, so taking the maximum over all p cannot lower a true bound. Additional uncharged old pieces may always be charged when their grid first becomes available.
+At the first step use the known lift, the initial support mask where applicable, the initial cross area, volume and threshold packing. At later steps use the lift table whenever it covers every c through b at budget T. Otherwise use pages 8–15 and the former cost thresholds. A call with T > 30 always lies within the table, checked by assertion. In the branch without compression a call with T < 16 has only the trivial continuation. If the entire remaining factor equals three, require T ≥ 20. At T = 20 after the first step charge at most two active lengths for that factor.
+## Final volume check
+From the exterior volume subtract the known initial cubes on the final grid. Reserve one of each smallest available distinct side through H in the new units, skipping initial labels. Stop before the first volume excess. This bounds the number of additional labels. We keep the maximum over all admissible paths and intersect with the earlier 299-scale list.
+---
+# 16   What the bounds allow
+! The first table uses the scale recursion. The second includes the exclusions on page 26.
+The intermediate upper sets include small numbers of labels. The two maxima in a row can arise from different branches.
+| Pieces|Grid count|Maximum Q|Maximum r
+| 19|7|12|6
+| 26|13|24|7
+| 33|20|48|12
+| 40|36|128|22
+| 47|65|512|28
+At 47 pieces, exactly 52 grid values allow at least nine labels before the new schedule tests. The file integrated.txt contains all 65 pairs (grid, upper bound). Fifty grids allow at least ten labels. After the four exclusions on page 26 the list is
+= 27, 28, 30, 32, 33, 36, 40, 42, 44, 45, 48, 54, 56
+= 60, 63, 64, 66, 72, 80, 81, 84, 88, 90, 96, 108, 112, 120, 126
+= 128, 144, 160, 162, 180, 192, 216, 240, 256, 270, 288, 320
+= 324, 360, 384, 432, 480, 512.
+| Minimum r|Grid count|Maximum Q|Interpretation
+| 10|46|512|All larger r
+| 20|36|512|All larger r
+| 25|15|270|All larger r
+| 27|6|180|27 or 28
+| 28|4|120|Exactly 28
+For r = 28 only 90, 96, 108 and 120 remain. For r = 27 also allow 144 and 180. At Q = 512 the label bound is 21. Summing the per-grid upper bounds less nine over the 46 rows gives 616 pairs (Q, r). These bounds do not establish feasibility.
+## Reproduction
+The companion also records the weaker predecessor tables. In particular upper.txt, before classifying the duration cones and integrating the factor-three bound, has maximum Q = 900 and maximum r = 31. For the final list see remaining-high.txt.
+---
+# 17   The main nine-length calculation
+! The proof uses a chain of pure nonintegral sections. It does not need the earlier attempt to generate mixed sections.
+Take the seven open initial families 3, 4, 8, 9, 14, 15 and 18 at nine lengths from revision 692a343. Use the corresponding sets in remaining.txt, intersected with the 52 grids on page 17. The earlier 110-grid union contains 102 values at least 16. No prefix grid is tested for membership in a set of final grids.
+For each initial inventory keep a vector of lower counts on its labels. A larger vector on the same support can be omitted when another is componentwise smaller. No cross-area requirement is used to make this replacement. A real example uses one of these retained lower vectors.
+## The two split families
+In family 4 the initial labels are 2, 1 on grid 4. The undominated lower vectors compatible with at most six halves are (3,18), (4,12), (5,8), (6,4). For family 8 the initial labels are 3, 2, 1 on grid 6. Use (4,3,15), (5,2,10), (6,1,5). Fix the first count to the actual number of halves. The other entries decrease along both lists, so these choices still cover all cases.
+## A forced set of labels
+Fix Q. At grid q let t be 47 less the sum of the lower counts so far and let d = Q/q. For d > 1 the nonintegral part is nonempty, with at most t pieces. Choose one pure witness as on page 3. Take all its occurrences with their multiplicities. Its factor f divides d. Scale the numerators by d/f to place them at Q. Each of these labels is new because all earlier labels are integral at q.
+Proceed at qf. The small and large cap cases use exactly the tables on pages 7 and 12–14. If t < 16 only d = 2 and Q ≤ 256 can remain. Indeed the factor-four equality on page 5 would reduce to 40 pieces with eight labels, already excluded. An odd octet leaves scale Q/2, at most 128. For d = 3 require t ≥ 20.
+---
+# 18   Completing an inventory
+! When q reaches Q the chain has only selected some of the lengths. All remaining labels must still be tried.
+Reject a prefix only on excess count, number of labels, volume, impossible future budget, or a side exceeding the complement of the largest initial cube. The last condition applies to new labels. Deduplicate identical lists of new labels with identical required counts, separately for each initial lower vector. Every witness chain compatible with an actual tiling survives these tests.
+## Unknown integral labels
+Choose the missing distinct labels as a strictly increasing list on the final grid from 1 through the complement of the largest initial side. Skip existing labels. Reserve one occurrence each. Bound their volume below by charging at least the next chosen volume for every choice still to come.
+At Q even, if fewer than sixteen odd occurrences are possible, require a single odd side with room for eight copies. Twice this side cannot occur, by the 40-piece exclusion. At Q divisible by three require room for at least twenty occurrences off the grid Q/3. If fewer than 27 are possible, the inexpensive six-square layer on page 14 requires some y and 2y with room for five copies of y.
+## Counts
+With descending sides s₁ through s₉, reserve the lower multiplicities. Price each additional occurrence by sᵢ³ − s₉³ after tentatively assigning all extra copies to the smallest side. Enumerate the possible counts in order. The remaining value must be nonnegative, at most the remaining number of copies times the largest unused price, and divisible by the gcd of the remaining prices. With two labels left solve the linear equation and check both totals.
+The cumulative count through side s is bounded by ⌊Q/s⌋³ by point packing. Use the earlier half and third bounds, the weighted projection inequalities of page 6 and the intermediate grid tests on page 23. A line crosses at least two pieces, so the total squared side sum is at least 2Q².
+The largest side exceeds Q/4 by volume. The second exceeds Q/9. Otherwise, if the largest is at most 8Q/9, volume is at most (8³ + 46)Q³/9³. If it is larger, the other 46 sides are at most the gap g to Q, with 46g³ < gQ² ≤ Q³ − (Q − g)³.
+A separate format checker verifies every emitted record against the 138 initial rows, as well as ordering, integral volume, count, gcd and packing. It checks the outputs. The proof of coverage is the induction above.
+---
+# 19   Layer schedules and controls
+! All schedule results in the tables use the corrected key, including the final boundary.
+Use the positioned initial triples in the earlier work. For a chosen direction two perpendicular sections pin a multiset of stock and its full sequence of layer counts. A third section requires the remaining active vector to attain a specified value in a compatible run. The supplied rules include at least one direction for every triple.
+Remove intervals ending at the current time. Select unused cubes to fill the area deficit, using squared sides as weights and ending each selected interval one side length later. Require the planar necessary tests, and jump to the next expiration or fixed change. Such jumps are valid here because the full section is filled at every step. For a partial projection the additional starts of page 7 must be allowed.
+A memo key contains time, the central-section flag, unused counts and the complete multiset of future expirations with labels, including all expirations at Q. The regression changes one end-at-Q entry, its multiplicity and its label separately. Only the exact repeat is reported as repeated. The three corrected source files were compared against the Git blob identifiers in revision 692a343. The general stock scheduler uses the full pending list, while the separate unit-layer checker in the preceding work uses all starts still live at that layer. Neither loses the last endpoint.
+## Verification examples
+Coordinate checks reproduce the earlier 34, 41, 62 and 64-piece examples. Subdividing a smallest cube in each of the latter two gives genuine 69 and 71-piece examples with nine sizes. Both pass the projection inequalities and the schedule test with extra key space for their larger counts. Seven known small square tilings pass the sweep table.
+In a cube of side four take eight unit cubes at first coordinates 0 and 3 and the two other coordinates in {0,1}. A side-two cube beginning at (1,0,0) fills the gap. Six other side-two cubes complete the dissection. The test verifies both this separated octet and the compressed eight-piece cube. Another control has sixteen odd cubes. The pure generator keeps the expected witnesses of the 29-piece example on grid 8 and the 41-piece example on grid 12. The latter attains the threshold of twenty off the grid divided by three. Corrupted examples with overlap, missing volume and an out-of-bounds coordinate all fail. The general filter again rejects the five terminal profiles retained late in the eight-size computation.
+---
+# 20   Results at nine lengths
+! Main route. The first column gives the initial family and, where split, the number of halves. Every row ends at zero after the third pass.
+| Family / halves|Profiles|After first|After second
+| 3|1,431|539|0
+| 4 / 3|115|14|0
+| 4 / 4|3,575|1,013|0
+| 4 / 5|13,096|5,972|1
+| 4 / 6|28,813|10,039|2
+| 8 / 4|192|40|0
+| 8 / 5|2,699|1,085|0
+| 8 / 6|12,721|4,324|6
+| 9|1,233|204|0
+| 14|5,902|1,137|0
+| 15|5,712|661|0
+| 18|23,219|6,607|0
+| **Sum**|**98,708**|**31,635**|**9**
+The 98,708 family records contain 89,089 different inventories across families. The schedule and planar visit allowances are respectively (300,45), (20000,200) and (350000,900). The programs carry unresolved cases into the next pass. No schedule is unresolved after the last pass.
+## A separate terminal check
+The nine distinct late profiles have scales 24 and 32. The older general placement filter rejects eight at its first setting and the last one under DEEP. A second checker, the earlier alternative implementation with capacity raised to nine labels, rejects all nine under REFINE. It records 9,438 local square cutoffs and 18,081 local box cutoffs. These conservatively allow local possibilities. None leaves a final profile.
+> Combining this computation with the uniform and family exclusions in the eight-length work gives the lower bound of ten distinct lengths. Pages 22–24 explain the cross-checks, intermediate inventory tests and the projection correction.
+---
+# 21   Checking the streams
+! A separate implementation of the pure witness argument and a supplementary data check
+## Reconstructing the main inventory
+The program direct.cpp in independent-audit reads the earlier triple table, the family grids, the integrated scale bounds and the small projection tables. It implements the witness chain using separate code. It starts from all initial rows compatible with a chosen half count, replaces their half count by the exact count, then removes dominated rows. It sorts and merges identical seeds before choosing unforced labels in descending order.
+For each support it uses suffix gcds of consecutive differences of cubes, bounds on the volume left for the other labels and all packing ceilings. It computes the partner sums on page 6 directly, by a double loop over the labels. In each of twelve cases the resulting sorted stream agrees byte for byte with the primary generator. This comparison uses the same necessary mathematical conditions, the same earlier families and some common numerical tables.
+## Supplementary schedules
+An exploratory calculation that also used mixed sections supplied 53 lists after inventory filters. Their combined 224,596 entries include repeats. Each list was checked for count, volume, primitivity, packing, initial support and moment conditions. The corrected schedule passes give 57,770, then 17, then zero entries. The 17 give exactly the same nine distinct late profiles as on page 21.
+The two sets of inventory screens differ. Merging supplementary lists within each family gives 160,857 records. There are 2,983 main-route records missing from the corresponding supplementary sets. Replaying that difference gives 110 after one pass and zero after two. The supplementary lists together with this difference contain every primary record with the correct family.
+> Coverage comes from the pure witness induction and complete inventory enumeration. No exhaustiveness assumption on the historical mixed-section generator is needed. Only the supplied post-filter lists and their schedule checks are included for that calculation.
+---
+# 22   Tests on intermediate grids
+! The following tests apply to completed inventories in the main calculation.
+For Q in an eligible family, write Q = q₀g with initial grid q₀. At each d > 1 dividing g, take the grid Q/d. All initial cubes are integral there. Compute the actual active count from sides nonzero modulo d. It cannot be zero, by primitivity. Its lower bounds include those on pages 3–5.
+When the cap and budget are covered by the lift table, there must be a lift of factor f dividing d, with every required numerator t represented at side t d/f and with the required multiplicity. Check its rounded energy and the earlier thresholds. Apply the initial support mask only at the initial grid and q₀ ≤ 6. For larger budgets or caps the code permits looser multiplicity tests by factor, or the possibility of four equal half-integral squares.
+## Outside the lift table
+At any such grid, at most 37 pieces are active because the initial stock contains at least ten pieces. Use four equal half-integral squares as one possible witness. Otherwise take m from 6 to 10 and a denominator f dividing d that passes the threshold table. The previous work bounds f by 55 in this range. At least m active pieces must become integral on scaling by f. If f < d, at least eight pieces remain nonintegral there. With twelve or fewer remaining the further factor must be two, by page 5. These are deliberately weak necessary tests.
+## Multiplicities
+In the small table, each required length must be present at the given multiplicity. The implementation uses nine seven-bit fields. Counts are at most 47. Setting bit six of each field before subtracting the required counts prevents borrowing between fields. Every bit six survives precisely when every required count is met. The separate implementation checks the sorted multiset by consuming copies directly.
+## Final-grid divisors
+For every divisor test from page 6 use the actual inventory. The estimate with the ceiling of the largest retained length gives S ≥ d²a and C ≥ d²a. Together with the volume bounds it also gives S³ ≥ d⁶V and C³ ≥ d³V². The prefix sums in moment.cpp evaluate the two inequalities through a fixed cube in descending side order. Each comparison excludes the selected occurrence only once.
+---
+# 23   Covering the extra transitions
+! This page records a correction made during the computation. It is distinct from the previous audit's memo-key repair.
+The first projection attempt in this project tried new starts only at an expiration or at zero. It could miss a group starting while older intervals remained live. For the pure projection table the exhaustive calculation with the corrected transition recovers one extra record. The additional numerators at c = 8, f = 2 are
+= 9, 7, 5, 5, 3, 3, 3, 3.
+The companion file eventexample.txt shows the two interval assignments as triples of starting coordinates and side. They illustrate this necessary test only. For example two intervals begin at first coordinate 2 without a previous end there. Neither these intervals nor the recovered record assert completion of a square or a cube.
+## Why the event rule matters
+For a partial projection there may be spare transverse width. An unused group whose width is zero modulo f may enter before the next end. Page 7 tests for such an opportunity on every tick. The old sweep.txt with 50 rows is retained solely as a regression comparison. Both the recurrence and the main inventory search use exact.txt with all 51 rows.
+An additional program, pulses.cpp, independently visits every integral tick through the length bound, without jumping to an end and without a visit limit. It records the shortest duration for each overlap graph and checks all disjoint pairs of graphs. It recovers the same 51 rows and costs from the 8,106 candidate lifts. It also reproduces the projections of the 88, 612 and 951 bounded lifts.
+## Why full layers can jump
+A complete layer already covers the whole area. An extra start before an end or a change of the fixed stock would exceed that area. Its search may jump to the next such event. At time t every active unpinned cube has a future end strictly greater than t and at most Q. A lookup that omitted those ending at Q could identify distinct states. The scheduler in this package includes the final tick, checks the exact key after hashing and keeps each template and central window separate.
+---
+# 24   Audit notes and sources
+! Ivaj · Computer-assisted partial result
+## Evidence
+The primary replay regenerates all twelve main lists and compares the hashes at each schedule stage. A second inventory implementation and separate checks of the duration cones, lifts, scale recurrence and four small grids are included. They reuse earlier data and mathematical reductions. The order-pair enumeration and the main layer scheduler are shared. The nine late profiles are also checked using two earlier programs. A resource limit never certifies failure. The two retained order cases on page 10 are among the fourteen taken through the complete bounded lift calculation.
+## Positive controls
+All counts from 48 occur by taking bases 48 through 54 and repeatedly replacing one cube by eight. For 48 split three cells of the 3 by 3 by 3 grid. For 50 merge opposite 2 by 2 by 2 blocks in the 4 by 4 by 4 grid. The seven-length package supplies coordinates for 49, 51, 54 and for 45 and 46, which give 52 and 53 by one split. The checker verifies each unit cell. These constructions do not exclude 47.
+## Scope and attribution
+The result relies on the previous exclusions through eight lengths and the other initial families at nine. No unrestricted answer at 47 follows. Ivaj used OpenAI Codex for the mathematics, software, writing and computational checks. The geometric deductions are written arguments. This extension has no new Lean proof and makes no claim of human peer review.
+## Selected sources
+@ Ivaj, Eight-length audit and calculations, revision 692a343|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/692a343843dc1614c519565931f59b435576401e/eight-sizes
+@ Ivaj, Seven-length baseline, revision 1e3f82a|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/1e3f82a/seven-sizes
+@ P. Erdős, Remarks on some problems in number theory, 1974, p. 199, §II|https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3
+@ Problem statement and contributions · Erdős Problem a Day|https://erdosproblemaday.com/problem/769
+@ M. Hudelson, Dissecting d-Cubes into Smaller d-Cubes, 1998|https://doi.org/10.1006/jcta.1997.2837
+@ P. Connor and P. Marmorino, Decomposing cubes into smaller cubes, 2018|https://doi.org/10.1007/s00022-018-0424-4
+@ B. Prather, Hypercubic Self-Tilings, 2019, §4|https://arxiv.org/pdf/1910.06206#page=4
+---
+# 25   The four smallest grids at higher orders
+! The recursion leaves only Q = 20, 21, 22 and 24 below 27 at r ≥ 10. This separate calculation excludes all four, without a nine-label assumption.
+## An inventory enumeration
+A largest cube has side at most Q − 9. Nine other distinct positive integer lengths must each fit alongside it. Visit the integers i from Q − 9 down to 2, assigning each multiplicity from zero through the remaining count. Require that the total count of sides at least i be at most ⌊Q/i⌋³ and the sides of any two different cubes sum to at most Q. The remaining volume with l pieces of sides at most i lies in [l, li³]. Reserve enough pieces for ten labels and assign the final remainder to side one, checking count and volume exactly.
+The first column of counts uses these tests. Next require a row of the triple table on a dividing grid with its lower counts available. Last require primitivity and the projection tests of pages 3–6. The maximum label count after the triple test is at most twelve, checked before storing each label.
+| Q|Inventories|Triple support|After projections
+| 20|15,697|84|3
+| 21|158,976|535|249
+| 22|341,860|278|81
+| 24|3,225,601|27,508|4,935
+## Uniform triples
+In a triple with just one size each section has d equal intervals per edge and cost d³ ≤ 47, so d is 2 or 3. Delete its three slabs in turn. Each normal line loses one interval of length Q/d. Cubes to one side stay fixed and the others shift by Q/d. Each perpendicular section is a full grid of equal squares, forced row by row from the boundary. It remains a grid with one fewer column in the shortened direction. This leaves an integral cube of side L = Q(d − 1)/d ≤ 16 with at least nine labels. Yet an integral tiling has at most ⌈L/2⌉ labels. If the largest side s exceeds L/2, the other labels are at most L − s. Otherwise the bound is immediate.
+## Remaining families
+Of the 5,268 profiles, 23 lack any nonuniform support. For every other profile test every compatible nonuniform family by page 20 with r slots. The 5,714 pairs leave 4,542 after one pass, one after two and zero after three. At Q ≤ 22 the earlier general filter also eliminates all 333 profiles. The files q24.log and remaining-high.txt give the breakdown and the resulting joint bounds.
