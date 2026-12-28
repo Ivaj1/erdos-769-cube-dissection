@@ -1,0 +1,25 @@
+anchor 1 (2,1,) count 7 1=1/2 2=1/4 3=2/8 4=6/16 5=22/32 6=104/48 7=485/72 8=4653/144 tries 2244453 pos 54637 area 10885 cumulative profiles 833
+anchor 2 (3,1,) count 19 1=1/3 2=2/6 3=1/6 4=0/0 5=0/0 6=0/0 7=0/0 8=0/0 tries 454 pos 14 area 3 cumulative profiles 833
+anchor 3 (3,2,1,) count 13 2=1/3 3=1/6 4=2/12 5=1/12 6=4/24 7=6/24 8=4/24 tries 24868 pos 461 area 40 cumulative profiles 833
+anchor 4 (4,2,1,) count 10 2=1/4 3=2/8 4=8/16 5=48/32 6=246/48 7=2606/96 8=34568/96 tries 11410956 pos 380935 area 84341 cumulative profiles 2580
+anchor 5 (4,3,1,) count 19 2=1/4 3=1/8 4=0/0 5=0/0 6=0/0 7=0/0 8=0/0 tries 809 pos 17 area 1 cumulative profiles 2580
+anchor 6 (5,3,2,1,) count 18 3=1/5 4=2/10 5=1/10 6=3/20 7=6/20 8=4/20 tries 17102 pos 294 area 31 cumulative profiles 2580
+anchor 8 (6,3,2,1,) count 12 3=1/6 4=2/12 5=11/24 6=99/48 7=715/48 8=3885/48 tries 3047158 pos 76779 area 15702 cumulative profiles 2797
+anchor 9 (6,4,2,1,) count 16 3=1/6 4=2/12 5=9/24 6=16/24 7=14/24 8=54/48 tries 218764 pos 4322 area 223 cumulative profiles 2797
+anchor 10 (7,4,3,2,1,) count 19 4=1/7 5=3/14 6=3/14 7=1/14 8=0/0 tries 13057 pos 259 area 13 cumulative profiles 2797
+anchor 11 (7,5,2,1,) count 22 3=1/7 4=0/0 5=0/0 6=0/0 7=0/0 8=0/0 tries 1100 pos 14 area 0 cumulative profiles 2797
+anchor 13 (8,4,3,2,) count 20 3=1/8 4=4/16 5=8/16 6=9/16 7=5/16 8=1/16 tries 31659 pos 604 area 77 cumulative profiles 2797
+anchor 14 (9,4,3,2,) count 21 3=1/9 4=2/9 5=1/9 6=0/0 7=0/0 8=0/0 tries 5534 pos 56 area 4 cumulative profiles 2797
+anchor 15 (10,4,3,2,) count 22 3=1/10 4=3/10 5=2/10 6=0/0 7=0/0 8=0/0 tries 3369 pos 76 area 7 cumulative profiles 2797
+anchor 16 (10,6,4,3,2,) count 18 4=1/10 5=4/20 6=9/20 7=37/40 8=170/40 tries 113306 pos 2890 area 401 cumulative profiles 2799
+anchor 17 (11,5,4,3,2,) count 23 4=1/11 5=2/11 6=1/11 7=0/0 8=0/0 tries 951 pos 43 area 4 cumulative profiles 2799
+anchor 18 (12,6,4,3,2,) count 15 4=1/12 5=7/24 6=66/48 7=506/48 8=2756/48 tries 1891985 pos 64919 area 13426 cumulative profiles 2974
+profiles 2974 maxq 108
+1 2 maxq 3
+2 6 maxq 6
+3 14 maxq 10
+4 35 maxq 16
+5 119 maxq 32
+6 560 maxq 48
+7 4381 maxq 96
+8 46095 maxq 144

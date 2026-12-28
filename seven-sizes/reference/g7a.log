@@ -1,0 +1,11 @@
+anchor 3 (3,2,1,) count 13 2=1/3 3=3/9 4=10/18 5=82/36 6=1119/90 7=26584/180 tries 38699741 pos 438158 area 51095 cumulative profiles 18533
+anchor 4 (4,2,1,) count 10 2=1/4 3=4/12 4=37/36 5=545/72 6=12839/204 7=534245/432 tries 502234536 pos 8542492 area 1138331 cumulative profiles 336518
+anchor 5 (4,3,1,) count 19 2=1/4 3=3/12 4=10/24 5=73/48 6=892/100 7=11596/200 tries 41846030 pos 494791 area 27680 cumulative profiles 336891
+profiles 336891 maxq 408
+1 0 maxq 0
+2 3 maxq 4
+3 10 maxq 12
+4 57 maxq 36
+5 700 maxq 72
+6 14850 maxq 204
+7 572425 maxq 432

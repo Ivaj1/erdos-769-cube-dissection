@@ -1,0 +1,7 @@
+H {4: 2, 5: 8, 6: 16, 7: 25, 8: 51, 9: 82, 10: 170, 11: 274, 12: 585, 13: 945}
+direct 40 (554880, 2, 7, (1,))
+direct 47 (17974400, 2, 7, (1,))
+uniform halves 1109760
+other anchors (8878080, 4, 10, (2, 1))
+all scales 8878080
+max prime multiplier bound 274

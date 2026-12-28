@@ -1,0 +1,15 @@
+17 whole-plane inputs -> 138 exact triples, 18 supports
+Old prefilter 16..1620: [465, 73, 110, 34, 12] 694 / six-label output: 60 scales 11..288
+Grid bounds from graph maxima: 540800 (4792320, 4, 10) F(37) = 1198080
+Unit-cell controls: 19 placements, 3 invalid cases, 13 positive filter inputs
+Batch 2 largest determinant 12 above threshold 21 primitive 18 area 0 left 0
+Batch 3 largest determinant 36 above threshold 634 primitive 426 area 6 left 0
+Batch 4 largest determinant 52 above threshold 2048 primitive 1368 area 0 left 0
+Clipped box (1, 2, 2, 2, 3) 27 nonzero vertices, determinant at most 64
+Clipped box (2, 2, 2, 2, 2) 15 nonzero vertices, determinant at most 64
+All 16 nonuniform supports, preliminary and refined maxima 2736 1296
+47/7 distinct 459583 seven halves 30395 of which in 40/6 list 4112
+Direct inputs Q <= 55 and Q > 55 211151 218037
+positive 13 retained 13 cumulative square limits 0 cube limits 30
+round2.txt 350 retained 0 cumulative square limits 22130 cube limits 124203
+Second pass complete. No unresolved profile.

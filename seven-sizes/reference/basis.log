@@ -1,0 +1,34 @@
+e 2 T 33 max det 12 cutoff 6
+det  matrices  primitive  area  lines
+7 2 2 0 0
+8 6 4 0 0
+9 5 4 0 0
+10 4 4 0 0
+12 4 4 0 0
+e 3 T 34 max det 36 cutoff 18
+det  matrices  primitive  area  lines
+19 18 18 6 0
+20 150 90 0 0
+21 66 66 0 0
+22 30 30 0 0
+23 6 6 0 0
+24 252 150 0 0
+25 12 12 0 0
+26 12 12 0 0
+27 64 36 0 0
+32 9 0 0 0
+36 15 6 0 0
+e 4 T 35 max det 52 cutoff 36
+det  matrices  primitive  area  lines
+37 72 72 0 0
+38 576 576 0 0
+39 216 216 0 0
+40 576 120 0 0
+41 24 24 0 0
+42 336 336 0 0
+44 72 0 0 0
+46 24 24 0 0
+48 140 0 0 0
+52 12 0 0 0
+e 5 T 36 box 3 2 2 2 1 nonzero vertices 27 max det 64
+e 5 T 36 box 2 2 2 2 2 nonzero vertices 15 max det 64

@@ -1,0 +1,38 @@
+Computing sections and initial sets
+Generating and filtering 47-2
+Generating and filtering 47-3
+Generating and filtering 47-4
+Generating and filtering 47-5
+Generating and filtering 47-6
+Generating and filtering 28-6
+Generating and filtering 28-7
+Generating and filtering 40-6
+Checking alternative determinants
+Generating seven-size group a
+Generating seven-size group b
+Generating seven-size group c
+Checking seven-size boards through 24
+Checking seven-size boards from 25 through 32
+Checking seven-size boards from 33 through 39
+Checking seven-size boards from 40 through 47
+Checking seven-size boards from 48 through 55
+Checking seven-size boards from 56 through 63
+Checking seven-size boards from 64 through 2500
+Refining the absolute scale bound
+Checking final batches of the exceptional initial set
+Generating the two extra uniform reductions for eight lengths
+Additional graph, eight-length and uniform-branch checks passed
+Squares, triples and geometric controls passed
+47-2 0 profiles accounted for
+47-3 1 profiles accounted for
+47-4 66 profiles accounted for
+47-5 1102 profiles accounted for
+47-6 26296 profiles accounted for
+28-6 74 profiles accounted for
+28-7 495 profiles accounted for
+40-6 5191 profiles accounted for
+28-8 2974 profiles accounted for
+40-7 105515 profiles accounted for
+47-7 429188 profiles after reduction, [81119, 143908, 59146] after screening
+Bound tables and scale regression passed
+Full replay passed. No unresolved profiles in the stated cases.

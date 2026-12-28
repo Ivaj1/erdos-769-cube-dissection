@@ -1,0 +1,15 @@
+anchor 12 (8,3,2,) count 24 2=1/8 3=6/16 4=38/32 5=450/64 6=9113/128 7=287815/256 tries 181576096 pos 4146615 area 677980 cumulative profiles 15120
+anchor 13 (8,4,3,2,) count 20 3=1/8 4=8/24 5=79/48 6=1256/96 7=33820/200 tries 18800425 pos 508813 area 70125 cumulative profiles 18844
+anchor 14 (9,4,3,2,) count 21 3=1/9 4=5/18 5=41/36 6=635/72 7=16319/180 tries 20643354 pos 284627 area 34255 cumulative profiles 49209
+anchor 15 (10,4,3,2,) count 22 3=1/10 4=7/20 5=61/50 6=1029/100 7=28802/250 tries 29401468 pos 466762 area 60914 cumulative profiles 72740
+anchor 16 (10,6,4,3,2,) count 18 4=1/10 5=11/30 6=130/60 7=3222/150 tries 1060055 pos 46373 area 5979 cumulative profiles 74001
+anchor 17 (11,5,4,3,2,) count 23 4=1/11 5=6/22 6=63/55 7=1162/110 tries 644948 pos 17830 area 2129 cumulative profiles 74615
+anchor 18 (12,6,4,3,2,) count 15 4=1/12 5=13/36 6=248/72 7=8124/216 tries 2692078 pos 115439 area 15740 cumulative profiles 87325
+profiles 87325 maxq 256
+1 0 maxq 0
+2 1 maxq 8
+3 9 maxq 16
+4 61 maxq 32
+5 661 maxq 64
+6 12474 maxq 128
+7 379264 maxq 256

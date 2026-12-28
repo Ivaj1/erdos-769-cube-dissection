@@ -1,0 +1,15 @@
+bases in residue order [49, 1, 51, 38, 39, 54, 20]
+uniform plane deletion checked at 43, 20 and a staggered section
+invalid controls rejected 3
+generator retained 29 16 8 7 4 7 2 7 1 8
+generator retained 34 12 8 1 4 18 2 7 1 8
+generator retained 36 32 16 7 8 7 4 7 2 7 1 8
+generator retained 38 4 3 1 1 37
+generator retained 39 6 3 6 2 3 1 30
+generator retained 41 24 16 1 8 18 4 7 2 7 1 8
+generator retained 43 64 32 7 16 7 8 7 4 7 2 7 1 8
+generator retained 45 8 6 1 2 36 1 8
+generator retained 46 12 6 6 4 3 2 29 1 8
+./filter retained 13 profiles, including 43 with six and 50 with seven lengths
+./small retained 13 profiles, including 43 with six and 50 with seven lengths
+./screen retained 13 profiles, including 43 with six and 50 with seven lengths

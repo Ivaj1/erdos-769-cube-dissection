@@ -1,0 +1,18 @@
+anchor 1 (2,1,) count 7 1=1/2 2=2/6 3=10/18 tries 214 pos 34 area 15 cumulative profiles 0
+anchor 2 (3,1,) count 19 1=1/3 2=4/9 3=11/18 tries 501 pos 80 area 20 cumulative profiles 1
+anchor 3 (3,2,1,) count 13 2=1/3 3=3/9 tries 6 pos 3 area 3 cumulative profiles 1
+anchor 4 (4,2,1,) count 10 2=1/4 3=4/12 tries 9 pos 5 area 4 cumulative profiles 1
+anchor 5 (4,3,1,) count 19 2=1/4 3=3/12 tries 9 pos 5 area 3 cumulative profiles 1
+anchor 6 (5,3,2,1,) count 18 3=1/5 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 7 (5,4,1,) count 25 2=1/5 3=1/10 tries 12 pos 8 area 1 cumulative profiles 1
+anchor 8 (6,3,2,1,) count 12 3=1/6 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 9 (6,4,2,1,) count 16 3=1/6 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 11 (7,5,2,1,) count 22 3=1/7 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 12 (8,3,2,) count 24 2=1/8 3=6/16 tries 18 pos 13 area 6 cumulative profiles 1
+anchor 13 (8,4,3,2,) count 20 3=1/8 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 14 (9,4,3,2,) count 21 3=1/9 tries 0 pos 0 area 0 cumulative profiles 1
+anchor 15 (10,4,3,2,) count 22 3=1/10 tries 0 pos 0 area 0 cumulative profiles 1
+profiles 1 maxq 9
+1 2 maxq 3
+2 11 maxq 9
+3 45 maxq 18

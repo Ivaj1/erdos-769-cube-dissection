@@ -1,0 +1,25 @@
+anchor 1 (2,1,) count 7 1=1/2 2=2/6 3=6/12 4=28/24 5=224/48 6=2816/120 tries 3217781 pos 31908 area 5439 cumulative profiles 1254
+anchor 2 (3,1,) count 19 1=1/3 2=2/6 3=5/12 4=21/24 5=169/48 6=1627/72 tries 473169 pos 11621 area 3440 cumulative profiles 1564
+anchor 3 (3,2,1,) count 13 2=1/3 3=3/9 4=8/18 5=52/36 6=525/72 tries 280390 pos 6264 area 939 cumulative profiles 1769
+anchor 4 (4,2,1,) count 10 2=1/4 3=4/12 4=23/24 5=252/60 6=4639/120 tries 2418687 pos 50570 area 8532 cumulative profiles 4108
+anchor 5 (4,3,1,) count 19 2=1/4 3=1/8 4=3/16 5=13/32 6=112/64 tries 174033 pos 2164 area 169 cumulative profiles 4108
+anchor 6 (5,3,2,1,) count 18 3=1/5 4=2/10 5=10/20 6=84/40 tries 48109 pos 917 area 138 cumulative profiles 4129
+anchor 7 (5,4,1,) count 25 2=1/5 3=1/10 4=2/20 5=1/20 6=4/40 tries 73329 pos 873 area 9 cumulative profiles 4129
+anchor 8 (6,3,2,1,) count 12 3=1/6 4=5/18 5=46/36 6=640/72 tries 248765 pos 8039 area 1195 cumulative profiles 4492
+anchor 9 (6,4,2,1,) count 16 3=1/6 4=2/12 5=11/24 6=108/48 tries 109770 pos 2264 area 175 cumulative profiles 4526
+anchor 10 (7,4,3,2,1,) count 19 4=1/7 5=3/14 6=22/28 tries 2355 pos 190 area 33 cumulative profiles 4543
+anchor 11 (7,5,2,1,) count 22 3=1/7 4=2/14 5=11/28 6=94/56 tries 68874 pos 1618 area 141 cumulative profiles 4543
+anchor 12 (8,3,2,) count 24 2=1/8 3=6/16 4=33/32 5=329/64 6=3966/64 tries 924234 pos 32554 area 8934 cumulative profiles 4571
+anchor 13 (8,4,3,2,) count 20 3=1/8 4=4/16 5=28/32 6=310/64 tries 120425 pos 3328 area 542 cumulative profiles 4595
+anchor 14 (9,4,3,2,) count 21 3=1/9 4=5/18 5=40/36 6=525/72 tries 164599 pos 4984 area 956 cumulative profiles 4943
+anchor 15 (10,4,3,2,) count 22 3=1/10 4=7/20 5=58/40 6=833/80 tries 181769 pos 7351 area 1509 cumulative profiles 5126
+anchor 16 (10,6,4,3,2,) count 18 4=1/10 5=5/20 6=44/40 tries 4293 pos 501 area 79 cumulative profiles 5134
+anchor 17 (11,5,4,3,2,) count 23 4=1/11 5=6/22 6=58/44 tries 4508 pos 412 area 91 cumulative profiles 5141
+anchor 18 (12,6,4,3,2,) count 15 4=1/12 5=7/24 6=81/60 tries 8552 pos 930 area 147 cumulative profiles 5191
+profiles 5191 maxq 120
+1 2 maxq 3
+2 9 maxq 8
+3 33 maxq 16
+4 149 maxq 32
+5 1265 maxq 64
+6 16488 maxq 120
