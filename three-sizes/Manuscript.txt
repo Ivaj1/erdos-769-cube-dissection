@@ -1,14 +1,15 @@
 # A cube dissected into at most 47 cubes
-! A complete list of side lengths and multiplicities when there are at most three distinct sizes
+! Ivaj  /  Corrected proof for at most three sizes, including a separate straight-line argument
 Consider a finite dissection of a real cube into axis-parallel cubes of positive side length, with disjoint interiors. Allow the trivial one-piece dissection. There is no condition on internal face alignments, order of cuts or rationality. We use half-open boxes to assign boundaries.
 > **Theorem.** With at most three distinct side lengths, the possible numbers of pieces up to and including 47 are exactly
 = 1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46.
 There are exactly 40 primitive profiles for these dissections. A profile records the outer side, the decreasing list of sides and their corresponding multiplicities, up to common scaling. Three profiles use one size, twelve use two, and twenty-five use three. Different placements with the same data count once.
 **Consequence.** Any dissection into 47 cubes must use at least four different sides. Existence at 47 with more sizes remains undecided here. We write c(d) for the least threshold beyond which all counts, including the threshold itself, occur for a d-cube with unrestricted sizes. This result leaves c(3) undetermined.
 ## 1   Why a finite check applies to real dissections
-**Path rank.** First scale the outer cube to side 1. For each coordinate axis make a directed graph on the distinct endpoint coordinates. Each tile gives an edge from its lower to its upper coordinate, labelled by its side. A line parallel to the axis through a generic interior point of that tile avoids all parallel faces and traces a path from 0 to 1 through the edge. All vertices are thus accessible in both directions from the appropriate endpoint.
-Pool all three graphs’ source-to-sink paths. Their side-count vectors have full column rank. Indeed, suppose a real vector u, indexed by the distinct sides s, annihilates all those vectors. In each graph assign to every vertex the sum of u along a path to it from 0. This is well defined by appending a common continuation to 1. Both endpoint potentials are zero.
-For any box on these coordinates multiply the potential increments in the first two directions by the ordinary length in the third. This quantity is additive over the dissection by telescoping on the common coordinate refinement. The whole box gives zero. Each tile of side s gives u(s)²s. Thus u vanishes. The path equations have integer coefficients and right-hand side 1, so full rank gives rational sides. Coordinates are path sums. Scale to integer sides with gcd 1. All coordinates and the outer side Q are now integers.
+**Rationality by Dehn additivity.** Scale the outer side to 1. Take the finite-dimensional vector space over the rationals spanned by 1, all sides and all endpoint coordinates. For any rational-linear map f to the reals on this space vanishing at 1, assign to a box with lengths x,y,z the value f(x)f(y)z. On the common grid of face coordinates this is additive by distributivity. The outer value is zero, so ∑ n(s)f(s)²s = 0, where n(s) counts tiles of side s. All sides are positive. Each f therefore kills every s. If s were irrational, extend {1,s} to a rational basis and prescribe f(1) = 0, f(s) = 1, a contradiction. Each endpoint is a partial sum of sides on a generic axial line through a tile. Scale to integer sides of gcd 1 and integer coordinates with outer side Q.
+**All directed paths.** Now work on [0,Q)³. For each axis identify equal endpoint coordinates, wherever they occur. Each tile gives an edge from its lower to its upper coordinate, labelled by its side. A generic axial line through the interior of the tile gives one complete path containing that edge. Paths may change transverse position at every vertex. Some have no straight-line realization.
+Pool all source-to-sink paths over the three graphs. Their side-count vectors have full column rank. Indeed, suppose a real vector u, indexed by the distinct sides s, annihilates all those vectors. In each graph assign to every vertex the sum of u along a path to it from 0. This is well defined by appending a common continuation to Q. Both endpoint potentials are zero.
+Refine each axis at its own graph vertices. For any box on these coordinates multiply the potential increments in the first two directions by the ordinary length in the third. This quantity is additive over the dissection by telescoping on the common coordinate refinement. The whole box gives zero. Each tile of side s gives u(s)²s. Thus u vanishes. Every such path gives an integer count row of scalar product Q with the side vector. Only the larger family of all paths is used for this rank assertion.
 **A divisor.** In dimension d, if there are at most d distinct sides, some side divides Q. Assign each side s its own axis j and integrate the product of exp(2πi x_{j}/s) over those axes, using constant factors on unused axes. Each tile integrates to zero because its own factor completes a period. On the whole cube the separated product vanishes only if some Q/s is an integer. We will also apply this argument in dimension two.
 ---
 # Bounds before enumeration
@@ -35,7 +36,7 @@ With one side the totals are 1, 8 and 27. With two, take a divisor side X and le
 # Generating the three-size list
 ! One short path and one independent path suffice. All loops have explicit endpoints.
 ## 4   Choosing a divisor and a short equation
-Take X to be the largest side dividing Q, and call the other two sides Y > Z. Attach the limits (3,8,45) to (A,B,C) and denote the corresponding permuted limits by M_{X}, M_{Y}, M_{Z}. Each directed path uses at most these counts by the bounds on A,B and because there are at most 45 tiles of side C. A path cannot repeat an edge. For r = Q/X we also have 2 ≤ r ≤ M_{X}, using n(C)C ≥ Q when X = C.
+Take X to be the largest side dividing Q, and call the other two sides Y > Z. Attach the limits (3,8,45) to (A,B,C) and denote the corresponding permuted limits by M_{X}, M_{Y}, M_{Z}. Each directed path uses at most these counts by the bounds on A,B and because there are at most 45 tiles of side C. A path increases strictly in one axis, so it cannot repeat an edge. Its size counts are bounded by their multiplicities and its total count by the number of tiles. For r = Q/X we also have 2 ≤ r ≤ M_{X}, using n(C)C ≥ Q when X = C.
 In §§4–5, k denotes a coefficient, independent of the total number of tiles. There exists a full line with i tiles of side Y, j of side Z and r−k of side X, where
 = iY + jZ = kX,     1 ≤ i+j ≤ 3,     1 ≤ k ≤ r.                                      (1)
 For r > 3 choose the short line from §2. It cannot consist entirely of X, and we additionally impose i+j+r−k ≤ 3. For r ≤ 3 we must ensure that the line actually meets a non-X tile.
@@ -43,10 +44,10 @@ Let U be the union of all Y- and Z-tiles, of volume V. Some coordinate projectio
 = [n(Y)Y²+n(Z)Z²]/P ≤ [n(Y)+n(Z)]^{1/3} V^{2/3}/P < 4.
 Thus a generic line through U provides (1) also in this case.
 ## 5   Two complete finite enumerations
-By full path rank, the path rows projected to their Y,Z counts span two dimensions. A second path therefore supplies uY+vZ = hX with 0 ≤ u ≤ M_{Y}, 0 ≤ v ≤ M_{Z}, 1 ≤ h ≤ r and D = iv−ju ≠ 0. Solving the two equations gives
+Projection onto the Y,Z columns maps the span of all path rows onto the plane. Since (i,j) from (1) is nonzero, at least one path projects off its span. This path can mix lines. Its X-count is at most r−1 because it has a non-X edge. Subtracting its X-count from r gives h. Thus it supplies uY+vZ = hX with 0 ≤ u ≤ M_{Y}, 0 ≤ v ≤ M_{Z}, 1 ≤ h ≤ r and D = iv−ju ≠ 0. Solving the two equations gives
 = (X,Y,Z) proportional to (D, kv−jh, ih−ku).                                  (2)
 **Enumeration E.** Loop over the three choices of X and all integer coefficients in these ranges, with i,j nonnegative. Keep (2) only if all entries have the same strict sign. Take absolute values and divide by their gcd. **Enumeration D.** Alternatively, skip the second path entirely. Equation (2) implies X divides |D|, so try 1 ≤ X ≤ max(i M_{Z}, j M_{Y}) and every 0 < Z < Y < rX satisfying (1) and gcd(X,Y,Z) = 1. In particular Q ≤ 1080. The three respective bounds are 3·135, 8·135 and 45·24.
-For both, require Q = rX, A > B > C and the stated largest divisor choice. Apply §2 and enumerate positive integer multiplicities of sum at most 47 with exact volume. Include all three packing bounds and the lower mean bound. Remove duplicate profiles. E gives 203 and the larger search D gives 243. The loops on page 5 finish the full list.
+For both, require Q = rX, A > B > C and the stated largest divisor choice. Apply §2 and enumerate positive integer multiplicities of sum at most 47 with exact volume. Include all three packing bounds and the lower mean bound. Remove duplicate profiles. E gives 203 and the larger search D gives 243. The loops on page 5 finish the full list. Page 8 derives coverage independently using only lines.
 ---
 # A separate check for exactly 47
 ! This page uses E and elementary capacity bounds. It bypasses the full recursive test on page 5.
@@ -63,7 +64,7 @@ For fixed sides, loop over 1 ≤ a ≤ ⌊Q/A⌋³. The only possible multiplici
 | 9 · 3,2,1 | 23,12,12 | Capacity | 9 < 12
 **Q = 15.** Each section has counts i,j,k with 25i+9j+k = 225, j ≤ 4 and k ≤ 17. The only (j,k) are (0,0), (1,16), (2,7), (4,14). Hence 2j ≤ k. Summing gives 2·3·4 ≤ 17, impossible.
 ## 6   Packing cubes of sides 2 and 3
-Let F_{d}(n) bound the number of side-2 cubes packed beside n side-3 cubes in dimension d at fixed Q. Use F_{1}(j) = ⌊(Q−3j)/2⌋. To compute F_{d+1}(n), enumerate all nonnegative integer starts x₀,…,x_{Q−3} of the n side-3 cubes along one axis, summing to n. Extend by zeros. Write j_{t} = x_{t}+x_{t−1}+x_{t−2}. Discard if any j_{t} > ⌊Q/3⌋^{d}. For each retained vector take
+Let F_{d}(n) bound the number of side-2 cubes packed beside n side-3 cubes on our integer grid in dimension d at fixed Q. Use F_{1}(j) = ⌊(Q−3j)/2⌋. To compute F_{d+1}(n), enumerate all nonnegative integer starts x₀,…,x_{Q−3} of the n side-3 cubes along one axis, summing to n. Extend by zeros. Write j_{t} = x_{t}+x_{t−1}+x_{t−2}. Discard if any j_{t} > ⌊Q/3⌋^{d}. For each retained vector take
 = min   ∑_{t in I} F_{d}(j_{t})     over I ⊆ {0,…,Q−1} meeting every adjacent pair.
 Each side-2 cube spans two consecutive layers and meets a selected one, so the sum is an upper bound by induction. Maximize this minimum over the retained vectors. The two passes give the following small check. The last column counts start vectors for the final pass.
 | Q | n | F₂(0), F₂(1), … | Vectors
@@ -112,6 +113,77 @@ Check.lean proves the nine-row list and the finite spectrum equality using nativ
 **Profiles ending in 1.** If A divides Q, take the last a positions of the A-grid in lexicographic order of lower corners. Otherwise a = 1 and place that cube at the origin. For three sizes take the first b positions of the origin-based B-grid avoiding the A-cubes, in increasing order, omitting incomplete grid cells. Fill the remaining space with unit cubes. For Q = 6 and a = 6 with A = 3 this leaves a 3 × 3 × 6 strip, accommodating up to three 2-cubes in a row. For two sizes ending in 1 skip the B-grid step. The one-size cases are uniform grids.
 **Profiles ending in 2.** At Q = 8 with two sizes, tile the corner cube of side 6 with 3-cubes and its complement with 2-cubes. At Q = 9 use 3-cubes outside the corner cube of side 6. Fill that corner with 2-cubes, replacing eight of them by a single 4-cube for the three-size case. At Q = 12 start with eight 6-cubes. Subdivide one into eight 3-cubes and another into twenty-seven 2-cubes. This completes the proof.
 ## 10   Review context and reproducibility
-This AI-assisted note addresses the restricted three-dimensional claim left outside the earlier review verdict. That verdict covered c(d) ≥ ⌈3^{d}/18⌉ and c(4) ≥ 52. Neither bound is used here. The programs were written for this note by the same assistant. External verification of the restricted claim is still pending. The archive includes the stand-alone specification, programs, coordinate certificates and test logs.
+The first review covered c(d) ≥ ⌈3^{d}/18⌉ and c(4) ≥ 52. This note uses neither result. Subsequent feedback supplied the counterexample discussed on page 7 and reported the same restricted totals. The following pages give a fresh check and a classification of deficient ranks. We thank the b59afa reviewers for identifying the error. OpenAI Codex assisted with the arguments, code and audit. No human review is claimed.
 @ Review record · Erdős Problem a Day, submission b59afa|https://erdosproblemaday.com/submission/b59afa
 @ Earlier submission code · fixed revision 30ecd0e (context only)|https://github.com/Ivaj1/erdos-769-cube-dissection/commit/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9
+
+---
+# Which rows have full rank?
+! Correction to §5 of the original Spanish report, PDF page 6, with a test inside the cutoff
+> We withdraw the full-rank claim for straight-line counts. The full-rank lemma applies to the count rows of all directed paths in the coordinate graphs. Only the short row has to come from a line.
+## 11   The alternating-octant example
+Cut a cube of side 6 into eight octants of side 3. Index their lower corners by 3(i,j,k) for bits i,j,k. Keep the four even-parity octants. In each odd octant place a side-2 cube at its lower corner and fill the remaining 19 cells with units. Thus 4·27 + 4·8 + 76 = 216 and the total count is 84. This example tests a general lemma and lies outside the 47 cutoff.
+Every generic axial line crosses one even and one odd octant. In the odd one it meets the side-2 cube and one unit, or three units. For sides (3,2,1) the only line rows are (1,1,1) and (1,0,3). Per axis their frequencies on the 36 transverse unit cells are 16 and 20. Both rows annihilate (−3,2,1), and they are independent. Their rank is two.
+In a fixed coordinate graph, edges from 0 to 3 and from 3 to 6 exist on different lines. Together they give (2,0,0), which has nonzero pairing with that annihilator. The determinant of the three rows has absolute value 6. This is precisely where a proof limited to lines would fail. A common continuation works for coordinate paths, even when it would leave a physical line.
+**Original calculation.** In perfiles.cpp the first row p can be chosen to have length two or three by the mean bound in §2. Complete it to a basis of path rows p,q,r. The differences q−p and r−p are independent and perpendicular to the side vector. Their cross product therefore gives the required ray. Each path uses between 2 and 47 distinct tile edges, has total length Q and obeys the bounds in §§2 and 4. The two-size case uses one difference and its perpendicular. No realization test is imposed on the auxiliary rows.
+## 12   Three examples with at most 47 tiles
+**36 pieces.** With Q = 4 keep the four even octants of side 2 and fill the other four with units. The sole line row is (1,2), while (2,0) is a path row.
+**43 pieces, first profile.** With Q = 8 keep the four even octants of side 4. Tile the four remaining octants with 32 cubes of side 2, then split one into units. This gives multiplicities (4,31,8) for sides (4,2,1). The line rows are (1,2,0) and (1,1,2).
+**43 pieces, second profile.** At Q = 8 keep seven octants of side 4. In the eighth keep its four even suboctants of side 2 and fill the rest with units. The multiplicities are (7,4,32). Lines give just (2,0,0) and (1,1,2). With X = 4 the projected line rows on (Y,Z) span only one dimension. The mixed path (1,2,0) gives the missing direction. In (1) and (2) we can take
+= (i,j,k) = (1,2,1),    (u,v,h) = (2,0,1),    (D,kv−jh,ih−ku) = (−4,−2,−1).
+The generator therefore recovers (4,2,1) exactly. There is no second independent projected line in this placement. Its profile also has a different placement of full line rank. All four constructions are checked by cells, line frequencies and path enumeration in rank_checks.py.
+---
+# A proof using only straight lines
+! This alternative uses the Dehn argument, the divisor lemma and the short-line estimate. It needs no path-rank lemma.
+## 13   Separate the projected ranks
+Take exactly three sizes. Use X, Y, Z and r from §4, and choose a genuine short row as in (1). Here we consider only the counts of actual generic axial lines, pooled over all axes. Project them to their Y,Z columns. The projected rank is at least one since both sizes occur.
+**Rank two.** Some genuine line projects off the span of (i,j), so (2) follows exactly as in §5. Enumeration E uses an upper set of possible pairs. It need not verify that both rows can be simultaneously realized. This case allows the full, unprojected line rank to be either two or three.
+**Rank one.** All nonzero projected line rows are positive multiples of a common primitive pair. Both entries must be positive, since every tile is met by a generic line. By (1) their sum in the short row is at most three. No multiple greater than one is possible there. Hence the short pair itself is primitive and
+= (i,j) ∈ {(1,1), (1,2), (2,1)}.
+The mean count of side s along lines in any fixed direction is n(s)s²/Q². Consequently
+= j n(Y) Y² = i n(Z) Z²,          Y²/Z² = i n(Z) / [j n(Y)].                         (3)
+This also handles the case of only a single line type. All sizes are rational after normalization by the first paragraph of §1. Reduce the right side to lowest terms. Its numerator and denominator must be perfect squares a² and b² with a > b ≥ 1 and gcd(a,b) = 1. Both squares are at most 90 because n(Y), n(Z) ≤ 45. Thus 1 ≤ b < a ≤ 9.
+## 14   Recovering every candidate in the exceptional branch
+Loop over the three pivot choices, 2 ≤ r ≤ M_{X}, the three pairs, positive n(Y),n(Z) of sum at most 46 and 1 ≤ k ≤ r. When r > 3 apply i+j+r−k ≤ 3 as before. For each square ratio let T = ia+jb and g = gcd(T,k). From (1) the unique primitive normalization is
+= (X,Y,Z) = (T,ka,kb)/g,          Q = rX.
+Compute n(X) from volume. Reject unless it is a positive integer and the order, largest divisor, total and other bounds in §5 hold. Exactly two profiles remain at this stage.
+| Q | Ordered sides | Counts | Total
+| 8 | 4, 2, 1 | 7, 4, 32 | 43
+| 9 | 4, 3, 1 | 3, 19, 24 | 46
+Both already belong to E. The first is realized on page 7. Page 10 excludes deficient line rank for the second, and the section test rules out the profile altogether. The pair branch produces all 203 E candidates and the exceptional branch adds none. Therefore §§6–9 apply without assuming any rank statement about coordinate graphs. The code checks (3) both by enumerating the counts and by starting from coprime a,b ≤ 9.
+---
+# Classifying deficient line rank
+! Here deficiency means rank below the number of sizes for all actual line rows pooled over the three axes.
+## 15   A finite test for affine dependence
+Fix a primitive profile (Q,S,N). Form the set R of nonnegative integer rows w with w ≤ N componentwise and w·S = Q. The mean μ of the actual rows in any direction has components N(s)s²/Q². Every actual line type occurs on a positive-area open set of transverse parameters. Pooling directions therefore expresses μ as a positive convex combination of all actual types.
+As w·S = Q ≠ 0, the linear rank of any nonempty family of rows is one plus its affine dimension. Two sizes have deficient rank only if the sole row is μ. Three sizes have deficient rank only if all actual rows equal μ or lie on one affine line through μ. In the latter case there are two rows on opposite sides of μ. For each such pair it suffices to retain the whole line in R. This relaxation allows types that no placement uses.
+For an exact test form Q²w−(N(s)s²)_{s}. Keep a row with zero centred vector as a possible singleton. For each nonzero vector divide by the gcd of its absolute entries, keeping its sign. Match opposite directions and include a row equal to the mean in the corresponding group. A separate calculation tries every pair, testing that μ is strictly between them and collecting all collinear rows. Both methods agree.
+## 16   Complete candidate table
+The two-size test gives only Q = 4 with (2,1) and counts (4,32). For three sizes the tests give these eleven cases even before the section filters. Each row family is displayed in full. A string such as 120 denotes the vector (1,2,0). “Full fibre” and the other exclusions refer only to the deficient-rank hypothesis.
+| Q and sides | Multiplicities | Possible rows | Decision
+| 6 · 3,2,1 | 2,18,18 | 030, 111 | Isolated square
+| 7 · 3,2,1 | 8,13,23 | 120, 201 | Parity
+| 8 · 4,2,1 | 4,31,8 | 104, 112, 120 | Realized, §12
+| 8 · 4,2,1 | 7,4,32 | 024, 112, 200 | Realized, §12
+| 8 · 4,2,1 | 7,6,16 | 032, 200 | Full fibre
+| 9 · 3,2,1 | 23,12,12 | 041, 300 | Full fibre
+| 9 · 3,2,1 | 24,9,9 | 041, 300 | Full fibre
+| 9 · 3,2,1 | 25,6,6 | 041, 300 | Full fibre
+| 9 · 4,3,1 | 3,19,24 | 030, 201 | Full fibre
+| 10 · 4,3,2 | 8,16,7 | 120, 201 | Plane count
+| 12 · 6,3,2 | 6,8,27 | 023, 200 | Full fibre
+The test was run on the 203 profiles of §14 and checked against the larger set of 243 from D. There is only one possible deficient-rank row family at total 47. It is the row with Q = 9 and counts (23,12,12).
+---
+# Eliminating the remaining cases
+! The exceptional placements differ from the standard constructions, even when their profiles coincide.
+## 17   Four geometric obstructions
+**Full fibre.** In six rows of the table there is a size s for which every line either consists entirely of s-cubes or misses them completely. Take s = 4 for Q = 8, s = 3 for all four Q = 9 rows and s = 6 for Q = 12. On unit cells the indicator of being covered by this size is constant along each axis. Changing coordinates one at a time connects any two cells, so the indicator is constant everywhere. This is impossible in a mixed dissection. In particular it excludes the only deficient family at 47.
+**Direct check at 47.** For Q = 9 and counts (23,12,12) the mean is (23/9,16/27,4/27). Some line has three side-3 tiles because the mean exceeds two. Its row is 300. Under deficiency every row (a,b,c) lies on the affine line through 300 and the mean. Thus 3b = 4(3−a), forcing a = 0 or 3. This gives exactly 041 and 300. The capacity argument on page 4 covers every placement, regardless of rank.
+**Isolated square, Q = 6.** The two side-3 cubes have disjoint interior projections in some coordinate. A generic perpendicular plane through the interior of one misses the other. In this plane every row and column meets the single side-3 square exactly when it meets a unit square, by the two allowed types. At least one unit square is required. Any interior point of it on generic rows and columns would have both coordinates inside the side-3 square, an overlap.
+**Parity, Q = 7.** Every line contains zero or two cubes of side 2. In the transverse unit grid choose cells with both indices even and take the corresponding lines through their centres. Each side-2 cube meets exactly one selected line, since its projection is a 2 by 2 block. Thus the number of such cubes must be even, contradicting 13.
+**Plane count, Q = 10.** In any unit layer, take the ten parallel test lines through successive rows. Say m have type 201 and the others have type 120. Their summed side-4 count is 10+m and their summed side-3 count is 2(10−m). Each must be a multiple of the corresponding side. Thus m ≡ 2 modulo 4 and m ≡ 1 modulo 3. Only m = 10 occurs in [0,10]. Every plane would miss the side-3 cubes, contradicting their presence.
+> **Corollary.** For at most three sizes and at most 47 pieces, precisely three primitive profiles admit a placement of deficient straight-line rank. They are the 36-piece profile and the two 43-piece profiles of §12. This is existence for a profile. Each of the three also admits full-rank placements. A single size always gives rank one.
+## 18   What the checks establish
+Both pre-existing sets of 40 coordinate witnesses happen to have full line rank throughout. The three exceptional placements therefore need their own tests. The new checks count all generic line types via unit-cell centres, enumerate all directed path types by endpoint recursion and use exact rational ranks. They also reject overlapping mutations that preserve volume and multiplicities.
+The rerun uses the original C++ and Python enumeration and both restricted Python calculations at the pinned revision. A fresh Lean 4.9.0 run reproduced the archived log including the native-evaluation dependency. Pages 7–10 rely on written proofs and exact Python calculations. An additional check on the C++ profiles after A+B ≤ Q gives the same twelve possible deficient families. No conclusion is drawn here about an unrestricted 47-piece dissection.
+@ Source snapshot · 676b35a5f9f83935ef2f7706aecb931242b09b9c|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/676b35a5f9f83935ef2f7706aecb931242b09b9c

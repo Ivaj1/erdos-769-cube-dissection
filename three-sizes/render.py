@@ -1,4 +1,4 @@
-"""Build the six-page note. Python 3, ReportLab, DejaVu Sans and Serif."""
+"""Build the revised ten-page note. Python 3, ReportLab, DejaVu Sans and Serif."""
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 import os
@@ -31,8 +31,8 @@ X=42
 M=W-X*2
 pages=(root/'Manuscript.txt').read_text(encoding='utf8').strip().split('\n---\n')
 c=canvas.Canvas(str(out/'E769-three-sizes.pdf'),pagesize=A4,invariant=1)
-c.setTitle('A cube dissected into at most 47 cubes | Three distinct side lengths')
-c.setAuthor('Research note prepared for Ivaj')
+c.setTitle('A cube dissected into at most 47 cubes | At most three distinct side lengths')
+c.setAuthor('Ivaj')
 c.setSubject('An exact restricted spectrum and a separate exclusion at 47')
 
 def mark(t,n):
@@ -117,14 +117,14 @@ for num,block in enumerate(pages,1):
     c.setFillColor(blue)
     c.drawString(X,H-30,'ERDŐS  /  769      DISCRETE GEOMETRY')
     c.setFont('body',8.4)
-    c.drawRightString(W-X,H-30,'REVIEW NOTE      28 DEC 2026')
+    c.drawRightString(W-X,H-30,'IVAJ     /     REVISED      28 DEC 2026')
     c.setStrokeColor(line)
     c.setLineWidth(.8)
     c.line(X,H-39,W-X,H-39)
     c.line(X,37,W-X,37)
     c.setFont('body',8.1)
     c.setFillColor(gray)
-    c.drawString(X,22,'THREE SIDE LENGTHS     /     EXACT FINITE CLASSIFICATION')
+    c.drawString(X,22,'AT MOST THREE SIDE LENGTHS     /     EXACT FINITE CLASSIFICATION')
     c.setFont('bold',8.5)
     c.drawRightString(W-X,22,f'{num:02d}    /    {len(pages):02d}')
     s=11.3

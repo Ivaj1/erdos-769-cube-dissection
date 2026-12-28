@@ -1,0 +1,117 @@
+# A cube dissected into at most 47 cubes
+! A complete list of side lengths and multiplicities when there are at most three distinct sizes
+Consider a finite dissection of a real cube into axis-parallel cubes of positive side length, with disjoint interiors. Allow the trivial one-piece dissection. There is no condition on internal face alignments, order of cuts or rationality. We use half-open boxes to assign boundaries.
+> **Theorem.** With at most three distinct side lengths, the possible numbers of pieces up to and including 47 are exactly
+= 1, 8, 15, 20, 22, 27, 29, 34, 36, 38, 39, 41, 43, 45, 46.
+There are exactly 40 primitive profiles for these dissections. A profile records the outer side, the decreasing list of sides and their corresponding multiplicities, up to common scaling. Three profiles use one size, twelve use two, and twenty-five use three. Different placements with the same data count once.
+**Consequence.** Any dissection into 47 cubes must use at least four different sides. Existence at 47 with more sizes remains undecided here. We write c(d) for the least threshold beyond which all counts, including the threshold itself, occur for a d-cube with unrestricted sizes. This result leaves c(3) undetermined.
+## 1   Why a finite check applies to real dissections
+**Path rank.** First scale the outer cube to side 1. For each coordinate axis make a directed graph on the distinct endpoint coordinates. Each tile gives an edge from its lower to its upper coordinate, labelled by its side. A line parallel to the axis through a generic interior point of that tile avoids all parallel faces and traces a path from 0 to 1 through the edge. All vertices are thus accessible in both directions from the appropriate endpoint.
+Pool all three graphs’ source-to-sink paths. Their side-count vectors have full column rank. Indeed, suppose a real vector u, indexed by the distinct sides s, annihilates all those vectors. In each graph assign to every vertex the sum of u along a path to it from 0. This is well defined by appending a common continuation to 1. Both endpoint potentials are zero.
+For any box on these coordinates multiply the potential increments in the first two directions by the ordinary length in the third. This quantity is additive over the dissection by telescoping on the common coordinate refinement. The whole box gives zero. Each tile of side s gives u(s)²s. Thus u vanishes. The path equations have integer coefficients and right-hand side 1, so full rank gives rational sides. Coordinates are path sums. Scale to integer sides with gcd 1. All coordinates and the outer side Q are now integers.
+**A divisor.** In dimension d, if there are at most d distinct sides, some side divides Q. Assign each side s its own axis j and integrate the product of exp(2πi x_{j}/s) over those axes, using constant factors on unused axes. Each tile integrates to zero because its own factor completes a period. On the whole cube the separated product vanishes only if some Q/s is an integer. We will also apply this argument in dimension two.
+---
+# Bounds before enumeration
+! All inequalities below are necessary. None presupposes that the tiles form a layered dissection.
+## 2   Packing and a short line
+For 2 ≤ k ≤ 47 write A > B > C for the sides present, omitting C in the two-size case. Let n(s) denote multiplicity. For any threshold s there are at most ⌊Q/s⌋³ tiles of side at least s. In each direction use the lattice of spacing s starting at the remainder Q mod s inside [0,Q). It has ⌊Q/s⌋ points. Every half-open interval of length at least s contains one. Distinct tiles contain distinct product points. The same argument holds in any dimension with the corresponding power.
+The projections of two different tiles have disjoint interiors along some coordinate, so A+B ≤ Q. Volume gives Q < 4A. A generic line parallel to an axis meets at least two tiles for k > 1. With the line chosen uniformly on the transverse square, its mean count satisfies
+= 2 ≤ ∑ n(s)s² / Q² ≤ k^{1/3} < 4.
+The right inequality follows from Hölder and ∑ n(s)s³ = Q³. In particular some full line meets at most three tiles.
+**The second side.** We have Q < 9B. If A ∤ Q, every generic line meets a smaller tile, giving Q² ≤ (k−n(A))B² ≤ 46B². Otherwise r = Q/A is 2 or 3 and n(A) ≤ r³−1. From the volume left for smaller cubes,
+= B³/Q³ ≥ (1−n(A)/r³)/(47−n(A)) ≥ 1/567 > 1/729.
+For each r the middle expression decreases with n(A) and at the endpoint it is 1/[r³(48−r³)]. If neither A nor B divides Q, every generic parallel plane meets a C-cube by the two-dimensional divisor argument. Integrating the count gives n(C)C ≥ Q.
+## 3   One or two sides
+With one side the totals are 1, 8 and 27. With two, take a divisor side X and let Y be the other. Then Q = rX with 2 ≤ r ≤ 8. Since gcd(X,Y) = 1, volume forces n(Y) = tX³ and n(X) = r³−tY³. Thus 1 ≤ X ≤ 3. Loop over these r,X, over 1 ≤ Y ≤ Q−X coprime to X and different from X, and over 1 ≤ t ≤ ⌊46/X³⌋. Retain positive multiplicities of total at most 47 satisfying both packing bounds. After sorting sizes and removing duplicates this gives the entire table.
+| Q | A, B | Multiplicities in the same order | Profiles
+| 3 | 2, 1 | (1,19) | 1
+| 4 | 2, 1 | (i,64−8i) for 3 ≤ i ≤ 7 | 5
+| 4 | 3, 1 | (1,37) | 1
+| 6 | 2, 1 | (25,16), (26,8) | 2
+| 6 | 3, 1 | (7,27) | 1
+| 8 | 3, 2 | (8,37) | 1
+| 9 | 3, 2 | (19,27) | 1
+---
+# Generating the three-size list
+! One short path and one independent path suffice. All loops have explicit endpoints.
+## 4   Choosing a divisor and a short equation
+Take X to be the largest side dividing Q, and call the other two sides Y > Z. Attach the limits (3,8,45) to (A,B,C) and denote the corresponding permuted limits by M_{X}, M_{Y}, M_{Z}. Each directed path uses at most these counts by the bounds on A,B and because there are at most 45 tiles of side C. A path cannot repeat an edge. For r = Q/X we also have 2 ≤ r ≤ M_{X}, using n(C)C ≥ Q when X = C.
+In §§4–5, k denotes a coefficient, independent of the total number of tiles. There exists a full line with i tiles of side Y, j of side Z and r−k of side X, where
+= iY + jZ = kX,     1 ≤ i+j ≤ 3,     1 ≤ k ≤ r.                                      (1)
+For r > 3 choose the short line from §2. It cannot consist entirely of X, and we additionally impose i+j+r−k ≤ 3. For r ≤ 3 we must ensure that the line actually meets a non-X tile.
+Let U be the union of all Y- and Z-tiles, of volume V. Some coordinate projection has area P ≥ V^{2/3}. To see this, bound the indicator of U by the product f(x,y)g(x,z)h(y,z) of its three projection indicators. Integrate first in z using Cauchy–Schwarz on gh, then in (x,y) using Cauchy–Schwarz on f and the product of the two resulting norms. This gives V² ≤ (∫f²)(∫g²)(∫h²), as required. Over this projection the mean number of non-X tiles on a line is
+= [n(Y)Y²+n(Z)Z²]/P ≤ [n(Y)+n(Z)]^{1/3} V^{2/3}/P < 4.
+Thus a generic line through U provides (1) also in this case.
+## 5   Two complete finite enumerations
+By full path rank, the path rows projected to their Y,Z counts span two dimensions. A second path therefore supplies uY+vZ = hX with 0 ≤ u ≤ M_{Y}, 0 ≤ v ≤ M_{Z}, 1 ≤ h ≤ r and D = iv−ju ≠ 0. Solving the two equations gives
+= (X,Y,Z) proportional to (D, kv−jh, ih−ku).                                  (2)
+**Enumeration E.** Loop over the three choices of X and all integer coefficients in these ranges, with i,j nonnegative. Keep (2) only if all entries have the same strict sign. Take absolute values and divide by their gcd. **Enumeration D.** Alternatively, skip the second path entirely. Equation (2) implies X divides |D|, so try 1 ≤ X ≤ max(i M_{Z}, j M_{Y}) and every 0 < Z < Y < rX satisfying (1) and gcd(X,Y,Z) = 1. In particular Q ≤ 1080. The three respective bounds are 3·135, 8·135 and 45·24.
+For both, require Q = rX, A > B > C and the stated largest divisor choice. Apply §2 and enumerate positive integer multiplicities of sum at most 47 with exact volume. Include all three packing bounds and the lower mean bound. Remove duplicate profiles. E gives 203 and the larger search D gives 243. The loops on page 5 finish the full list.
+---
+# A separate check for exactly 47
+! This page uses E and elementary capacity bounds. It bypasses the full recursive test on page 5.
+For fixed sides, loop over 1 ≤ a ≤ ⌊Q/A⌋³. The only possible multiplicities are a, b = [Q³−47C³−a(A³−C³)]/(B³−C³), c = 47−a−b. Require positive integers and the tests of §5. E leaves exactly the nine rows below. For each of the first five, choose a residue class of m layer indices modulo the indicated side r among 0,…,Q−1. Each r-cube contributes to exactly one selected layer. Each other side s contributes to either ⌊s/r⌋ or ⌈s/r⌉ layers per cube. Denote their total incidences by x,y in decreasing order of the two remaining sides. Sum the selected layer areas.
+| Q and sides | (a,b,c) | (r,m) and required equation | Contradiction or test
+| 8 · 5,3,2 | 1,1,45 | (5,1)    9x+4y = 39 | x ≤ 1, x ≡ 3 mod 4
+| 10 · 4,3,2 | 3,24,20 | (3,4)    16x+4y = 184 | x ≤ 6, y ≤ 20
+| 11 · 5,3,1 | 7,16,24 | (5,3)    9x+y = 188 | x ≤ 16, y ≤ 24
+| 12 · 4,3,2 | 16,24,7 | (4,3)    9x+4y = 176 | y ≤ 7, y ≡ 8 mod 9
+| 12 · 8,3,1 | 1,45,1 | (8,1)    9x+y = 80 | y ≤ 1, y ≡ 8 mod 9
+| 15 · 5,3,1 | 26,4,17 | Single layer | Area inequality
+| 6 · 3,2,1 | 3,13,31 | Capacity | 11 < 13
+| 7 · 3,2,1 | 6,20,21 | Capacity | 16 < 20
+| 9 · 3,2,1 | 23,12,12 | Capacity | 9 < 12
+**Q = 15.** Each section has counts i,j,k with 25i+9j+k = 225, j ≤ 4 and k ≤ 17. The only (j,k) are (0,0), (1,16), (2,7), (4,14). Hence 2j ≤ k. Summing gives 2·3·4 ≤ 17, impossible.
+## 6   Packing cubes of sides 2 and 3
+Let F_{d}(n) bound the number of side-2 cubes packed beside n side-3 cubes in dimension d at fixed Q. Use F_{1}(j) = ⌊(Q−3j)/2⌋. To compute F_{d+1}(n), enumerate all nonnegative integer starts x₀,…,x_{Q−3} of the n side-3 cubes along one axis, summing to n. Extend by zeros. Write j_{t} = x_{t}+x_{t−1}+x_{t−2}. Discard if any j_{t} > ⌊Q/3⌋^{d}. For each retained vector take
+= min   ∑_{t in I} F_{d}(j_{t})     over I ⊆ {0,…,Q−1} meeting every adjacent pair.
+Each side-2 cube spans two consecutive layers and meets a selected one, so the sum is an upper bound by induction. Maximize this minimum over the retained vectors. The two passes give the following small check. The last column counts start vectors for the final pass.
+| Q | n | F₂(0), F₂(1), … | Vectors
+| 6 | 3 | 9, 5, 3, 1, 0 | 20
+| 7 | 6 | 9, 8, 7, 4, 0 | 61
+| 9 | 23 | 16, 15, 14, 13, 10, 9, 5, 3, 1, 0 | 490
+The maxima F₃(n) are 11, 16 and 9. This eliminates the final three profiles. The stand-alone file short47.py implements just this route from (1) and (2).
+---
+# Checking every total through 47
+! A second proof of the exclusion also computes the entire restricted spectrum.
+## 7   Integer starts and successive sections
+Fix Q and S = (A,B,C). For a nonnegative count vector N define a necessary test T_{d}(N) in dimension d. In dimension one it is simply ∑ s N(s) = Q. For d = 2,3 ask for nonnegative integers x(s,t), indexed by side s and starting index 0 ≤ t ≤ Q−s. Require ∑_{t} x(s,t) = N(s) for each side. For each layer ℓ = 0,…,Q−1 let
+= H_{ℓ}(s) = ∑_{t ≤ ℓ < t+s} x(s,t).
+= Require   ∑ s^{d−1} H_{ℓ}(s) = Q^{d−1}   and   T_{d−1}(H_{ℓ})   for every ℓ.
+A true tiling passes. Use starts along any one axis and cut at each ℓ+1/2. All coordinates are integral by §1, and the sections are tilings in one dimension less. Different sections may be tested independently because only necessity is being asserted. No reconstruction of a spatial arrangement from compatible histograms is assumed.
+**Finite decision rule.** List all nonnegative triples H ≤ N of the required section area or length. Retain those passing the lower test. With R initially N, scan layers from left to right. At ℓ the still active counts U(s) are the starts in the preceding s−1 positions. For each retained H try x = H−U. Reject a negative component, x > R in any component, or a positive start with ℓ+s > Q. Otherwise store x, subtract it from R and recurse at ℓ+1. Accept if any branch ends with R = 0. Every solution follows one of these branches and each accepting branch supplies the required starts.
+**A different implementation.** Equivalently, put P_{s}(z) = ∑_{t} x(s,t)z^{t} and L_{m}(z) = 1+z+…+z^{m−1}. The layer equations are exactly
+= ∑ s^{d−1} L_{s}(z) P_{s}(z) = Q^{d−1} L_{Q}(z).
+The Python calculation fills each missing coefficient by all triples of new starts, then checks the induced plane by the same method. Let W be just the d = 3 identity with no recursive plane check. Both calculations use integers throughout.
+| Search | Initial profiles | After T₃ | Of these at 47
+| E | 203 | 25 | 0
+| D | 243 | 25 | 0
+W alone leaves 54 profiles from D, three at 47. The two final lists agree entry by entry. Their distinct totals are 22, 27, 29, 34, 36, 39, 41, 43, 45 and 46. Joining these with §3 gives the upper inclusion of the theorem. The constructions on the next page prove the reverse inclusion.
+## 8   Scope of the formal calculation
+Check.lean proves the nine-row list and the finite spectrum equality using native_decide in Lean 4.9.0. It also checks integer witnesses for every listed total and for every passing three-size profile. This uses Lean.ofReduceBool and trusts native evaluation. The real-geometric reduction and correctness of the translation into arithmetic are written proofs. The checks run from their own definitions without importing previous programs or tables.
+---
+# All profiles have witnesses
+! The outer side and ordered length list are shown once for each group. All ranges are inclusive.
+## 9   The twenty-five three-size profiles
+| Q | A, B, C | Multiplicities (a,b,c) | Profiles
+| 6 | 3,2,1 | (6,2,38), (6,3,30), (7,1,19) | 3
+| 6 | 4,2,1 | (1,b,152−8b) for 16 ≤ b ≤ 18 | 3
+| 8 | 4,2,1 | (4,31,8) | 1
+| 8 | 4,2,1 | (5,b,192−8b) for 22 ≤ b ≤ 23 | 2
+| 8 | 4,2,1 | (6,b,128−8b) for 13 ≤ b ≤ 15 | 3
+| 8 | 4,2,1 | (7,b,64−8b) for 4 ≤ b ≤ 7 | 4
+| 8 | 4,3,1 | (7,1,37) | 1
+| 8 | 6,2,1 | (1,36,8) | 1
+| 9 | 3,2,1 | (26,1,19) | 1
+| 9 | 4,3,2 | (1,19,19) | 1
+| 9 | 6,3,1 | (1,18,27) | 1
+| 12 | 4,2,1 | (26,7,8) | 1
+| 12 | 6,2,1 | (7,26,8) | 1
+| 12 | 6,3,1 | (7,7,27) | 1
+| 12 | 6,3,2 | (6,8,27) | 1
+**Profiles ending in 1.** If A divides Q, take the last a positions of the A-grid in lexicographic order of lower corners. Otherwise a = 1 and place that cube at the origin. For three sizes take the first b positions of the origin-based B-grid avoiding the A-cubes, in increasing order, omitting incomplete grid cells. Fill the remaining space with unit cubes. For Q = 6 and a = 6 with A = 3 this leaves a 3 × 3 × 6 strip, accommodating up to three 2-cubes in a row. For two sizes ending in 1 skip the B-grid step. The one-size cases are uniform grids.
+**Profiles ending in 2.** At Q = 8 with two sizes, tile the corner cube of side 6 with 3-cubes and its complement with 2-cubes. At Q = 9 use 3-cubes outside the corner cube of side 6. Fill that corner with 2-cubes, replacing eight of them by a single 4-cube for the three-size case. At Q = 12 start with eight 6-cubes. Subdivide one into eight 3-cubes and another into twenty-seven 2-cubes. This completes the proof.
+## 10   Review context and reproducibility
+This AI-assisted note addresses the restricted three-dimensional claim left outside the earlier review verdict. That verdict covered c(d) ≥ ⌈3^{d}/18⌉ and c(4) ≥ 52. Neither bound is used here. The programs were written for this note by the same assistant. External verification of the restricted claim is still pending. The archive includes the stand-alone specification, programs, coordinate certificates and test logs.
+@ Review record · Erdős Problem a Day, submission b59afa|https://erdosproblemaday.com/submission/b59afa
+@ Earlier submission code · fixed revision 30ecd0e (context only)|https://github.com/Ivaj1/erdos-769-cube-dissection/commit/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9

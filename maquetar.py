@@ -94,7 +94,7 @@ def make():
         cube(cv,M+8,H-37)
         cv.drawString(M+26,H-39,'ERDŐS   /   769')
         cv.setFont('Reg',8.5);cv.setFillColor(C(muted))
-        cv.drawRightString(W-M,H-39,'GEOMETRÍA DISCRETA      •      27 DIC 2026')
+        cv.drawRightString(W-M,H-39,'GEOMETRÍA DISCRETA      •      28 DIC 2026')
         cv.setLineWidth(.65);cv.setStrokeColor(C('#AEC6D0'));cv.line(M,H-54,W-M,H-54)
         cv.line(M,42,W-M,42)
         cv.drawString(M,26,'Ivaj     /     Investigación matemática     ·     Preprint con asistencia de IA')

@@ -2,7 +2,11 @@
 
 **Ivaj · 27 de diciembre de 2026** · [Preprint en PDF](Erdos-769-Ivaj.pdf) · [Texto y referencias](informe.txt)
 
-**Actualización del 28 de diciembre** · [Clasificación con hasta tres longitudes](three-sizes/README.md) · [PDF](three-sizes/output/pdf/E769-three-sizes.pdf) · [Verificación por una implementación independiente](three-sizes/independent/README.md). En dimensión 3, hasta 47 piezas inclusive, se obtienen 40 perfiles primitivos y 15 totales. No aparece 47. La prueba geométrica está escrita y los cálculos finitos incluyen Lean con evaluación nativa. El [dictamen anterior](https://erdosproblemaday.com/submission/b59afa) se limita a las dos cotas inferiores.
+**Actualización del 28 de diciembre** · [Clasificación con hasta tres longitudes](three-sizes/README.md) · [PDF](three-sizes/output/pdf/E769-three-sizes.pdf) · [Verificación por una implementación independiente](three-sizes/independent/README.md). En dimensión 3, hasta 47 piezas inclusive, se obtienen 40 perfiles primitivos y 15 totales. No aparece 47. La prueba geométrica está escrita y los cálculos finitos incluyen Lean con evaluación nativa. El [dictamen b59afa](https://erdosproblemaday.com/submission/b59afa) se limita a las dos cotas inferiores. La segunda lectura comunicó también los mismos totales restringidos mediante una búsqueda propia.
+
+**Corrección del §5, página 6.** Agradecemos a los revisores el contraejemplo. Retiramos la afirmación de rango pleno para los recuentos en rectas. En el cubo de lado 6 con 84 piezas, los únicos tipos de recta son (1,1,1) y (1,0,3). Su rango es dos. El camino (2,0,0) cambia de recta. El rango pleno se demuestra para el conjunto de todos los caminos dirigidos completos en los grafos de coordenadas. El argumento de Dehn justifica por separado el paso de longitudes reales a una escala entera.
+
+La [nota corregida, páginas 7–10](three-sizes/output/pdf/E769-three-sizes.pdf) incluye otra enumeración que usa sólo rectas y cubre los rangos deficientes. Exactamente tres perfiles admiten alguna colocación deficiente, uno con 36 piezas y dos con 43. Los tres admiten también colocaciones de rango pleno. Véanse las [tres vías de comprobación, los testigos y los límites de Lean](rank-correction/README.md) y las [versiones anteriores, sustituidas por esta corrección](rank-correction/previous/).
 
 Sea $c(d)$ el umbral a partir del cual todo número de piezas es posible al dividir el cubo unidad en hipercubos paralelos a los ejes de lados positivos. Se admiten lados reales. Véase la [formulación precisa](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean).
 
@@ -18,7 +22,7 @@ La primera cota procede de una condición geométrica. Si algún lado no es de l
 
 Las cotas superiores **ya conocidas** son $c(3)\le48$ y $c(4)\le689$. Para la primera véanse [Prather, §4](https://arxiv.org/pdf/1910.06206), [Connor y Marmorino](https://doi.org/10.1007/s00022-018-0424-4) y la [nota de Hickerson](https://oeis.org/A014544/a014544.txt). Las fuentes discrepan sobre si existe prueba de la exclusión general de 47. Para la segunda, [Josepho](https://github.com/josepho-erdos/erdos-769-c4/blob/main/WRITEUP.md) atribuye su trabajo a Claude Opus 5.5. Se incluyen sus datos geométricos recodificados para comprobar la cobertura. La exclusión de 51 utiliza la [desigualdad plana de Cinna Davis y OpenAI Codex](https://itsdavis.com/solved-conjectures/docs/research-results/erdos-769-cube-dissection/nearest-integer/).
 
-La investigación, redacción, implementación y revisión recibieron asistencia de IA. Es un resultado parcial sin arbitraje humano ni reivindicación de prioridad. La versión inicial carecía de formalización en Lean. Los registros de la carpeta raíz proceden del cálculo original. La revisión de las deducciones y del código no constituye una segunda ejecución de la enumeración.
+La investigación, redacción, implementación y revisión recibieron asistencia de IA. Es un resultado parcial sin arbitraje humano ni reivindicación de prioridad. La versión inicial carecía de formalización en Lean. Los registros de la carpeta raíz proceden del cálculo original. Para esta corrección se repitieron los cálculos tridimensionales de hasta tres tamaños y se reprodujo el registro de Lean 4.9.0. Los argumentos de las dos cotas generales permanecen iguales.
 
 ## Repetición sin red
 
@@ -48,7 +52,8 @@ El autocontrol con isqrt es sólo una comprobación adicional de ejemplos.
   consecutivos y el margen 101/100 en la estimación de las piezas activas.
 - Para 3D, perfiles.cpp enumera 1522 filas posibles y 16 candidatas a fila
   corta para tres tamaños. Para dos tamaños la tercera entrada se fija en
-  cero. Una base con la primera fila corta siempre existe. Para tres tamaños
+  cero. La primera fila corta procede de una recta y se completa a una base
+  con caminos dirigidos que pueden cambiar de recta. Para tres tamaños
   el producto vectorial de dos diferencias tiene coordenadas en valor
   absoluto ≤ 720, 270 y 48. El producto por la fila corta da Q ≤ 2160 antes
   de reducir. Los enteros de 64 bits son holgados. La escala primitiva es
@@ -68,7 +73,7 @@ El autocontrol con isqrt es sólo una comprobación adicional de ejemplos.
 - En verificar.py, feasible enumera perfiles de sección y aplica la
   envolvente convexa por cadenas monótonas con productos cruzados enteros.
   Las coordenadas de las caras son enteras a la escala primitiva por el
-  argumento de caminos. La función plane recorre todos los cuadrados
+  argumento de Dehn y las sumas parciales en rectas. La función plane recorre todos los cuadrados
   posibles en la columna más a la izquierda entre las de altura mínima.
   Un candidato no puede extenderse más a la izquierda ni cubrir una
   columna ya más alta. No se restringe la disección a cortes completos.

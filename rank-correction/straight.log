@@ -1,0 +1,17 @@
+Projected rank two generator 203 rank one generator 2 rank one outside rank two 0
+rank-one-branch candidates [(8, (4, 2, 1), (7, 4, 32)), (9, (4, 3, 1), (3, 19, 24))]
+At 47 in union 9
+deficient2 Counter({'witness required': 1})
+(4, (2, 1), (4, 32)) ((1, 2),) witness required
+deficient3 Counter({'monochrome fibres': 6, 'witness required': 2, 'isolated square': 1, 'residue divisibility': 1, 'missing plane': 1})
+(6, (3, 2, 1), (2, 18, 18)) ((0, 3, 0), (1, 1, 1)) isolated square
+(7, (3, 2, 1), (8, 13, 23)) ((1, 2, 0), (2, 0, 1)) residue divisibility
+(8, (4, 2, 1), (4, 31, 8)) ((1, 0, 4), (1, 1, 2), (1, 2, 0)) witness required
+(8, (4, 2, 1), (7, 4, 32)) ((0, 2, 4), (1, 1, 2), (2, 0, 0)) witness required
+(8, (4, 2, 1), (7, 6, 16)) ((0, 3, 2), (2, 0, 0)) monochrome fibres
+(9, (3, 2, 1), (23, 12, 12)) ((0, 4, 1), (3, 0, 0)) monochrome fibres
+(9, (3, 2, 1), (24, 9, 9)) ((0, 4, 1), (3, 0, 0)) monochrome fibres
+(9, (3, 2, 1), (25, 6, 6)) ((0, 4, 1), (3, 0, 0)) monochrome fibres
+(9, (4, 3, 1), (3, 19, 24)) ((0, 3, 0), (2, 0, 1)) monochrome fibres
+(10, (4, 3, 2), (8, 16, 7)) ((1, 2, 0), (2, 0, 1)) missing plane
+(12, (6, 3, 2), (6, 8, 27)) ((0, 2, 3), (2, 0, 0)) monochrome fibres
