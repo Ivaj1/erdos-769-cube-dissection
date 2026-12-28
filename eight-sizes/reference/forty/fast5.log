@@ -1,0 +1,9 @@
+anchor 5 count 19
+layer 2 1/4 t=0.01264 tested 0 profiles 0
+layer 3 1/8 t=0.012957 tested 0 profiles 0
+layer 4 3/16 t=0.013673 tested 0 profiles 0
+layer 5 13/32 t=0.017458 tested 0 profiles 0
+layer 6 107/64 t=0.019278 tested 16 profiles 0
+layer 7 451/64 t=0.028116 tested 2903 profiles 0
+layer 8 0/0 t=0.029178 tested 8007 profiles 0
+end 5 checked 8007 positive 0 trials 8007 unique 0 t=0.029186

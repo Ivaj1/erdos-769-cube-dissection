@@ -1,0 +1,7 @@
+anchor 17 count 23
+layer 4 1/11 t=0.010625 tested 0 profiles 0
+layer 5 5/22 t=0.012171 tested 2 profiles 1
+layer 6 49/44 t=0.013808 tested 48 profiles 21
+layer 7 766/88 t=0.028547 tested 2861 profiles 79
+layer 8 0/0 t=0.042256 tested 27321 profiles 113
+end 17 checked 27321 positive 750 trials 114411 unique 113 t=0.042271

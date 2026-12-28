@@ -1,0 +1,6 @@
+additional first-row options 0 widths 299 7560 labels 36
+extra grids [] extra for nine []
+additional first-row options 0 widths 299 7560 labels 36
+extra grids [] extra for nine []
+nine [(3, 50, 672), (4, 78, 1008), (8, 52, 672), (9, 32, 384), (14, 24, 432), (15, 23, 400), (18, 31, 672)]
+unrestricted and nine, before and after Q >= 16 [(299, 287, 7560), (110, 102, 1008)]

@@ -1,0 +1,131 @@
+anchor 1 count 7
+layer 1 1/2 t=0.01388 tested 0 profiles 0
+layer 2 1/4 t=0.014068 tested 0 profiles 0
+layer 3 2/8 t=0.014335 tested 0 profiles 0
+layer 4 6/16 t=0.014887 tested 1 profiles 0
+layer 5 19/32 t=0.018458 tested 1 profiles 0
+layer 6 140/64 t=0.020486 tested 199 profiles 75
+layer 7 0/0 t=0.021268 tested 3051 profiles 159
+end 1 checked 3051 positive 482 trials 2186 unique 159 t=0.021277
+anchor 2 count 19
+layer 1 1/3 t=0.021285 tested 3051 profiles 159
+layer 2 2/6 t=0.021366 tested 3051 profiles 159
+layer 3 3/12 t=0.021544 tested 3051 profiles 159
+layer 4 3/12 t=0.022607 tested 3051 profiles 159
+layer 5 2/12 t=0.02285 tested 3051 profiles 159
+layer 6 1/12 t=0.022861 tested 3051 profiles 159
+layer 7 0/0 t=0.022868 tested 3051 profiles 159
+end 2 checked 3051 positive 482 trials 2186 unique 159 t=0.022875
+anchor 3 count 13
+layer 2 1/3 t=0.022882 tested 3051 profiles 159
+layer 3 1/6 t=0.022901 tested 3051 profiles 159
+layer 4 3/12 t=0.022972 tested 3051 profiles 159
+layer 5 9/24 t=0.024801 tested 3051 profiles 159
+layer 6 68/48 t=0.025027 tested 3079 profiles 161
+layer 7 0/0 t=0.025169 tested 3687 profiles 163
+end 3 checked 3687 positive 501 trials 2805 unique 163 t=0.025177
+anchor 4 count 10
+layer 2 1/4 t=0.025184 tested 3687 profiles 163
+layer 3 2/8 t=0.025613 tested 3687 profiles 163
+layer 4 7/16 t=0.027397 tested 3693 profiles 174
+layer 5 38/32 t=0.044997 tested 3719 profiles 208
+layer 6 438/64 t=0.052502 tested 5093 profiles 450
+layer 7 0/0 t=0.058252 tested 15953 profiles 700
+end 4 checked 15953 positive 3141 trials 27853 unique 700 t=0.05827
+anchor 5 count 19
+layer 2 1/4 t=0.058279 tested 15953 profiles 700
+layer 3 1/8 t=0.058309 tested 15953 profiles 700
+layer 4 2/16 t=0.058485 tested 15953 profiles 700
+layer 5 1/16 t=0.060764 tested 15953 profiles 700
+layer 6 4/32 t=0.060777 tested 15953 profiles 700
+layer 7 0/0 t=0.060785 tested 15965 profiles 700
+end 5 checked 15965 positive 3141 trials 27865 unique 700 t=0.060792
+anchor 6 count 18
+layer 3 1/5 t=0.060798 tested 15965 profiles 700
+layer 4 2/10 t=0.060815 tested 15965 profiles 700
+layer 5 6/20 t=0.062091 tested 15965 profiles 700
+layer 6 14/20 t=0.062216 tested 15988 profiles 700
+layer 7 0/0 t=0.062263 tested 16082 profiles 700
+end 6 checked 16082 positive 3141 trials 28125 unique 700 t=0.06227
+anchor 7 count 25
+layer 2 1/5 t=0.062278 tested 16082 profiles 700
+layer 3 1/10 t=0.062293 tested 16082 profiles 700
+layer 4 0/0 t=0.062299 tested 16082 profiles 700
+layer 5 0/0 t=0.062304 tested 16082 profiles 700
+layer 6 0/0 t=0.06231 tested 16082 profiles 700
+layer 7 0/0 t=0.062316 tested 16082 profiles 700
+end 7 checked 16082 positive 3141 trials 28125 unique 700 t=0.062324
+anchor 8 count 12
+layer 3 1/6 t=0.06233 tested 16082 profiles 700
+layer 4 2/12 t=0.06326 tested 16083 profiles 702
+layer 5 13/24 t=0.067203 tested 16089 profiles 702
+layer 6 133/48 t=0.06946 tested 16462 profiles 792
+layer 7 0/0 t=0.070982 tested 19582 profiles 868
+end 8 checked 19582 positive 4032 trials 33536 unique 868 t=0.070991
+anchor 9 count 16
+layer 3 1/6 t=0.070998 tested 19582 profiles 868
+layer 4 2/12 t=0.071159 tested 19582 profiles 868
+layer 5 10/24 t=0.073286 tested 19582 profiles 868
+layer 6 84/48 t=0.073624 tested 19622 profiles 868
+layer 7 0/0 t=0.073911 tested 20484 profiles 873
+end 9 checked 20484 positive 4057 trials 35450 unique 873 t=0.07392
+anchor 10 count 19
+layer 4 1/7 t=0.073927 tested 20484 profiles 873
+layer 5 3/14 t=0.074119 tested 20484 profiles 873
+layer 6 18/28 t=0.07417 tested 20487 profiles 874
+layer 7 0/0 t=0.074252 tested 20611 profiles 877
+end 10 checked 20611 positive 4083 trials 35913 unique 877 t=0.07426
+anchor 11 count 22
+layer 3 1/7 t=0.074267 tested 20611 profiles 877
+layer 4 2/14 t=0.074281 tested 20611 profiles 877
+layer 5 1/14 t=0.075165 tested 20611 profiles 877
+layer 6 4/28 t=0.075179 tested 20611 profiles 877
+layer 7 0/0 t=0.07519 tested 20623 profiles 877
+end 11 checked 20623 positive 4083 trials 35961 unique 877 t=0.075198
+anchor 12 count 24
+layer 2 1/8 t=0.075205 tested 20623 profiles 877
+layer 3 3/16 t=0.075436 tested 20623 profiles 877
+layer 4 4/16 t=0.076246 tested 20623 profiles 877
+layer 5 0/0 t=0.076704 tested 20623 profiles 877
+layer 6 2/16 t=0.076711 tested 20623 profiles 877
+layer 7 0/0 t=0.076719 tested 20627 profiles 877
+end 12 checked 20627 positive 4083 trials 35965 unique 877 t=0.076727
+anchor 13 count 20
+layer 3 1/8 t=0.076734 tested 20627 profiles 877
+layer 4 2/16 t=0.076902 tested 20627 profiles 877
+layer 5 6/32 t=0.079344 tested 20628 profiles 877
+layer 6 26/32 t=0.079497 tested 20687 profiles 877
+layer 7 0/0 t=0.079571 tested 20892 profiles 877
+end 13 checked 20892 positive 4087 trials 36384 unique 877 t=0.079579
+anchor 14 count 21
+layer 3 1/9 t=0.079586 tested 20892 profiles 877
+layer 4 2/18 t=0.080293 tested 20892 profiles 877
+layer 5 9/36 t=0.084738 tested 20895 profiles 879
+layer 6 62/36 t=0.085229 tested 21084 profiles 882
+layer 7 0/0 t=0.08574 tested 21720 profiles 890
+end 14 checked 21720 positive 4161 trials 41576 unique 890 t=0.085749
+anchor 15 count 22
+layer 3 1/10 t=0.085756 tested 21720 profiles 890
+layer 4 4/20 t=0.087122 tested 21720 profiles 890
+layer 5 14/20 t=0.095809 tested 21735 profiles 890
+layer 6 54/40 t=0.096193 tested 21846 profiles 893
+layer 7 0/0 t=0.096497 tested 22274 profiles 893
+end 15 checked 22274 positive 4212 trials 45075 unique 893 t=0.096504
+anchor 16 count 18
+layer 4 1/10 t=0.096511 tested 22274 profiles 893
+layer 5 3/20 t=0.097508 tested 22274 profiles 893
+layer 6 23/40 t=0.097627 tested 22286 profiles 894
+layer 7 0/0 t=0.097798 tested 22531 profiles 895
+end 16 checked 22531 positive 4233 trials 46171 unique 895 t=0.097806
+anchor 17 count 23
+layer 4 1/11 t=0.097813 tested 22531 profiles 895
+layer 5 5/22 t=0.098579 tested 22531 profiles 895
+layer 6 21/22 t=0.098739 tested 22567 profiles 895
+layer 7 0/0 t=0.098815 tested 22711 profiles 895
+end 17 checked 22711 positive 4233 trials 46775 unique 895 t=0.098823
+anchor 18 count 15
+layer 4 1/12 t=0.09883 tested 22711 profiles 895
+layer 5 5/24 t=0.101638 tested 22726 profiles 904
+layer 6 68/48 t=0.102549 tested 22923 profiles 960
+layer 7 0/0 t=0.104014 tested 24604 profiles 1003
+end 18 checked 24604 positive 4955 trials 51634 unique 1003 t=0.104023

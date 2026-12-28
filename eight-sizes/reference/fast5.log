@@ -1,0 +1,10 @@
+anchor 5 count 19
+layer 2 1/4 t=0.013031 tested 0 profiles 0
+layer 3 3/12 t=0.014337 tested 0 profiles 0
+layer 4 7/24 t=0.021249 tested 0 profiles 0
+layer 5 47/48 t=0.053026 tested 31 profiles 1
+layer 6 559/96 t=0.097631 tested 1899 profiles 12
+layer 7 6221/144 t=0.299996 tested 63797 profiles 31
+progress 5000 q 128 t=0.340831 tested 256165 profiles 66 next 0
+layer 8 0/0 t=0.351228 tested 301175 profiles 66
+end 5 checked 301175 positive 268 trials 301175 unique 66 t=0.351237

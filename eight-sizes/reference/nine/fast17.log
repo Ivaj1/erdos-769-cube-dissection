@@ -1,0 +1,13 @@
+anchor 17 count 23
+layer 4 1/11 t=0.010398 tested 0 profiles 0
+layer 5 5/22 t=0.021451 tested 16 profiles 541
+layer 6 53/44 t=0.075116 tested 1262 profiles 2481
+layer 7 908/88 t=0.390225 tested 26081 profiles 19810
+layer 8 25160/176 t=3.66398 tested 469284 profiles 43011
+progress 5000 q 66 t=4.67648 tested 672205 profiles 48322 next 0
+progress 10000 q 88 t=5.84947 tested 1005942 profiles 52183 next 0
+progress 15000 q 132 t=6.20232 tested 1345947 profiles 53260 next 0
+progress 20000 q 176 t=6.95636 tested 1934766 profiles 54353 next 0
+progress 25000 q 176 t=7.63811 tested 2571698 profiles 54582 next 0
+layer 9 0/0 t=7.67475 tested 2591720 profiles 54600
+end 17 checked 2591720 positive 508527 trials 10895923 unique 54600 t=7.67477

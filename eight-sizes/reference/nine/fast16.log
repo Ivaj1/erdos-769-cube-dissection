@@ -1,0 +1,22 @@
+anchor 16 count 18
+layer 4 1/10 t=0.013866 tested 0 profiles 0
+layer 5 7/30 t=0.095427 tested 141 profiles 2372
+layer 6 102/60 t=0.484755 tested 7533 profiles 17783
+layer 7 2094/120 t=3.54381 tested 129260 profiles 117286
+layer 8 73757/240 t=23.9029 tested 1806954 profiles 302743
+progress 5000 q 80 t=27.9795 tested 1979679 profiles 339804 next 0
+progress 10000 q 90 t=31.3394 tested 2230999 profiles 368122 next 0
+progress 15000 q 90 t=35.9628 tested 2521780 profiles 417846 next 0
+progress 20000 q 120 t=37.8708 tested 2903418 profiles 430310 next 0
+progress 25000 q 120 t=40.6555 tested 3284903 profiles 443669 next 0
+progress 30000 q 120 t=42.425 tested 3657019 profiles 449056 next 0
+progress 35000 q 120 t=43.0334 tested 4028198 profiles 450181 next 0
+progress 40000 q 160 t=44.4996 tested 4483287 profiles 453877 next 0
+progress 45000 q 180 t=45.6107 tested 5000333 profiles 456352 next 0
+progress 50000 q 180 t=47.3093 tested 5533977 profiles 458486 next 0
+progress 55000 q 240 t=47.8791 tested 6321005 profiles 458552 next 0
+progress 60000 q 240 t=48.5769 tested 7081894 profiles 458610 next 0
+progress 65000 q 240 t=49.2392 tested 7821010 profiles 458696 next 0
+progress 70000 q 240 t=49.9649 tested 8549655 profiles 458818 next 0
+layer 9 0/0 t=50.2307 tested 9101825 profiles 458830
+end 16 checked 9101825 positive 4185678 trials 35574839 unique 458830 t=50.2307
