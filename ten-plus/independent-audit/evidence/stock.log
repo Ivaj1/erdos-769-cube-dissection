@@ -1,0 +1,9 @@
+short-path tests 16 12 24 20 40
+incoming grids 46 pairs 616
+first grids 37 pairs 393 max labels 25
+second grids 24 pairs 227 max labels 23
+compression caps checked
+checked plans 2927
+through K 40 rows 75
+through K 47 rows 13511
+all corrected supports agree

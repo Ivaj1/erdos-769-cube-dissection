@@ -1,0 +1,34 @@
+cap                9796    1489    18576
+second              115       8    18586
+ref                7959     108    14174
+repeat              108       6     5157
+sixty                 6       0     3790
+rr72               7932      67      126
+late72               67       0        1
+hi80              14949    4357   117490
+hi96              42823    5379     4387
+hi120             51314    2138      889
+last80             8272     382    11408
+end80               382       0     5082
+g96-19              130       0      554
+g96-3              1692       0      580
+g96-9              3557       1    17064
+correction           60       0        0
+distinct stock records 184365
+column sums, starting at input rows 149162 13935 1541742801 68995051 2108555 488938 217864
+forty        groups    18707 forwarded      0
+heap         groups     3520 forwarded      0
+large        groups     9320 forwarded      0
+add          groups    10946 forwarded      0
+tail60       groups     2187 forwarded      0
+more72       groups      357 forwarded      0
+new80        groups   117490 forwarded      0
+new96        groups     4921 forwarded      0
+new120       groups      889 forwarded      0
+g96-3        groups      580 forwarded    110
+g96-9        groups    17064 forwarded    653
+g96-19       groups     1662 forwarded   1561
+last80       groups    11408 forwarded      0
+end80        groups     5082 forwarded      0
+deep         groups     1394 forwarded      0
+positioned requirements 185797 undischarged 0

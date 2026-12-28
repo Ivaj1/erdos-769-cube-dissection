@@ -1,0 +1,118 @@
+predecessor bytes checked
+In file included from keytest.cpp:2:
+layer.cpp: In function 'int layers_driver(int, char**)':
+layer.cpp:264:1: warning: control reaches end of non-void function [-Wreturn-type]
+  264 | }
+      | ^
+In file included from cap.cpp:4:
+moment.cpp: In function 'int M::unused(int, char**)':
+moment.cpp:85:1: warning: control reaches end of non-void function [-Wreturn-type]
+   85 | }
+      | ^
+In file included from fast.cpp:4:
+moment.cpp: In function 'int M::unused(int, char**)':
+moment.cpp:85:1: warning: control reaches end of non-void function [-Wreturn-type]
+   85 | }
+      | ^
+In file included from quint.cpp:4:
+moment.cpp: In function 'int M::unused(int, char**)':
+moment.cpp:85:1: warning: control reaches end of non-void function [-Wreturn-type]
+   85 | }
+      | ^
+In file included from general.cpp:4:
+moment.cpp: In function 'int M::unused(int, char**)':
+moment.cpp:85:1: warning: control reaches end of non-void function [-Wreturn-type]
+   85 | }
+      | ^
+22 4 4 2 6 1 16
+27 3 2 1 27
+41 24 3 16 1 8 18 4 7 2 7 1 8
+positive layers 3, negative 1, no schedule cutoff
+input and coverage checks passed
+predecessor bytes checked
+verified 8 2 1
+verified 20 3 6
+verified 38 4 3
+verified 39 6 4
+verified 49 6 0
+verified 51 6 2
+verified 54 8 5
+no complete root lost at zero residual volume
+right endpoint, label, count, central flag and 72-word key OK
+3520 785 tests 2383 nodes 407646 memo 114357 hot 785 93075 t=4.62319
+785 0 tests 2579 nodes 2973206 memo 360726 hot 0 311482 t=32.1857
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.006957
+0 heap-c.txt
+18707 742 tests 12086 nodes 1059549 memo 56530 hot 742 50569 t=6.11484
+742 0 tests 3292 nodes 1711387 memo 94690 hot 0 86757 t=6.92082
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.016117
+0 forty-c.txt
+9320 3828 tests 8509 nodes 1528760 memo 395442 hot 3828 278660 t=19.6876
+3828 9 tests 10028 nodes 13446612 memo 1343817 hot 9 1156760 t=164.331
+9 0 tests 53 nodes 779281 memo 81436 hot 0 72576 t=19.4929
+0 large-c.txt
+10946 3988 tests 11729 nodes 2010850 memo 103984 hot 3988 85680 t=9.88817
+3988 0 tests 5281 nodes 3177824 memo 157389 hot 0 137526 t=16.435
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.004906
+0 add-c.txt
+2187 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.482056
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.005213
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.004686
+0 tail60-c.txt
+357 330 tests 495 nodes 124292 memo 55488 hot 330 41703 t=2.53221
+330 0 tests 1584 nodes 3030689 memo 382777 hot 0 333111 t=46.605
+0 0 tests 0 nodes 0 memo 0 hot 0 0 t=0.005575
+0 more72-c.txt
+120 0
+80 16 ((6, 1), (4, 5), (3, 4), (2, 10)) 164
+80 164
+120 0 Counter()
+80 8272 Counter({3: 2789, 6: 1484, 7: 1482, 11: 923, 10: 816, 5: 536, 9: 212, 12: 27, 13: 3})
+47 96 130 0 2275979 160009 6192 1501 554 1.06629
+1662 1561 tests 2380 nodes 579253 memo 267536 hot 1561 197709 t=17.8899
+47 96 1692 0 16921698 1825232 4578 1326 580 6.285
+580 110 tests 580 nodes 82872 memo 64717 hot 110 25418 t=2.46636
+47 96 3557 1 133165087 17404579 440573 43322 17064 52.9977
+17064 653 tests 17645 nodes 1555862 memo 610614 hot 653 353062 t=35.329
+9796 13511 3868 59
+1394 deep.txt
+400 2 tests 2633 nodes 5149686 memo 827432 hot 2 733418 t=143.86
+400 0 tests 1185 nodes 3048900 memo 456417 hot 0 369384 t=54.2724
+400 0 tests 400 nodes 164738 memo 164758 hot 0 91714 t=8.55904
+194 0 tests 197 nodes 74140 memo 96522 hot 0 46893 t=4.28421
+2 0 tests 13 nodes 153605 memo 40178 hot 0 34742 t=11.3731
+cap                9796    1489    18576
+second              115       8    18586
+ref                7959     108    14174
+repeat              108       6     5157
+sixty                 6       0     3790
+rr72               7932      67      126
+late72               67       0        1
+hi80              14949    4357   117490
+hi96              42823    5379     4387
+hi120             51314    2138      889
+last80             8272     382    11408
+end80               382       0     5082
+g96-19              130       0      554
+g96-3              1692       0      580
+g96-9              3557       1    17064
+correction           60       0        0
+distinct stock records 184365
+column sums, starting at input rows 149162 13935 1541742801 68995051 2108555 488938 217864
+forty        groups    18707 forwarded      0
+heap         groups     3520 forwarded      0
+large        groups     9320 forwarded      0
+add          groups    10946 forwarded      0
+tail60       groups     2187 forwarded      0
+more72       groups      357 forwarded      0
+new80        groups   117490 forwarded      0
+new96        groups     4921 forwarded      0
+new120       groups      889 forwarded      0
+g96-3        groups      580 forwarded    110
+g96-9        groups    17064 forwarded    653
+g96-19       groups     1662 forwarded   1561
+last80       groups    11408 forwarded      0
+end80        groups     5082 forwarded      0
+deep         groups     1394 forwarded      0
+positioned requirements 185797 undischarged 0
+trace.tsv: OK

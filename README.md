@@ -1,5 +1,15 @@
 # Erdős #769 · Disecciones de un hipercubo
 
+**Dimensión 3 · Demostración asistida por ordenador para revisión.** El trabajo acumulado propone $c(3)=48$ para las disecciones en cubos homotéticos del enunciado de Erdős. Se excluyen 47 piezas con cualquier número de longitudes reales. Las construcciones conocidas de 48 a 54 y la subdivisión en ocho cubren todos los recuentos superiores.
+
+[Índice global, dependencias y reproducción](SOLUTION.md) · [Artículo final en inglés](ten-plus/output/pdf/E769-antipodal.pdf) · [Cálculo desde diez tamaños](ten-plus/README.md) · [Comprobaciones adicionales y alcance](ten-plus/independent-audit/README.md)
+
+La geometría se demuestra por escrito y las enumeraciones usan aritmética entera. El trabajo recibió asistencia de OpenAI Codex. No se afirma arbitraje humano ni formalización integral. La tasa asintótica en la dimensión es una cuestión distinta.
+
+## Nota inicial y corrección de rango
+
+Las limitaciones que siguen corresponden a la nota inicial y a la etapa de tres tamaños. El índice global explica cómo se tratan los casos posteriores.
+
 **Ivaj · 27 de diciembre de 2026** · [Preprint en PDF](Erdos-769-Ivaj.pdf) · [Texto y referencias](informe.txt)
 
 **Actualización del 28 de diciembre** · [Clasificación con hasta tres longitudes](three-sizes/README.md) · [PDF](three-sizes/output/pdf/E769-three-sizes.pdf) · [Verificación por una implementación independiente](three-sizes/independent/README.md). En dimensión 3, hasta 47 piezas inclusive, se obtienen 40 perfiles primitivos y 15 totales. No aparece 47. La prueba geométrica está escrita y los cálculos finitos incluyen Lean con evaluación nativa. El [dictamen b59afa](https://erdosproblemaday.com/submission/b59afa) se limita a las dos cotas inferiores. La segunda lectura comunicó también los mismos totales restringidos mediante una búsqueda propia.

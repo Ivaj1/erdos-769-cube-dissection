@@ -1,0 +1,227 @@
+# Can 47 smaller cubes tile a cube?
+! Ivaj   •   Antipodal planes and the exclusion with ten or more side lengths
+> **Computer-assisted proof for review.** There is no partition into 47 positive homothetic cubes with at least ten distinct sizes. The preceding papers exclude up to nine sizes. Together with the constructions below this gives **c(3) = 48**.
+The problem is to partition a cube into exactly K positive homothetic cubes with disjoint interiors. Arbitrary real coordinates are allowed. No sequence of cuts, matching faces or prescribed lattice is required. Write r for the number of distinct side lengths and Q for the least integral scale of the whole dissection.
+## Scope and dependencies
+Erdős states the question for homothetic cubes, which have faces parallel to those of the outer cube. The proof concerns that formulation, including junctions in the interiors of faces. The companion P, “Forty-seven cubes on a primitive grid” (revision 90414a1), supplies the nine-size exclusion and the initial finite reduction. The earlier eight-size calculation is at revision 692a343. The repository index lists all dependencies.
+The starting envelope from P has 46 scales and 616 pairs (Q,r) for r ≥ 10. We reduce it to 24 scales and 227 pairs by bounding volumes and repetitions. Intersecting constraints for several divisors gives a finite collection of partial inventories. The final layer calculation rejects every completed record. Every search cutoff leaves an obligation for another pass.
+## The upper bound
+Subdivision into eight congruent cubes increases K by seven. The archive checks actual coordinates for the following starting counts in residue order 0 to 6.
+= 49, 8, 51, 38, 39, 54, 20.
+Each count is at most the first integer in its class at or above 48. Hence every K ≥ 48 is attainable. The repository also checks seven explicit bases from 48 to 54. This is the fixed-dimensional question attributed to C. Meier. The general growth problem for c(d) is separate.
+---
+# 1   From real cubes to a finite problem
+! The initial reductions use P, sections 1–4, 15–16 and 25.
+Normalize the exterior side to one. On the rational span of the coordinates and 1 choose any rational-linear functional F with F(1) = 0. A box of lengths a,b,c has additive weight F(a)F(b)c, as seen by a common refinement. Each cube contributes s F(s)² ≥ 0 and their total is zero. Such functionals separate every element outside the rational multiples of 1. Therefore every side is rational. Straight generic lines give all endpoints as sums of sides. Multiply by the least common denominator Q. The gcd of Q and all side lengths is one.
+## Cheap sections and compression
+In unit coordinates a section has cost ∑ 1/s over the cut cubes. Its integral over the plane offset is K. Choose one section of cost at most K in each direction. The square catalog of the earlier work has 17 inventories at cost at most 47. In a triple, inclusion and exclusion of the common lines and central cube give mandatory stock. The file tri.txt has 138 rows grouped into 18 families by grid and decreasing side list.
+A uniform half section allows slab deletion. If all three chosen sections are uniform halves, successive deletion removes 4, 2 and 1 pieces. Seven half cubes guarantee such sections in every direction by averaging. The odd-octet reduction in P also removes seven pieces, even when the octet has a gap. Both changes halve Q and lose at most one label. Thus recurse from 47 to 40, 33, 26, 19 and 12. The last case is impossible by the section catalog and the eight corners. To see why the slab deletion works, each remaining cube lies wholly to one side of the chosen plane. Translate all cubes on the far side by the removed thickness. On each normal line this closes exactly the deleted interval, regardless of its endpoints.
+Outside these reductions we use the conclusion of P that at least 16 pieces have sides indivisible by d for every divisor d > 1 of Q. We call this the uncompressed case. The recursion includes all possibilities even if a particular reduction is available in more than one way.
+## Starting range
+For r ≥ 10 use remaining-high.txt from P. It includes every relevant scale with an upper bound for r, from Q = 27 to Q = 512. Its coverage depends on the earlier descent and small-scale exclusions. No arbitrary search ceiling is imposed here.
+---
+# 2   What a layer can cost
+! Fix d dividing Q. All lengths on this page are in primitive units.
+Call a cube active if d does not divide its side. Write N for the active count and P_{0} for the largest length of the three projections of the active union on the axes. Gaps contribute zero. A generic line has active length divisible by d. Sections have active area divisible by d² and the total active volume is divisible by d³, by subtraction of the inactive pieces.
+Write W for the sum of reciprocal active sides in a nonempty layer. Its integral is N on each axis. On a longest projection some layer has P_{0}W ≤ N. If m squares occur, Hölder gives m³ ≤ (P_{0}W)². The active path width c in units d is integral and cd ≤ P_{0}. For an initial triple on a grid q = Q/d it is at most q minus the smallest initial side in q units, since a complete directed path meets a perpendicular initial section. The trivial bound is q.
+## Low-cost shapes from P
+Let f be the least denominator of the active sides in d units. Then f divides d. For P_{0}W ≤ 28 the only possibilities are below. Each displayed list is multiplied by y = gd/f with gcd(g,f) = 1. A superscript here indicates repetition. Both transverse projections have length fy in these patterns, by the duration rays in P and the four-square equality case.
+| Type|f|Sides divided by y|Least P_{0}W
+| A|2|1^{4}|8
+| B|3|2, 1^{5}|33/2
+| C|4|2^{3}, 1^{4}|22
+| D|3|1^{9}|27
+In A, every nonempty generic line sees at least two squares. Equality of the area with the product of the projection lengths shows that the four squares fill this product. Almost every such line sees exactly two, each of length y. The projections thus consist of pairs of y intervals, possibly adjacent. For B and C the corresponding one-ray records are in rays6.log and rays.log of P.
+For costs below L = 569/20 the same list applies. The only extra possibility to check through budget 29 is m = 8, f = 2. Two four-square lines in different directions give P_{0}W ≥ (6 + √2)²/2 + 1 > L, as in P §12. At 30 the general table also allows (3,1^{7}) at f = 4 and (3,2^{3},1^{4}) at f = 5. The bounded cases for eight or nine squares use P's explicit computations.
+---
+# 3   Repeated planes force repeated sides
+! The following duration bound applies to any orientation, including a disconnected projection.
+For a fixed length y and n copies, the set of offsets seeing at least k copies has measure at most y⌊n/k⌋. Sample the line at spacing y with random phase. Every half-open interval of length y contains exactly one sample, so at most ⌊n/k⌋ samples see k copies. Integrate over the phase.
+On the longest projection suppose all layers except one shape have P_{0}W ≥ L and this shape of cost W_{0} occurs on length at most a. When P_{0}W_{0} ≤ L this gives
+= N ≥ L − (L − P_{0}W_{0})a/P_{0}.
+## Odd sides, d = 2
+N is even by volume. Every layer has a multiple of four odd squares by area modulo four, and only A costs below L = 569/20. At N ≤ 28 some odd length occurs at least four times. Suppose just one length y does, with at most seven copies. Its cheap layers have duration at most y. Put α = y/P_{0} ≤ 1/2. Then N ≥ 4 + L(1 − α), already greater than 18.
+Two perpendicular A groups of this length share at most two cubes, on their intersection line. Three such groups require at least seven cubes. Indeed if any pair shares at most one, inclusion and exclusion gives seven. Otherwise the intersection point lies in a common cube. In the first plane the four squares fill the product of their two projections, each of length 2y, and the other two cuts meet this product in the respective coordinates. Generic offsets avoid all boundaries.
+If there are at most six copies, one transverse axis has no A layer. Its projection has length at least 2y from the A layer on the longest axis. Hence N ≥ 2Lα, incompatible with N ≤ 20 and the preceding inequality.
+> Thus at N ≤ 18 there are eight equal odd sides or two distinct quartets. At N ≤ 20 seven equal sides or two quartets are necessary.
+---
+# 4   Two borderline multiplicities
+! The bound at 22 is used both in the descent and at individual partial inventories.
+## Odd sides at N = 22
+Suppose only one odd length y occurs at least four times and it occurs at most five times. Neither transverse axis can have A. Both projections therefore have length at most 22P_{0}/L. We claim the cost P_{0}W on each such axis is at least 31.
+Otherwise the layer has eight odd squares by Hölder and the area congruence. Each coordinate direction inside it has mean active line count at least 64/(P_{0}W) > 2 by Cauchy. The counts are even. Select four squares on each of two perpendicular lines. Disjoint groups would cost at least 32 in scaled units. If they share one square, count that one twice. The weighted length sum is at most (1 + 22/L)P_{0} since one coordinate in the plane is transverse. Weighted Cauchy, including cost at least one for the eighth square, gives
+= P_{0}W ≥ (6 + √2)²/(1 + 22/L) + 1 > 31.
+It follows that 22 ≥ 62α while α ≥ (L + 4 − 22)/L, a contradiction. We need six equal sides or two quartets.
+## Sides off the grid of step three
+P §13 gives N ≥ 20 for d = 3, with just two active lengths at equality. Only B has scaled cost below 27. A B group needs five y and one 2y. Suppose only one y supports such a group. With at most nine small copies its duration is at most y. As α = y/P_{0} ≤ 1/3 we get
+= N ≥ 11/2 + 27(1 − α) ≥ 23.5.
+Thus at N ≤ 23 two distinct small lengths support B, or one has at least ten copies. At N = 24 suppose there are at most six small copies and a unique B length. Two perpendicular B groups could share at most three small cubes since their line lies in a projection of length 3y. Hence a transverse axis has no B. This yields 24 ≥ 81α while the preceding bound gives α ≥ 8.5/27. Therefore seven small copies or two B groups are required. At N ≤ 26 there is always at least one B group.
+---
+# 5   The step-four obstruction
+! Let M(d) denote a guaranteed lower bound for the number of sides indivisible by d in an uncompressed case.
+> **Claim.** M(4) = 22 is valid. When N ≤ 25 the active stock has at least eight repetitions, counting occurrences minus distinct lengths.
+Suppose N ≤ 21. There are at least 16 odd sides and at most five even active sides. A cheapest layer must be A because C costs at least 22. Denote its side by s. No other axis can have A. Indeed the four sides in A are even active, and another such group would require at least six copies in total.
+On either transverse axis only C can have P_{0}W < 28. At least two of its three even sides 2y belong to the four initial s cubes, so 2y = s. At most two members of the original A meet a transverse plane. The fifth even cube is therefore necessary, and such C layers have duration at most s. If any occur below 28, then 11P_{0}/s < 28. Integration over transverse length at least 2s gives
+= N ≥ 11 + 28s/P_{0} > 22.
+Otherwise N ≥ 56s/P_{0}. Now s/P_{0} ≤ 21/56 < 11/28 excludes cheap C even in the original direction. Only A of side s is cheap and its duration is at most s. This gives N ≥ 4 + 28(1 − s/P_{0}) > 21.
+## Repetitions
+At N ≤ 25 there must be at least four even active cubes. If there were fewer, the cheapest layer would be C using all three even cubes of length 2y. A C in a transverse direction would share those three on one line, giving P_{0} ≥ 6y, whereas P_{0} ≤ 25y/(11/2). The transverse costs are thus at least L = 569/20 and both projections have length at least 4y. Multiplying the two integrated bounds gives N² ≥ 22L > 625.
+There are now at most 21 odd cubes, hence at most 20 by parity. They contribute six repetitions. The even cubes contribute at least two from A or C. The bound 22 is attained by keeping six half cubes of a side-four box and splitting the other two into unit cubes.
+---
+# 6   More costly grid steps
+! A bound for a divisor also applies to every multiple. In this section M means a proved lower bound.
+## Steps six and eight
+At d = 6 and N ≤ 23 at most three active pieces become integral on doubling the current grid by M(3) = 20. At most seven do so on tripling by M(2) = 16. Below cost 27 only B is left. Seven eligible pieces allow a single B length and at most six small copies, contradicting N ≥ 23.5 from the duration argument.
+At d = 8 and N ≤ 25 at most three active pieces become integral on doubling by M(4) = 22. At most nine do so on quadrupling by M(2). Only C can cost below 28. Its three large entries use all eligible halves, fixing y. At most six small entries are available. The cheap duration is at most y, so N ≥ 11/2 + 28·3/4 > 25.
+## Iteration
+A cheapest layer of m pieces and denominator f consumes at least m pieces upon refining by f. If f < d, another M(d/f) are needed. Below integer budget 30 the only factors are 2, 3, 4 with m at least 4, 6, 7 respectively. This proves the later entries in the first table by substituting the earlier ones. A prime factor of 5, 7 or 11 forces at least 30 since such a prime could never disappear in the recursion below 30.
+| Step d|M(d)|Step d|M(d)
+| 2|16|3|20
+| 4|22|6|24
+| 8|26|12|27
+| 16|29|24|30
+For d = 12 the three lower totals are 28, 28 and 27. For d = 16 the possibilities give 30 and 29. For d = 24 they give 31, 32 and 31, sufficient up to 29. No extrapolation of the denominator classification past its verified budget is needed.
+---
+# 7   Extra tests for short paths
+! Here b bounds c, the integral maximum active path width of a layer in units d.
+P §6 covers every active layer of cost P_{0}W up to 37 for b ≤ 3, 35 for b ≤ 5, 33 for b ≤ 6 and 32 for b ≤ 10. It includes projection starts before the next expiration. For tests with a bounded denominator, read exact.txt retaining rows whose c ≤ b, whose denominator divides d and whose energy bound permits this cost. Use all masks. Count how many pieces could become integral under each refinement.
+## Three small caps
+For (d,N) = (16,29) or (12,27) with b ≤ 10, at most three pieces become integral on doubling and at most seven on quadrupling. In the second case at most five do so on tripling. In the table through 32 this leaves only C. Its seven entries exhaust the eligible stock, so y is fixed and the cheap duration is at most y. As P_{0} ≥ 4y this gives N ≥ 11/2 + 32·3/4 = 29.5.
+For (24,31) with b ≤ 5, A would leave at most 27 at step 12 with cap at most 10. A smaller remainder is impossible by M(12), and equality was just excluded. Tripling allows at most five eligible pieces, quadrupling at most seven. Only C remains through 35, giving N ≥ 11/2 + 35·3/4 > 31.
+## A factor of five
+For d = 20, N ≤ 31 and b ≤ 10, doubling and quadrupling permit at most one eligible piece each by the prime bound. The only remaining table pattern through 32 is (3,2^{3},1^{4}) times y at denominator five. At most nine eligible pieces are available by M(4). Distinct patterns could not share seven pieces since their smallest sides differ. Thus y is fixed with at most five small copies. Its duration is at most y and P_{0} ≥ 5y. We get N ≥ 35/6 + 32·4/5 > 31.
+For d = 40, N = 34 and b ≤ 3, doubling leaves step 20 with cap at most 6 and at most 30 pieces. Quadrupling permits at most four pieces, and quintupling at most eight. Only the same five-pattern remains through 37. Now 35/6 + 37·4/5 > 34.
+---
+# 8   Half cubes and opposite planes
+! Write h for the number of cubes of side one half. Assume the uncompressed case, so h ≤ 6.
+Pair parallel offsets t and t + 1/2 for 0 < t < 1/2. Each half occurs exactly once. The two half counts sum to h. When h = 2 there is a direction separating their interiors. Their two intervals of length one half fill that axis and each section has exactly one half square, absent from the catalog through cost 47. Thus h = 2 is impossible.
+For h = 3 at most one direction can have a plane meeting all three. A second would put three halves on one line. At h = 4 or 5 at most one direction can have a plane with four. Two such groups would have at least six distinct cubes. In each of the cases h = 3, 4, 5 choose two perpendicular directions avoiding these exceptions. Both members of a pair then meet between one and three halves.
+## Residual square tilings in doubled units
+Scale a section to side 2, discard its k unit squares and sum 1/s over the remaining squares in these units. In a pair the expected sum of the two residual costs is K − h. Choose a pair with sum at most K − h separately in each chosen direction.
+When k = 2 the unit squares have disjoint projections on one axis and span that axis together. Delete them by collapsing one unit along the perpendicular lines. Every remaining square translates rigidly. A square crossing the common division cannot be above one removed interval and below the other since two unit intervals in [0,2] have no positive gap. This gives a 2 by 1 rectangle. With three units the same deletion leaves the third spanning the shorter side. Removing that one gives a unit square.
+Thus the residual minimum at k = 3 is 8 by the catalog. At k = 2 it is at least 16, since a lower value would give a full square costing below 36 with exactly two halves, absent in fullnet.txt. For k = 1 the residual cost exceeds 45/2 by the same check at 47.
+The possible pairs (2,1), (2,2), (3,1), (3,2) now bound any k = 2 residual by 34. A k = 1 full square costs at most 72 in the original units. The k = 3 residual costs at most 47.
+---
+# 9   Enumerating the two new catalogs
+! A network vertex is a distinct coordinate level and each square contributes one edge between its two levels.
+For a rectangle with m squares and u,v coordinate counts we have u + v ≤ m + 3. Fix the two lower endpoints at zero. Equating each square's two lengths gives m homogeneous equations. The solution space has dimension one. Indeed the edge differences satisfy current conservation at internal levels, since total lengths on the two sides coincide by cancellation along the level. The equalities along the horizontal or vertical segments telescope for every solution with the same incidence pattern. Fix one exterior length. Its graph is connected and the internal potentials are unique by the maximum principle. The differences then determine the other connected graph too. This gives the rank bound, including when equal coordinate levels have been merged.
+## The rectangle
+Hölder gives m³ ≤ 2·34² and m ≤ 13. Use the smaller graph with at most ⌊m/2⌋ + 2 vertices, ordered by increasing potential. Internal vertices need incoming and outgoing edges and both exterior degrees are at least two since all sides are less than one. No edge joins the two exterior vertices. Enumerate nonnegative edge multiplicities summing to m with these requirements. The effective conductance must equal 2 or 1/2. Solve by fraction-free elimination, scale to the corresponding height and test lengths and cost. Per-edge rounding down at precision 1/100000 is conservative. Eight records remain.
+## One unit square
+For cost at most 72 the other squares have area 3/4 and reciprocal sum at most 70 in original units. Hence m ≤ 16 including the half. Use at most ten levels. A first descent, using the original triples for h ≤ 4 and the new information for h ≥ 5, gives tight3.txt. Each relevant even Q divides one of the thirteen entries of boards.txt. A scale obtained after compression divides the original Q too. Coordinates of the section lie on the same grid.
+The integer sweep in single.cpp finds five distinct normalized inventories on these boards. They suffice for the second descent. No assumption about larger boards is used to obtain tight3.txt.
+---
+# 10   The sweep and the common stock
+! Details for checking the integer search and the bookkeeping of crossed sections.
+In single.cpp use a board of width q and put h_{0} = q/2. Reflect so the half starts no later than q/4. Begin with incoming length q at zero. At a level x partition the incoming length into nondecreasing positive outgoing lengths s ≤ min(h_{0},q − x). Add s to the incoming demand at x + s. Charge s² in area and ⌊100000q/s⌋ in cost. The half must occur once. Process the least pending level, merging all equal coordinates. The sink at q needs no expansion.
+At a pending level j with demand D, at least ⌈D/min(q − j,h_{0})⌉ edges are required. Charge each at the largest allowable length for a lower cost bound. Before placing the half, pending flow through levels at most q/4 must total at least h_{0}. An initial edge longer than q/4 cannot supply that flow. The special initial skip applies when earlier edges sum to less than h_{0} and the remainder after this edge is too small for the half.
+For v further squares of area a and reciprocal budget C require v³q² ≤ C²a. The implementation reserves a missing half separately and rounds the available budget upwards for this test. A partition of flow D into v edges costs at least qv²/D before flooring. A visit guard requires success by assertion. All thirteen runs finished, the largest using 329,472,847 visits.
+## Crossing the pairs
+Four intersections of the two pairs are parallel lines. Each cube appears at most once per pair. Common stock on those lines therefore has total length four in original units. Exactly h halves are common. Enumerate every common residual submultiset of length 4 − h/2, subtract it and one copy of the halves from the sum of the paired stocks. Retain componentwise minimal lower bounds.
+For h = 6 some direction has no four-half section, since three such sections would require at least seven halves. Each layer then has three. Sample four equally spaced planes with random shift. The expected sum of doubled residual costs is 2(K − 6) ≤ 82. Above 47 charge only 47 and ignore that layer's stock. A side s in original units supplies at most ⌈4s⌉ hits. Divide required hits by this capacity, rounding up. This is tower.py.
+---
+# 11   Descent with integral volume
+! We use an upper bound on distinct lengths together with a lower bound on the volume needed to attain them.
+Each initial stock on its least grid q has largest side a, so all additional sides are at most H = q − a. Put b = q minus the smallest initial side for a triple, or q for an opposite-plane stock. For each possible exact active count t, after reserving extra old integral pieces separately, compute states (d,r,v). The remaining scale factor is d, r is an upper bound on active labels and v is required active volume in final primitive units. For fixed d and r retain only the smallest v.
+For t = 0 insert (1,0,0). Below 16 there is no nonempty state. Otherwise take every allowed cheapest layer of denominator f and integer numerators u in units 1/f. Use the tables of §2, with P's exact entries when b permits. The assertions enforce the lift ranges at 29 and 30. Without a lift table the multipliers g are at most b since the layer has area g² in old units and area ≤ c².
+Let p be the exact number becoming integral at this step. It is at least the layer size m. The remaining count is zero or at least 16. Reserve the volume ∑ u_{i}³. To introduce j further labels add the cubes of the j smallest positive integers through Hf outside the layer and indivisible by f. Charge at least one for each of the other p − m − j occurrences. Call this total v_{1} in refined units. Its label bound is the number of distinct entries in u plus j.
+Combine with (e,r_{2},v_{2}) from (t − p,bf,Hf). Set d = fe and add the label bounds subject to the repetition caps on the next page. Round volume upwards to the next multiple of d³, including a multiple already attained.
+= v = d³ ⌈(e³v_{1} + v_{2})/d³⌉.
+The rounding follows by subtracting all old integral volumes. At the root reserve the cheapest distinct unused integral lengths plus unit volumes for repeats. Compare with the free volume after scaling by d³. No zero-volume root is lost, as checked directly. Intersect the results with P's envelope at each K.
+---
+# 12   Accounting for repetitions
+! For each step d the loss is the number of active occurrences minus their number of different lengths.
+The direct lower bounds are those of §§3–6. At step two the losses through counts 20, 22 and 28 are at least 6, 5 and 3 respectively. At step three the loss is 18 at count 20, at least 8 through 23, 6 at 24 and 4 through 26. At step four use 8 through count 25. Impossible counts have a sentinel exceeding all budgets.
+For t < 30 the auxiliary lossfloor also tries every possible denominator in the small-cost list. A layer already forces its own repetitions. Add those of the pieces still active after refinement. These lengths are disjoint from the newly integral ones. Minimize over the allowed remaining counts. Ignoring repetitions in an unclassified eight-square pattern only weakens the bound. For t ≥ 30 use the direct tests alone.
+## Looking at other divisors
+In a transition f with mandatory list u and final factor d, fix w dividing d. Of t pieces let j remain active at step w. Among the t − j that become integral, include at least the entries of u whose final numerators u_{i}d/f are divisible by w. If w divides d/f, include all p newly integral pieces there. Conversely the other entries of u must stay active. Try every j consistent with these conditions. The t − j group has at most H(d/w − 1) labels because original integral lengths are excluded. Its loss is at least the larger of the resulting excess and the forced repetitions just counted. Add lossfloor(j,w), minimize over j, then maximize over tested w. This is pathloss.
+At the root, alternate repeats the same idea for every divisor of Q with known stock. For each possible active count bound the active labels by the count minus loss and by known active labels plus all remaining active occurrences. The newly integral labels cannot exceed the number of unused multiples through H in final units.
+## Output
+The first run weight3.py uses the coarser loss of three at step two for N = 22, and omits the later divisor tests. It bounds 393 pairs on 37 scales. The second, weight12.py, uses all the preceding tests and leaves 227 pairs on 24 scales with at most 23 labels. Cases at K = 40 that compress again have at most seven labels and cannot underlie ten at 47.
+---
+# 13   Simultaneous constraints on the stock
+! A support row records mandatory counts, allowable additional lengths and bounds on projection lengths.
+There are two target pairs (K, minimum r), namely (47,10) and, after one compression, (40,9). Compression halves the scale and loses at most one label. For each relevant 2Q we check directly that every surviving family bound at (40,Q) is at most the final bound at (47,2Q) minus one. This is a numerical check, independent of whether compression actually loses a label. For each remaining initial family take the upper bounds from report12.txt and tight12.txt. Family numbers 1–18 are in lexicographic order of the triple grid and its decreasing list of lengths. Numbers 19 through 22 denote six through three halves respectively. Two halves are impossible. At most one half needs only the original triple. These families cover the cases and may overlap.
+Fix Q and a mandatory multiset U. Write R and V for residual count and volume, H for the original upper bound on extra sides in final units, and
+= T(d) = K − ∑_{d divides x} U(x).
+Thus N(d) ≤ T(d). Reject if T(d) < M(d). If equality holds, no extra multiple of d is possible. Check ordinary packing, residual volume and the number of possible fresh labels. To get j new labels charge their j smallest possible cubes plus R − j smallest allowed occurrences. For an upper volume use the largest instead.
+## Projection bounds
+Gaps in a projection may be closed by translating entire components. This preserves all separations on that axis. If n active cubes have side at least x, all three projections fit intervals of length at most P_{0}. Partition possible positions by sampling points at spacing x, choosing the phase so each axis has at most ⌊P_{0}/x⌋ points. Every such cube contains a sample. Therefore
+= P_{0} ≥ x⌈n^{1/3}⌉,     P_{0} ≥ d⌈x/d⌉,     P_{0}³ ≥ active volume.
+The second bound uses an active line through the cube. Two active sides sum to at most P_{0} because some axis separates them. The analogous count bound applies to the whole box. All tests permit touching boundaries.
+For T(d) within the catalog limit, at least 28 or the larger bounded cap of §7, choose a possible cheapest layer using forms. Apply the initial path bound only for grids containing the initial grid. For any other divisor allow the entire box width and all sides through Q − 1, including known large cubes.
+---
+# 14   From choices to support rows
+! All bounds use necessary properties of an actual dissection. Some of the retained rows can still be impossible.
+For a layer A of denominator dividing d and reciprocal sum W, take U ∨ A, the componentwise maximum. Require W times the projection lower bound, including cd, to be at most T(d). For every other divisor e subtract the known e-integral volumes from Q³. The remainder must cover the volume forced by lines through the e-active squares of A.
+= ∑_{x in A, e ∤ x} x² e⌈x/e⌉.
+The square footprints have disjoint interiors. Keeping the least W for identical updated stocks is safe. If a candidate needs no increase, omit any candidates of greater or equal W that only add requirements. Choose one divisor at a time, retaining its W and recomputing all other candidates. Each call fixes a new divisor, even if the actual stock does not increase.
+## Capacity
+If the least remaining cost is W, then p = ⌊T(d)/W⌋ bounds P_{0}. For an extra active side the limit is the minimum of H, d⌊p/d⌋ − 1 and p minus the largest already active side. Suppose the additional sides in descending order have reached rank j. At least j − T(d) + M(d) of the first j must be active. For a positive result n, divide p by ⌈n^{1/3}⌉ to bound the jth side too. Sum cubes of the best such bounds across ranks to test V.
+Total extra active volume cannot exceed p³ minus committed active volume. The extra integral cubes number at most T(d) − M(d), each of side at most d⌊H/d⌋. These independent relaxations are used together in multi2.py. Any feasible completion must satisfy them all.
+The finished row has its U, the set of still permitted sides and pairs (d,p). A partial row without a bound for some divisor remains permitted. The dictionary of chosen costs travels down each branch. The set named seen in this routine only counts stocks and never prunes the tree.
+---
+# 15   Exact completion and cost tests
+! The four C++ inventory drivers share the same necessary conditions. They differ in how the last few cubes are supplied.
+Choose extra sides in nonincreasing order, maintaining V, R, label counts and active budgets. If an original cap p came from T and a layer of cost W, then 1/W < (p + 1)/T. At a reduced upper count t use
+= P_{0} ≤ min(Q, ⌊((p + 1)t − 1)/T⌋).
+The strict inequality and integral projection length justify the minus one. Retaining p while restarting from a larger mandatory stock and hence smaller T weakens the restriction. Update the minimum possible active count by inverting this bound at each new packing or separation lower bound.
+In goodfill at most t minus the remaining active lower bound can be integral additions. Bound their volume by this many copies of the largest still available multiple. Bound the active additions by the cube of the current projection cap less occupied active volume. Also bound the total by treating each remaining piece as large as the active limit, adding any positive extra allowance for a possible multiple. All these are upper estimates.
+The last three occurrences, or five in selected runs, are tried using tables keyed by the exact sum of their cubes. The table maximum is asserted against the permitted alphabet. Only ordered multisets are needed. Volume, count, number of labels, primitivity, all lower counts and repetitions are checked. A stop within the search records the entire original row for a further pass.
+## Counting time spent in cheap layers
+At a complete inventory take the section catalog through the integer limit L. Use the projection lower bound p_{0} from §13. Group identical shapes A, with reciprocal sum W and duration cap a = min x⌊n_{x}/A(x)⌋ over their entries. A true longest projection needs a feasible cheapest shape. When N ≤ L it also needs
+= (L − N)p_{0} ≤ ∑_{A} a max(0,L − Wp_{0}).
+Indeed integrate the savings from cost L/P_{0} and then replace P_{0} by its lower bound. Skip shapes failing the path or projection condition. The right side is rounded upwards in millionths. The arithmetic uses 64-bit products and wider intermediates. Apply the modular projection inequalities of P §5 using moment.cpp.
+---
+# 16   Completing the search tree
+! A visit limit sends an input to the next stage. It never proves a negative.
+A branch with odd budget at most 23 has at most 22 odd-sided cubes, since the actual count is even. Require one eligible odd length with at least six copies or two distinct quartets. For a budget through 21 use seven, and in high.py through 19 use eight. For a step-three budget through 24 require seven copies of y with a 2y, or B groups with two distinct values of y. Through 23 require ten instead of seven. These tests follow from §§3–4. Add the compulsory counts by componentwise maximum, trying all possible lengths and iterating if the new budget activates another test. Costs and fresh-volume bounds are checked again.
+A positioned triple from the previous audit records the cubes fixed by two sections and the further cubes needed by the third. Its sum is a stronger necessary stock. Enumerate every componentwise minimal such sum where this test is used. At Q = 120 the remaining family 16 has no compatible branch after this test. As a cross-check, pinned.py reruns the descent from the positioned sums themselves for this family.
+## Correcting the preliminary list
+A first scheduling list of 9,796 rows had a faulty restriction on the lengths allowed in an active layer at a grid incomparable with the root. A large mandatory cube can be active there even if new cubes have a smaller size cap. The corrected generator in §13 gives 13,511 rows. The first list is used solely as a batch of previously processed inputs. Each identical row has exactly the same inventory test, regardless of its origin. Coverage uses an exact set difference against the corrected list.
+Of 3,868 new rows, 3,809 already contain two cubes whose sides sum to more than Q. The other 59 and one deferred row on grid 96 form a 60-row correction batch. All finish without a surviving inventory. An exploratory schedule over redundant profiles stopped with exit 137 under a 240 CPU-second allowance. This schedule has no role in the proof. Direct separation and the completed correction batch replace it.
+---
+# 17   The final geometric test
+! At this stage a complete profile is still only a candidate list of cubes.
+For opposite-plane families reattach every compatible initial triple by its required stock. A profile with no such triple is impossible. For the all-thirds family the two sections fix 15 cubes, five in each layer, and the third needs four more. For the others use the previous positioned rule files. Reflections and the choice of axis are as in P §19. Every compatible triple has a listed direction.
+In that direction fill the area deficit by starting unused intervals of their prescribed lengths. At each event remove all expirations. When the area is full there can be no new start before the next end or change of the fixed section. The required third section must occur at some position of a compatible run. Trial runs include their reflected versions by reversing the offset when appropriate.
+## Section tests
+Try all line counts summing to the exterior length. Full lines must meet an initial side. If at most m occurrences of side x occur on a line, integration bounds their total projected measure by m times the section width, or the squared width in space. The minimum required number of partners of each side on a line through a chosen cube gives a second bound. The two or three coordinate directions use disjoint partners since a partner meeting two such line families would overlap the chosen cube. Charge a partner only its maximum possible overlap in the transverse coordinates.
+For each side x in a square, sample parallel lines at spacing x. The number of lines is either floor or ceiling of the box width divided by x, and every x square is counted once. Test both attainable line counts when distinct. The optional square-tiling search places a square at the left boundary of a lowest local gap and tests length sums for the other gaps. In a section with three halves collapse the two unit slabs as in §8.
+## Caches
+Within one trial the key records time, central flag, unused counts and every future expiration with label and multiplicity, including endpoint Q. A hash match requires full equality. The plane cache includes the actual live lengths with their counts and resets across scales and families. Expired fuel in a plane test accepts that test provisionally. Expired schedule fuel forwards the profile.
+---
+# 18   Numerical ledger
+! Values count records and may include repeated work. The ledger uses sets for the final coverage test.
+The stage totals below are reproducible with build.sh. The first three columns identify a batch, the number of inputs processed and the number passed on at the visit cap. The last column counts complete stock records after the moment test and batch deduplication.
+| Batch|Inputs|Deferred|Stock
+| cap|9,796|1,489|18,576
+| second|115|8|18,586
+| ref|7,959|108|14,174
+| repeat, sixty|114|6|8,947
+| rr72, late72|7,999|67|127
+| hi80|14,949|4,357|117,490
+| hi96|42,823|5,379|4,387
+| hi120|51,314|2,138|889
+| last80, end80|8,654|382|16,490
+| g96, three runs|5,379|1|18,198
+| correction|60|0|0
+Forwarded inputs may split or merge. Profiles already emitted by an incomplete call are also checked. There are 184,365 distinct records including family labels and 180,225 after dropping that label. Of the labelled records, 479 have no compatible initial triple. Reattaching initial triples gives 185,797 distinct positioned requirements. The set difference against the discharged requirements is empty.
+The grid-96 runs forwarded 1,561, 110 and 653 records after the first layer pass. Removing repeats and earlier exclusions leaves 1,394. The second pass leaves two family records for one stock. Both fail the final schedule test in 153,605 total nodes with no schedule cutoff. They have family labels 4 and 18 in deep-b.txt. Disabling the schedule-state cache gives the same 153,605 nodes and no survivor. This control retains the planar cache.
+> **Conclusion.** Every inventory required by the reduction fails a necessary condition. Together with P and the preceding exclusions, this rules out 47 pieces for arbitrary positive real sides. The witnesses on page 1 give c(3) = 48.
+---
+# 19   Audit guide and sources
+! Ivaj   •   Computer-assisted proof for review. The geometry is written mathematics.
+The repository includes the preceding papers, code, fixed data, SHA-256 manifests and a compressed trace. For the complete procedure see SOLUTION.md and ten-plus/README.md. Reproducing a digest checks the recorded computation. Its logical sufficiency also depends on the algorithms and proofs. No Lean formalization of this exclusion or human peer review is claimed.
+## Controls and limits
+A second implementation reconstructs the weighted descent, the corrected support rows and their refinements. It also checks the scheduling obligations using a different search and enumerates the 60 correction inputs by volume. It shares the earlier data, the mathematical reductions and the primary output inventories for the large scheduling test. The full inventory traversal uses the primary code. See independent-audit/README.md for the precise overlap. Exploratory runs reaching limits have no role in an exclusion.
+Coordinate tests check the seven construction counts on page 1, four older tilings and the 22-piece example. Deliberate overlap, missing volume and an outside endpoint are rejected. The layer test retains positive examples of sizes 22, 27 and 41, and rejects a specified 40-piece stock. Separate tests vary the last expiration, label, multiplicity and central flag and fill the 72-word key. Preliminary exploratory runs subject to process or output limits are excluded from the certificate.
+## Selected sources and dependency chain
+@ Original problem · P. Erdős, Remarks on some problems in number theory, 1974, p. 199, §II|https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3
+@ Problem 769 and contributions · Erdős Problem a Day|https://erdosproblemaday.com/problem/769
+@ M. Hudelson, Dissecting d-Cubes into Smaller d-Cubes, 1998|https://doi.org/10.1006/jcta.1997.2837
+@ P. Connor and P. Marmorino, Decomposing cubes into smaller cubes, 2018|https://doi.org/10.1007/s00022-018-0424-4
+@ B. Prather, Hypercubic Self-Tilings, 2019, §4|https://arxiv.org/pdf/1910.06206#page=4
+@ Ivaj, eight-length calculation, revision 692a343|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/692a343843dc1614c519565931f59b435576401e/eight-sizes
+@ Ivaj, P, nine-length calculation and initial envelope, revision 90414a1|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/90414a18737cc2f5d8f089e44e4912e7ab6d3646/nine-sizes
+OpenAI Codex assisted with the mathematics, programming, writing and additional checks.
