@@ -1,0 +1,9 @@
+shapes D W F D47 W47 F47 one two certificates = 90528 243 54 25 14 3 0 3 12 40
+totals 1 8 27
+totals 15 20 22 29 34 36 38 41 43 45 46
+totals 22 27 29 34 36 39 41 43 45 46
+totals 1 8 15 20 22 27 29 34 36 38 39 41 43 45 46
+capacity 6 [9, 5, 3, 1, 0] 20 11 < 13 histogram [(9, 8), (11, 12)]
+capacity 7 [9, 8, 7, 4, 0] 61 16 < 20 histogram [(7, 6), (8, 3), (11, 12), (12, 4), (14, 18), (15, 15), (16, 3)]
+capacity 9 [16, 15, 14, 13, 10, 9, 5, 3, 1, 0] 490 9 < 12 histogram [(0, 1), (1, 6), (2, 13), (3, 20), (4, 38), (5, 86), (6, 196), (7, 81), (8, 5), (9, 44)]
+All geometric witnesses and malformed-input tests passed.

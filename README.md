@@ -2,6 +2,8 @@
 
 **Ivaj · 27 de diciembre de 2026** · [Preprint en PDF](Erdos-769-Ivaj.pdf) · [Texto y referencias](informe.txt)
 
+**Actualización del 28 de diciembre** · [Clasificación con hasta tres longitudes](three-sizes/README.md) · [PDF](three-sizes/output/pdf/E769-three-sizes.pdf) · [Verificación por una implementación independiente](three-sizes/independent/README.md). En dimensión 3, hasta 47 piezas inclusive, se obtienen 40 perfiles primitivos y 15 totales. No aparece 47. La prueba geométrica está escrita y los cálculos finitos incluyen Lean con evaluación nativa. El [dictamen anterior](https://erdosproblemaday.com/submission/b59afa) se limita a las dos cotas inferiores.
+
 Sea $c(d)$ el umbral a partir del cual todo número de piezas es posible al dividir el cubo unidad en hipercubos paralelos a los ejes de lados positivos. Se admiten lados reales. Véase la [formulación precisa](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean).
 
 | Alcance | Resultado propuesto | Evidencia |
@@ -16,7 +18,7 @@ La primera cota procede de una condición geométrica. Si algún lado no es de l
 
 Las cotas superiores **ya conocidas** son $c(3)\le48$ y $c(4)\le689$. Para la primera véanse [Prather, §4](https://arxiv.org/pdf/1910.06206), [Connor y Marmorino](https://doi.org/10.1007/s00022-018-0424-4) y la [nota de Hickerson](https://oeis.org/A014544/a014544.txt). Las fuentes discrepan sobre si existe prueba de la exclusión general de 47. Para la segunda, [Josepho](https://github.com/josepho-erdos/erdos-769-c4/blob/main/WRITEUP.md) atribuye su trabajo a Claude Opus 5.5. Se incluyen sus datos geométricos recodificados para comprobar la cobertura. La exclusión de 51 utiliza la [desigualdad plana de Cinna Davis y OpenAI Codex](https://itsdavis.com/solved-conjectures/docs/research-results/erdos-769-cube-dissection/nearest-integer/).
 
-La investigación, redacción, implementación y revisión recibieron asistencia de IA. Es un resultado parcial sin arbitraje humano ni reivindicación de prioridad. No hay formalización en Lean. Los registros incluidos proceden del cálculo original. La revisión de las deducciones y del código no constituye una segunda ejecución de la enumeración.
+La investigación, redacción, implementación y revisión recibieron asistencia de IA. Es un resultado parcial sin arbitraje humano ni reivindicación de prioridad. La versión inicial carecía de formalización en Lean. Los registros de la carpeta raíz proceden del cálculo original. La revisión de las deducciones y del código no constituye una segunda ejecución de la enumeración.
 
 ## Repetición sin red
 

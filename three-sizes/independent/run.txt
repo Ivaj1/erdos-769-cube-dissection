@@ -1,0 +1,20 @@
+one size: 3 two sizes: 12
+D side tuples 90528 profiles 243 at 47 14
+D W 54 at 47 3 T 25 at 47 0
+E side tuples 16490 profiles 203 at 47 9
+E W 54 at 47 3 T 25 at 47 0
+special (6, (3, 2, 1), (3, 13, 31)) {'capacity': {'F1': [3, 1, 0], 'F2': [9, 5, 3, 1, 0], 'F3': 11, 'vectors': 20}, 'required': 13}
+special (7, (3, 2, 1), (6, 20, 21)) {'capacity': {'F1': [3, 2, 0], 'F2': [9, 8, 7, 4, 0], 'F3': 16, 'vectors': 61}, 'required': 20}
+special (8, (5, 3, 2), (1, 1, 45)) {'residue': {'side': 5, 'layers': 1, 'coefficients': [9, 4], 'target': 39, 'x': [0, 1], 'y': [0, 45]}}
+special (9, (3, 2, 1), (23, 12, 12)) {'capacity': {'F1': [4, 3, 1, 0], 'F2': [16, 15, 14, 13, 10, 9, 5, 3, 1, 0], 'F3': 9, 'vectors': 490}, 'required': 12}
+special (10, (4, 3, 2), (3, 24, 20)) {'residue': {'side': 3, 'layers': 4, 'coefficients': [4, 16], 'target': 184, 'x': [0, 20], 'y': [3, 6]}}
+special (11, (5, 3, 1), (7, 16, 24)) {'residue': {'side': 5, 'layers': 3, 'coefficients': [9, 1], 'target': 188, 'x': [0, 16], 'y': [0, 24]}}
+special (12, (4, 3, 2), (16, 24, 7)) {'residue': {'side': 4, 'layers': 3, 'coefficients': [9, 4], 'target': 176, 'x': [0, 24], 'y': [0, 7]}}
+special (12, (8, 3, 1), (1, 45, 1)) {'residue': {'side': 8, 'layers': 1, 'coefficients': [9, 1], 'target': 80, 'x': [0, 45], 'y': [0, 1]}}
+special (15, (5, 3, 1), (26, 4, 17)) {'section_options': [(7, 4, 14), (8, 1, 16), (8, 2, 7), (9, 0, 0)], 'required': 24, 'available': 17}
+positive witnesses: 40
+negative controls: removed 1398 out of bounds 40 same-size duplicates 39 wrong volume 1
+all 243 length-five cover controls agree
+P1 P2 P3 3 12 25
+K 1 8 15 20 22 27 29 34 36 38 39 41 43 45 46
+feasible profiles at 47: none (up to three sizes)
