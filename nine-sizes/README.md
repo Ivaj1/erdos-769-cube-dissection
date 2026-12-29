@@ -2,6 +2,12 @@
 
 **Ivaj · 28 December 2026** · [Paper, 26 pages](output/pdf/E769-projections.pdf) · [Source text](Manuscript.txt) · [Scale table](reference/remaining-high.txt) · [Additional checks](independent-audit/README.md) · [SHA-256](SHA256SUMS)
 
+## Clarification to §18, page 19 · 29 December 2026
+
+In the [original paragraph](https://github.com/Ivaj1/erdos-769-cube-dissection/blob/4f4565859d1b8fc33e2d70772e3c6db16c37f970/nine-sizes/Manuscript.txt#L234), the estimate using one largest cube and 46 smaller ones missed repeated maxima. The [revised page](output/pdf/E769-projections.pdf#page=19) proves $Q<9B$ for the second **distinct** size B with any multiplicity of the maximum. See also [seven sizes, §9](../seven-sizes/Manuscript.txt#L121) and [eight sizes, §15](../eight-sizes/Manuscript.txt#L188). We thank the readers who pointed this out. The [count solver](split.cpp#L1040) already tests the second distinct size after the list is complete. No search code, data or totals changed.
+
+For a separate recomputation from the three-section inventories, see the [blind specification](../inventory-check/BLIND.md). The partial result below describes the scope of this paper. The [subsequent synthesis](../SOLUTION.md) covers the remaining cases.
+
 ## Partial result
 
 Suppose a cube is tiled by exactly 47 smaller, positive, axis-parallel cubes with disjoint interiors. Real lengths and internal T-junctions are allowed. Write **r** for the number of different side lengths and **Q** for the least integral outer side after rescaling to integral tile sides. Page 2 explains the reduction to this grid.

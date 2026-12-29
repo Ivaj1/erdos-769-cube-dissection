@@ -231,7 +231,9 @@ At Q even, if fewer than sixteen odd occurrences are possible, require a single 
 ## Counts
 With descending sides s₁ through s₉, reserve the lower multiplicities. Price each additional occurrence by sᵢ³ − s₉³ after tentatively assigning all extra copies to the smallest side. Enumerate the possible counts in order. The remaining value must be nonnegative, at most the remaining number of copies times the largest unused price, and divisible by the gcd of the remaining prices. With two labels left solve the linear equation and check both totals.
 The cumulative count through side s is bounded by ⌊Q/s⌋³ by point packing. Use the earlier half and third bounds, the weighted projection inequalities of page 6 and the intermediate grid tests on page 23. A line crosses at least two pieces, so the total squared side sum is at least 2Q².
-The largest side exceeds Q/4 by volume. The second exceeds Q/9. Otherwise, if the largest is at most 8Q/9, volume is at most (8³ + 46)Q³/9³. If it is larger, the other 46 sides are at most the gap g to Q, with 46g³ < gQ² ≤ Q³ − (Q − g)³.
+**The second distinct size (clarification).** Apply this test only to a complete list. Write A = s₁ > B = s₂ and let t count all cubes of side A. Volume gives Q³ ≤ 47A³, so Q < 4A. We recall the proof of Q < 9B from the seven-size paper, §9 (p. 10), and the eight-size paper, §15 (p. 16).
+If A does not divide Q, every generic line parallel to a fixed axis meets a smaller cube. Their projections cover area Q² up to boundaries, so Q² ≤ (47 − t)B² ≤ 46B².
+Otherwise u = Q/A is 2 or 3. Since smaller cubes occur, t ≤ u³ − 1. Thus B³ ≥ (Q³ − tA³)/(47 − t). This quotient decreases in t because u³ < 47. At t = u³ − 1 it is Q³/[u³(48 − u³)] ≥ Q³/567 > (Q/9)³.
 A separate format checker verifies every emitted record against the 138 initial rows, as well as ordering, integral volume, count, gcd and packing. It checks the outputs. The proof of coverage is the induction above.
 ---
 # 19   Layer schedules and controls
