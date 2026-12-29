@@ -1,0 +1,4 @@
+Plane estimates and integral lengths near 1 verified.
+16 steps, sum of losses below 349/250
+Scale, section, three residue classes and small residual bounds verified.
+Congruence, repeated-numerator, minimal-grid and small-prime controls passed.

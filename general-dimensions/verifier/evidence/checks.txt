@@ -1,0 +1,3 @@
+All 63 axis records agree, including all masks and translated residues.
+1268 endpoint identities and exact kernels verified, 1268 mutations rejected.
+Labelled matches [((8, 5), 512), ((10, 5), 1088064), ((10, 7), 44544)] total 1133120

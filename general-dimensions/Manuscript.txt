@@ -1,0 +1,296 @@
+# The first gaps in cubical dissections
+! Erdős problem 769   /   General dimensions   /   Ivaj   /   Preprint
+Tile the unit d-cube with finitely many axis-parallel half-open cubes of positive real side. Faces need not match. Write c(d) for the least integer from which on every piece count occurs. Allowing the trivial count 1 simplifies the statement. Put b = 2^{d} and G = 3^{d}. Call a side **binary** if it is exactly 2^{−i} for an integer i ≥ 0. For example, 3/4 is a dyadic rational but a nonbinary side here.
+> **Theorem A.** For d ≥ 2048 the counts K < G + b − 1 are exactly
+= 1 + j(b − 1) for integers j ≥ 0 in range,   G − b + 1,   G.
+In this range, a nonbinary side occurs precisely at the two exceptional counts. At the first of them exactly one cube has side 2/3 and all the others have side 1/3. The first three distinct counts with a nonbinary side are G − b + 1, G and G + b − 1.
+= In particular,   c(d) ≥ 3^{d} + 2^{d} − 1   for d ≥ 2048.
+This raises the earlier lower bound ⌈3^{d}/18⌉ by an asymptotic factor of 18. The exponential base in the unconditional estimate stays at 3. We leave the growth rate of the cutoff and the question for d + 1 prime open.
+## An additional restriction on denominators
+> **Theorem B.** For d ≥ 2, if the least common denominator of the sides has a prime divisor p ≥ 5, the dissection has at least 11^{(d−2)/2} pieces.
+The second result has the larger base √11 on a restricted class. Below this bound, for d + 1 prime at least 5, we obtain a congruence on the number of numerators divisible by that prime. This does not force an obstruction for every dissection.
+## Verification status
+Theorem A has a written proof using uniform inequalities. Theorem B includes a small exhaustive test on planar projections with rational and modular arithmetic. Reproducible sources and controls accompany both. OpenAI Codex assisted with the mathematics, writing, implementations and checks. These include a separate enumeration from the written specification. No human peer review or proof-assistant verification is claimed.
+---
+# 1   Attainment and the last gap
+! The elementary part of Theorem A
+Refining one cube into a grid of b equal cubes adds b − 1 pieces. This gives the first family. Conversely, for a dissection with only binary sides multiply the volume identity by b^{r}, where r is at least the largest exponent used. Reduction modulo b − 1 gives K ≡ 1.
+A grid of G thirds realizes G. Merging a block of 2 × ··· × 2 adjacent thirds gives G − b + 1. Refining any one third in the original grid into b pieces gives G + b − 1. These constructions have nonbinary sides.
+## Why G + b − 2 is impossible
+By the classification proved below, the only way to reach G + b − 2 would be to have
+= 3^{d} ≡ 2    (mod 2^{d} − 1).
+For even d the modulus is divisible by 3. For odd d ≥ 3 put M = 2^{d} − 1. Then 2 is a unit square modulo M, since 2^{d+1} ≡ 2. As 3 is a unit and d is odd, the displayed congruence would make 3 a square modulo M. But M ≡ 7 (mod 12), so the Jacobi symbol (3/M) is −1 by quadratic reciprocity. The same proof rules out 3^{d} ≡ 1, so neither exceptional count can be binary. Thus the cutoff is at least G + b − 1.
+## Proof outline for the classification
+Scale by powers of 2 and keep the pieces whose current sides are nonintegral. Their union has integral volumes in all generic coordinate sections. At some scale the d-th root of its volume first reaches 7/4.
+A comparison of two consecutive scales prevents this root from jumping directly to nearly 3. A planar estimate then places the volume close to 2^{d}. Most of the active volume comes from sides 2/3 and 4/3. We will prove that at most one 4/3 can occur, then replace the discarded pieces temporarily by a packing on an integer grid. A last change of scale handles the remaining volume exactly.
+> The small interval above G requires controlling even a single exceptional large cube. Bounds on a fixed positive fraction of the pieces would lose this information.
+---
+# 2   Active sections and entropy
+! All logarithms are natural unless a base is indicated.
+Use any positive integer as the outer side. Erase pieces of integral side and call the rest active. An axis section is generic if its fixed coordinates miss the finitely many relevant endpoints. In every such t-dimensional section, active t-volume is an integer, by subtraction. Throughout we use generic sections and lines, ignoring sets of measure zero. Each positive active line length is an integer and comes from at least two pieces. The statements apply recursively within sections.
+## A sampling observation
+Sample the unit lattice with one common translation vector. The outer cube and each erased cube contain exactly their volumes in samples. Thus the active sample count is constant and equals the active volume v. A translation can hit an active cube of side s in ⌈s⌉ positions in every coordinate simultaneously. In dimension t this gives
+= v ≥ ⌈s⌉^{t}.      (1)
+Neither this argument nor the classification requires rational input.
+## An averaging rule
+For any finite union of boxes of positive t-volume v, choose X uniformly from the union. Choose j of the t coordinates uniformly and independently of X. Free these coordinates in the section through X, and write w for its j-volume in the union. For a > 0,
+= E log(w/a^{j}) ≤ (j/t) log(v/a^{t}).      (2)
+Indeed the differential entropy of X is log v. By the entropy chain rule, the mean entropy on a random set of t − j coordinates is at least (t − j) log(v)/t. To see this, expose the coordinates in order and condition each selected entry on all its predecessors, which can only decrease its conditional entropy. Each entry is selected with probability (t − j)/t. The remaining conditional distribution is uniform on the section. Its entropy is log w. All marginals here have bounded step densities and bounded support.
+In particular some projection onto j axes has measure at least v^{j/t}, since entropy on a projection is bounded above by the logarithm of its measure.
+For a fixed choice of free axes the section is sampled in proportion to its volume. Thus E(F/w) equals the integral of F over nonempty sections divided by v. A tile of side s occurs on a set of fixed coordinates of measure s^{t−j}. These identities explain every section average below.
+---
+# 3   Planes with small active area
+! We sharpen the small-area estimate in the previous lower bound.
+Write A for the positive active area of a plane, m for its least active side and n for the number of active squares. All active sides are nonintegral. If m > 1/2 every nonempty active line has length L ≥ 2. Each coordinate projection then has measure at most A/2, and at least the largest parallel L. In particular A ≥ 4.
+> For A = 4 and m > 1/2 the only side lists are nine copies of 2/3, or one 4/3 and five copies of 2/3. For 5 ≤ A ≤ 8 one has m ≤ (15/16)√A / 3.
+## The equality case A = 4
+Both projections have measure 2 and their product has area 4. The active set therefore fills this product up to boundaries. Close gaps separately in each projection, preserving order and distances inside each component. This gives a tiling of a square of side 2.
+If a square has side a > 1 it is unique. It must be at a corner, since a positive gap on either side along a row through it must exceed 1/2. Orient it at the lower left. Set u = 2 − a < 1. The strip at the right of that square, for heights below a, has a single companion per row, necessarily of side u. These squares stack from the bottom to height ⌈a/u⌉u. The analogous stack above the square starts at the left. If u does not divide a exactly, the two stacks overlap across (a,a). Thus a/u is an integer greater than 1 and less than 3, giving a = 4/3. The last u-square of space must itself be a tile.
+If all sides are below 1, every generic line cuts three squares. Mark three positions in each direction near 0, at 1 and near 2. In each generic row the outer intervals are shorter than 1, placing the middle mark strictly inside the middle interval. The same holds for columns. The marks near the endpoints can be chosen uniformly by finiteness. The nine product marks give nine squares. Integration yields Σs = 6 and Σs² = 4. Equality in Cauchy's inequality makes all sides 2/3.
+---
+# 4   The strict planar estimate
+! Proof for 5 ≤ A ≤ 8
+Assume m > 5√A/16. Then n < 256/25, hence n ≤ 10. For A = 5 we have m > 0.69 and for A ≥ 6 we have m > 3/4. A line of length 4 can occur only at A = 8 and forces almost all nonempty perpendicular lines to have length 2, by equality in the projection estimate. Use the perpendicular direction in that case. A line of length 2 has two pieces. A line of length 3 requires A ≥ 6 and has two or three.
+## If one direction has count equal to length
+Use a direction without lines of length 4 in which almost every count equals L. Then Σs = A and E = Σ(s − 1)² = n − A is a positive integer. At A = 5 each deviation is less than 0.31 in absolute value, giving E < 1. At A ≥ 6 each x = s − 1 lies strictly between −1/4 and 1/2, so x² < x/4 + 1/8. Sum to obtain E < −E/4 + n/8 ≤ −E/4 + 10/8, again impossible.
+## A line of length 3 with only two squares
+We can now exclude length 4 in either direction. Consider the larger square on a two-piece line of length 3. Its side a is at least 3/2. Every generic line through it has length 3 and a single companion of side u = 3 − a, because m > 3/4.
+If a = u, every generic line through such a square meets two of them. The projection of this subfamily has length at least 3, and on that projection perpendicular active lengths are at least 3, forcing area at least 9.
+Otherwise the two directions need disjoint groups of companions. A square meeting the large one in both projections with positive lengths would overlap it. Each group covers a projection of length a. If a > 2u there are at least six companions in total and
+= A ≥ (3 − u)² + 6u² > 8      for u > 3/4.
+If u < a ≤ 2u then u ≥ 1 and in fact u > 1 by nonintegrality. At least four companions give A ≥ (3 − u)² + 4u² > 8. This finishes the estimate.
+---
+# 5   Two estimates for sections
+! These inequalities retain the cost of very small tiles.
+In dimension t ≥ 2, let v > 0 be active volume and z = log(v/2^{t}). Write H for the volume of active cubes of side 4/3 and B for the volume of active cubes with sides outside {2/3, 4/3}. Put D = Σ s^{t−2} over active sides s ≤ 1/2, one term per tile.
+= vz ≥ −tD,        B ≤ (10/t)vz + 14D,
+= H + B ≤ (4/9)v + (10/t)vz + 14D.      (3)
+Indeed, on a plane write D₂ for the number of such small squares. Then A log(A/4) ≥ −2D₂ because 4/e < 2 and there is a small square when A < 4. The planar version of B is at most 5A log(A/4) + 14D₂. For A ≥ 5 this follows from 5 log(5/4) > 1. For A ≤ 4 it follows from the area-4 classification when D₂ = 0, and from 14 − 10 ≥ A otherwise. The same proof for H + B adds (4/9)A, since one 4/3-square occupies 4/9 of area 4. Integrate using (2) with j = 2.
+## Planar integrality near length 1
+Put ρ = 127/128. If 0 < A ≤ 9 and all active sides exceed ρ, then A = 9 by Sections 3–4, and there are at most nine active squares. Every active side is then strictly greater than 1.
+To prove the last point, make the distinct horizontal coordinates of the vertical edges into vertices. Each active square is an edge joining its two endpoints, counted with multiplicity. At each vertex the change in active vertical line length is integral. It is the signed sum of incident lengths, so the graph Laplacian applied to the coordinate vector is integral. Ground one vertex per component by subtracting its coordinate. The remaining matrix has determinant equal to the product of the component tree counts by the matrix-tree theorem. Every such forest uses the same number of edges, so the determinant is positive and at most max C(9,i) = 126. Cramer's rule gives denominators at most 126. A nonintegral side below 1 would be at most 125/126 < ρ.
+---
+# 6   Choosing a scale
+! From here through Section 14 suppose d ≥ 2048 and K < G + b − 1.
+Suppose a nonbinary side occurs. At scale q = 2^{i} let R be the d-th root of the active volume. At q = 1 we have R = 1. Doubling can only remove pieces from the active list, so R at most doubles. Eventually R ≥ 2 at some scale. Indeed, write any nonbinary side that eventually becomes integral as a reduced fraction h/2^{k}. Immediately before integrality its scaled length is h/2, with h odd and h ≥ 3. One which never becomes integral eventually exceeds 1. Apply (1).
+Choose the first q where R ≥ 7/4. Write α = 1 − 2/d.
+> We claim that R < 3√α. The proof compares two different sets at the same physical scale q.
+Call W the current active union. Let U be the preceding active union enlarged by 2, so W ⊆ U. Use | · | for d-volume. The preceding active sides were all below 1 by (1). The pieces in U outside W are consequently unit cubes. The lengths of U on lines are even integers, and those of W are integers.
+Write R₀ < 7/4 for the preceding root. From (3) in the preceding units and log(8/7) > 1/8 we have
+= R₀^{d} ≤ 8D ≤ 32K/b,     |U| ≤ 32K.
+Suppose R ≥ 3√α. We have K ≤ 1.01G and α^{d/2} ≥ exp(−d/(d−2)) > 1/3, by log(1 − x) ≥ −x/(1 − x). Hence
+= G/3 ≤ |W| ≤ |U| < 40G,     |U|/|W| ≤ 1 + K/|W| ≤ 4.03.      (4)
+We show that this last ratio must be larger. Most lines seen from W have W-length exactly 3, so their U-length is at least 4. Adding this extra length in several coordinate directions must account for the overlap. Sections 7–8 give the details.
+---
+# 7   Lines seen from the smaller union
+! Keep the assumption (4). All probabilities use uniform volume on W.
+Choose a random ordering of the axes independently of X in W. Let w_{j} and u_{j} be the volumes in W and U of the j-section through X freeing the first j axes. Write Z_{j} = log(w_{j}/3^{j}) and x₊ = max(x,0), x₋ = max(−x,0). For j ≥ 2 we have
+= E Z_{j} ≤ 4j/d,       E (Z_{j})₋ ≤ 2jε,       ε = (K/|W|)ρ^{d−2} < 10^{−6}.      (5)
+The first estimate uses (2) and log 40 < 4. For the second, let F count the squares with side at most ρ in a plane. Then A log(A/9) ≥ −4F by Section 5 and 9/e < 4. Apply (2) inside a j-section to see that w_{j} (Z_{j})₋ is at most 2j times the sum of s^{j−2} for these tiles in the section. Integration gives (5).
+## Short and long lines
+For j = 2, the probability of seeing any such square is at most 9ε on the event A ≤ 9. The probability of A ≥ 10 is bounded by E(Z₂)₊ / log(10/9). A line of length at most 2 must fail the last conclusion of Section 5 in every generic plane containing it. A random axis in a random plane is a random axis. Thus the W-length L of a random line through X satisfies
+= P(L ≤ 2) ≤ 9ε + (8/d + 4ε)/0.10 < 0.041.
+Consequently E(Z₁)₋ ≤ 0.041 log 3 < 0.046. Using E Z₁ ≤ 4/d as before gives
+= P(L ≥ 4) ≤ (4/d + 0.046)/log(4/3) < 0.18.
+In particular P(L ≠ 3) < 0.23. For 2 ≤ j ≤ 16 we will also use E(Z_{j})₊ ≤ 4j/d + 2jε.
+> The estimates concern lines through a random point in W. An exceptional plane can have many short lines. We do not require every plane to pass a local test.
+---
+# 8   Accumulating the excess length
+! This step keeps track of the same volume across different coordinates.
+Set e_{j} = u_{j}/w_{j} and a_{j} = 1 + j/3, with e₀ = 1. We bound δ_{j} = E(a_{j} − e_{j})₊. In a fixed j-section of positive W-volume, let x denote the newly freed coordinate. Define
+= χ(x) = min(1, w_{j−1}(x)/3^{j−1}),      ∫χ dx ≤ w_{j}/3^{j−1}.
+Here the inner section can be empty, with χ = 0. Condition on the fixed outer section and axis order. The point is then uniform on its W part. On inner sections empty of W we charge zero to the first integral even if U is present. Integrating χ over its U part and dividing by w_{j} gives the conditional mean of χ e_{j−1}. Along each new-coordinate line of W-length 3 the integral of 1 − χ over U is at least (4 − w_{j}/3^{j−1})₊. Divide by 3 to pass from the measure of these lines to the W-volume they carry. If P* and E* denote conditional probability and mean, then
+= e_{j} ≥ E*(χ e_{j−1}) + (4/3 − exp Z_{j})₊ P*(L = 3).
+This also holds for j = 1 by using the indicator of W for χ. The loss of the last coefficient from 1/3 is at most (4/3)(Z_{j})₊ by the mean value theorem up to log(4/3) and truncation thereafter. On W, 1 − χ ≤ (Z_{j−1})₋. Bound χ e_{j−1} below by a_{j−1}χ − (a_{j−1} − e_{j−1})₊. Taking positive parts and averaging yields
+= δ_{j} ≤ δ_{j−1} + a_{j−1} E(Z_{j−1})₋ + 0.23/3 + (4/3) E(Z_{j})₊.
+For j = 1 one can drop the last term since χ is the indicator of W and a good line contributes exactly the required lower bound of 1/3 extra. Take Z₀ = 0. Summing to 16 gives
+= δ₁₆ ≤ 16·0.23/3 + (4/3)·0.046 + 6·240ε
+= + (4/3)·135(4/d + 2ε) < 1.66.
+The unconditional mean E e₁₆ is at most |U|/|W| by integration over nonempty W-sections. Therefore |U|/|W| ≥ 1 + 16/3 − 1.66 > 4.03, contradicting (4). The claimed choice of scale follows.
+---
+# 9   Locating the active volume
+! Return to scale q from Section 6. We now know 7/4 ≤ R < 3√α.
+Let V = R^{d}, z = log(V/b), p = d − 2, N the active count and T the number of active sides at most 1/2. The quantities D, H and B are as in (3) at this scale. Thus D ≤ 4T/b. We first prove z < 4.
+Suppose z ≥ 4 and put K₀ = 1.01G. On every plane with positive active area assign each active square weight
+= α s²/R² + (1 − α)(R/s)^{p}/K₀.
+The sum is at least 1 when A ≥ R²/α. Otherwise A < 9. When A ≤ 3 a side s ≤ 1/2 contributes at least (2/d)(4/3)^{p}/9.09 > 1 from the second term alone.
+For A = 4 use m ≤ 2/3. The shortfall 1 − 4α/R² is at most (2/d)(1 + z), since R = 2 exp(z/d). The second term from m suffices, as
+= exp(αz) ≥ 9.09(1 + z)      for z ≥ 4.
+This holds at 4 and the ratio increases. For 5 ≤ A ≤ 8 let y = A/R². The strict planar estimate and (16/15)^{p} ≥ 9.09 give a sum at least
+= αy + (1 − α)y^{−p/2} ≥ 1
+by weighted arithmetic and geometric means. Pick a projection on p axes of measure at least R^{p} by (2). On integration the weights give R^{p} ≤ αR^{p} + (1 − α)R^{p}N/K₀, impossible as N ≤ K < K₀.
+## Narrowing the range
+For z < 0, (3) implies −z ≤ 5d(6/7)^{d} < 0.1 and b − V ≤ 2dD. For z ≥ 0, the 2/3 pieces and the T small pieces alone give
+= K ≥ T + (3/2)^{d}(V − H − B) ≥ G exp(z)(5/9 − 40/d).
+Here 14(3/2)^{d}D ≤ 56(3/4)^{d}T ≤ T. Hence exp z ≤ 1.01/(5/9 − 40/d) < 2 and z < 0.7.
+---
+# 10   Counting large cubes in sections
+! A second use of the section estimate reduces a volume error to a count.
+Take any t-dimensional active section, t ≥ 45. In this section use v, H, D and z_{t} = log(v/2^{t}) as in (3), and let h count its sides 4/3. If h ≥ 2, choose an axis on which two of these cubes have disjoint interiors in projection. For a set of coordinate values of measure 8/3, the perpendicular section has volume w ≥ (4/3)^{t−1}. On it (3) and log x ≤ x − 1 give
+= w ≥ 2^{t−1} − (t − 1)(3/2)^{t−1}D_{w}.
+Indeed if w < 2^{t−1}, divide the bound on −w log(w/2^{t−1}) by w/2^{t−1}. The integral of the sectional small-tile sum D_{w} is D. Therefore
+= v ≥ (4/3)2^{t} − t(3/2)^{t−1}D      if h ≥ 2.      (6)
+## A bound valid for every nonempty section
+= H ≤ 2(2/3)^{t}v + 2vz_{t} + 50t(3/2)^{t}D.      (7)
+If v ≥ 1.3·2^{t}, apply (3), using (4/9)/log(1.3) + 10/45 < 2. If v < 1.3·2^{t} and h ≥ 2, (6) gives v ≤ 39t(3/2)^{t}D. This covers H ≤ v and (3) covers the possible negative term 2vz_{t} ≥ −2tD.
+If h = 1 and v ≥ 2^{t−1}, the first term covers H = (4/3)^{t}. If h = 1 and v < 2^{t−1}, we have v log 2 ≤ tD by (3), which suffices. When h = 0 only the negative term needs covering.
+Average (7) over random t-sections in dimension d, dividing first by their active volume. By (2) we obtain for the full dissection
+= H ≤ 2(2/3)^{t}V + (2t/d)Vz + 50t(3/2)^{t}D.      (8)
+---
+# 11   At most one side of length 4/3
+! The choice t = ⌊d/3⌋ makes the two exponential errors compatible.
+For z ≥ 0 set a = (2/3)^{t} and λ = (2t + 10)/d ≤ 0.68. Combine (8), the bound on B in (3), and the count of sides 2/3 and sides at most 1/2. Since
+= 4(3/4)^{d} [14 + 50t(3/2)^{t}] ≤ 1/2,
+we get
+= K ≥ T/2 + G exp(z)(1 − 2a − λz).
+For 0 ≤ z ≤ 0.7, concavity gives 1 − exp(−z) ≥ 0.70z. Thus
+= T/2 + 0.02 G exp(z) z ≤ b + 2Ga exp(z) ≤ 5Ga.
+In particular T ≤ 10Ga and z ≤ 250a < 0.1. If there were at least two sides 4/3, (6), V < 1.2b and D ≤ 4T/b would give b/10 < (4/3 − 1.2)b ≤ 4d(3/2)^{d}T/b, hence
+= T ≥ (8/3)^{d}/(40d).
+This contradicts the upper bound since 400d(9/8)^{d}(2/3)^{⌊d/3⌋} < 1. For z < 0 even one such side contradicts (1).
+## The resulting count is sharp
+Write h for the full active count of 4/3 sides and Δ = V − b. In all cases
+= N ≥ T + h + (3/2)^{d}(V − B − H).
+If Δ ≥ 0 then z ≤ Δ/b, V/b < 2, and (3) gives B ≤ (20/d)Δ + 14D. As (3/2)^{d}(1 − 20/d) ≥ 1, we have
+= N ≥ G − (b − 1)h + T/2 + Δ,      h ≤ 1.      (9)
+If Δ < 0 then h = 0, b − V ≤ 2dD and B ≤ 14D. Since 4(3/4)^{d}(2d + 14) ≤ 1/2 we get
+= N ≥ G + T/2.      (10)
+In particular every dissection with a nonbinary side has at least G − b + 1 pieces. This standalone consequence has now been proved without using the classification.
+---
+# 12   Restoring the integer pieces
+! Let L = K − N count the erased cubes at scale q. Thus L ≤ 2b − 3.
+First take q ≥ 4. Round the lower coordinates of each erased cube down to integers. Containment and disjoint interiors are preserved, since the sides are integers and every pair was separated in at least one coordinate. Fill the unused integer cells by V unit cubes. This produces a dissection with L + V < 4b < G − b + 1 pieces.
+Section 11 applied after normalization implies that every side in this new dissection is binary. Thus the erased sides are powers of 2 in q-units and at most q/2. Let f count the erased unit cubes. Each remaining erased cube has volume divisible by b. Consequently
+= f + V ≡ 0   (mod b),       L − f ≥ b − (f + V)/(q/2)^{d}.
+## Elimination by the count
+If Δ > 0 then V < 2b. Either f ≥ 2b − Δ or f = b − Δ. In the latter case f + V = 2b gives L − f ≥ b − 2. Thus L ≥ 2b − 2 − Δ in both cases. By (9) this forces K ≥ G + b − 1.
+If Δ < 0 either f ≥ b or f + V = b with f ≥ 1. In the second case L − f ≥ b − 1. Both contradict (10) and K < G + b − 1.
+If Δ = 0 then f is a multiple of b. If positive it is at least b, and either f ≥ 2b or f = b and L − f ≥ b − 2. This again contradicts (9). Thus f = 0, L ≥ b − 1 and every erased side is even.
+## The scale q = 2
+Here all erased sides are 1 and V = b − L, since a whole cube could not coexist with a nonbinary piece. Equality V = b means L = 0. Otherwise (10) gives T ≤ 2b and hence D ≤ 8, B ≤ 112 and L ≤ 16d. The next step rules out this last possibility.
+---
+# 13   A final change of scale
+! The outer side 3q/2 is an integer. Multiply every length by 3/2.
+The old sides 2/3 and 4/3 become integral. When Δ = 0 the erased pieces also become integral and T ≤ 4b by (9). Then B ≤ 14D ≤ 224. In the remaining case q = 2 and Δ < 0 we include all L erased unit cubes as possible new active pieces. In either case the new active volume v satisfies
+= v ≤ (3/2)^{d}(224 + 16d) < b.
+By (1) all newly active sides are below 1. This contradicts the presence of an erased unit cube when q = 2 and Δ < 0. Therefore Δ = 0 in all cases.
+An old active side s becoming integral has 3s/2 an integer. Since (1) gives s < 2, the only such sides are 2/3 and 4/3. If n counts the new active cubes, volume conservation now gives
+= K = L + G − (b − 1)h + n − v.      (11)
+Indeed the number of old 2/3 cubes plus bh plus v equals (3/2)^{d}V = G.
+## Small active volumes
+We show that n − v is either 0, b − 1 or at least 2b − 2. It is zero when v = 0. If v > 0, every nonempty line of active length ℓ has at least ℓ + 1 pieces because all active sides are below 1. Integrate this estimate along lines whose base projection has measure at least v^{(d−1)/d} by (2). Hölder's inequality gives
+= n^{1/d}v^{(d−1)/d} ≥ Σs^{d−1} ≥ v + v^{(d−1)/d}.
+Thus n − v ≥ (1 + v^{1/d})^{d} − v, increasing with v by the binomial theorem. For v ≥ 4 this suffices, since
+= (1 + 4^{1/d})^{d} = 2b cosh((log 2)/d)^{d} ≥ 2b(1 + 1/(5d)).
+Here cosh x ≥ 1 + x²/2 and (log 2)²/2 > 1/5. It remains to check the three smaller positive integers.
+---
+# 14   Completing the classification
+! Only active sides below 1 occur in this last count.
+**Volume 1.** Every coordinate projection has length at most 1 since each nonempty perpendicular section has integral volume. Their product must have volume at least 1, so all lengths equal 1 and the product is filled. Closing gaps as in Section 3 gives a tiling of a unit cube. By Section 11 it either has at least G − b + 1 pieces or all sides are binary. In the latter case n ≡ 1 modulo b − 1 and n ≥ b. Thus n = b or n ≥ 2b − 1.
+**Volume 2.** If some line has length at least 2, the projection in its direction has length at least 2. Perpendicular sections must then have volume 1 almost everywhere on that projection. Within each such section every coordinate line has length at most 1 by integrality of sections in the other coordinates. Hence there is a direction in which almost every nonempty line has length 1. The same conclusion holds if all lines have length at most 1. Integrating in this direction gives Σs^{d−1} ≥ 2v, hence n ≥ 2b by Hölder.
+**Volume 3.** Every active line length ℓ belongs to {1,2,3} by the same projection bound. Its count divided by ℓ is at least 1 + 1/ℓ ≥ 2 − (log₂ ℓ)/2, checked at these three integers. Apply (2) for j = 1 and average through a uniform active point. Then
+= Σs^{d−1}/v ≥ 2 − (log₂ 3)/(2d),     n ≥ 3b(1 − 0.4/d)^{d} > 2b.
+For the strict inequality use log(1 − x) ≥ −x/(1 − x) and log(3/2) > 0.405.
+## Reading off the counts
+For q ≥ 4, L ≥ b − 1. In fact L is a multiple of b − 1 because L + b is the binary count in Section 12. Hence L = b − 1 under our bound. For q = 2, L = 0. Insert these two choices, h ∈ {0,1} and the possibilities for n − v into (11). Below G + b − 1 only G − b + 1 and G remain. Equality at the former forces q = 2, h = 1 and n = v = 0. At scale 3 the sides are then 1 and 2. Coordinates are integral by following generic lines from the boundary. This is precisely a merged block of thirds. This proves Theorem A.
+---
+# 15   A separate denominator obstruction
+! Theorem B is independent of Theorem A. It uses a finite planar calculation.
+For d ≥ 2 the side lengths are rational. To see this, take the finite-dimensional rational span of all coordinates and 1. For any rational-linear real-valued functional f vanishing on 1, measure each box by applying f to its first two side lengths and multiplying by its remaining ordinary side lengths. This product is additive on a common rectangular refinement by the endpoints. Therefore
+= 0 = Σ f(s)² s^{d−2}.
+Every term vanishes. Extending 1 to a rational basis and using the coordinate functionals proves rationality. The coordinates themselves are sums along generic axis lines, so they become integers after multiplying by the least common denominator Q of the sides.
+Suppose a prime p ≥ 5 divides Q. Use the integer grid of outer side Q. Now call a cube active if its side is nonzero modulo p. At least one exists by minimality. Every generic active line length is divisible by p. These definitions are local to Theorem B.
+> **Planar assertion.** In any nonempty generic plane with active area A and minimum active side m one has A ≥ 11m².
+## From the assertion to the bound
+Let V be the full active volume. Through a uniform active point choose a random coordinate plane. On it let F = Σs^{−(d−2)} over the active squares. The planar assertion gives F ≥ (11/A)^{(d−2)/2}. Integration as in Section 2 gives the active count N.
+= N/V = E(F/A) ≥ 11^{(d−2)/2} E A^{−d/2} ≥ 11^{(d−2)/2}/V.
+The last step uses Jensen on exp(−(d/2) log A) and (2) for j = 2. This proves Theorem B once the planar assertion has been checked.
+The contrapositive says that below this bound all reduced side denominators have the form 2^{i}3^{j}. This has a consequence for the prime family.
+## A necessary numerator condition
+Suppose K < 11^{(d−2)/2} and p ≥ 5 is prime with p − 1 dividing d. Let a be the exponent of p in d and Z count tiles, with multiplicity, whose reduced numerator is divisible by p. Then
+= Z ≡ K − 1    (mod p^{a+1}).
+Indeed p does not divide Q. In the integer volume identity Q^{d} = Σ(Qs)^{d}, every unit modulo p contributes 1 modulo p^{a+1} by Euler's theorem since (p − 1)p^{a} divides d, and every multiple of p contributes zero since d ≥ a + 1. In particular, for p = d + 1 prime and p dividing K, at least d numerators must be divisible by p. Each such tile has grid side at least p. Two of them force Q ≥ 2p by separation along one axis. This leaves the possibility of large denominators supported on 2 and 3.
+---
+# 16   Enumerating one projection
+! Independent verifier specification, first stage
+Assume A < 11m². Each nonempty line hits at least two active squares by reduction modulo p, and has length at least 2m. Thus both projections have measure at most A/(2m) < 5.5m. At most five active squares occur on any line, and the number n of active squares satisfies 4 ≤ n ≤ 10. For the lower bound, each square needs a companion sharing a row and one sharing a column. The two kinds of pairs are disjoint since interiors cannot overlap. With three squares each kind needs at least two pairs, exceeding the three pairs available. One or two squares also fail.
+## Endpoint orders
+Represent one coordinate projection by a multiset of n intervals (a,b), a < b, with consecutive endpoint ranks starting at 0. Between consecutive events the number of live intervals is 0, 2, 3, 4 or 5. An event changes at least two intervals, since the change of perpendicular active length is divisible by p but no one active side is. Use each rank once as an event, allowing simultaneous starts and ends. Distinct ranks may have the same residue.
+Begin with no intervals. At each event choose any submultiset of live starts to end, then any number of new starts, respecting the conditions and remaining budget. Stop only after all n starts and ends. This lists every order up to relabelling. Gaps with no active interval are permitted.
+## Two order tests
+For each interval count the largest number k of pairwise interior-disjoint intervals contained in it, including itself as a possible singleton. Scan by earliest finish time, which is optimal by exchanging the first selected interval. Its length is at least km. Reject if Σk² ≥ 11. In a partial order use only completed intervals to calculate their widths, and charge 1 for each live or future interval.
+For n ≥ 9 require a vertex labelling with difference 1 along every directed edge a → b. Indeed Σ(s/m − 1) < (11 − n)/2 ≤ 1 by squaring 1 + (s/m − 1). On each simple cycle the signed sum of the true lengths is zero. Replacing the normalized lengths by 1 changes this sum by less than 1. The new integer sum is zero, proving consistency on a spanning forest and every remaining edge.
+---
+# 17   Residues and perpendicular lines
+! Independent verifier specification, second stage
+Use the endpoint multigraph of Section 5. Its graph Laplacian kills the endpoint residues modulo p by the change of perpendicular length at each rank. Ground one rank per component and compute the determinant D of the reduced Laplacian. It is positive and at most C(n,r) ≤ 252, where r is the number of ungrounded ranks. A nonzero edge difference requires a nonzero grounded kernel vector, so p divides D.
+For every prime divisor p ≥ 5 solve the homogeneous system modulo p. Restore the grounded entries as zero. Enumerate all solutions with every edge difference nonzero and the first difference equal to 1. This normalization multiplies all residues by a common unit. Add every possible constant per component, independently. The grounded solve and the offsets together include every possible normalized coordinate vector Y.
+## Which squares can occur on one line?
+Index the intervals by increasing end rank, resolving ties by increasing start rank. A possible horizontal line in the x order must have a mask of 2 to 5 labels with disjoint x interiors. In spatial order require initial residue 0, consecutive end and start residues equal, and final residue 0. Indeed all intervening erased intervals and outer gaps have length divisible by p. Keep all masks meeting these conditions. Every label must occur in at least one mask.
+Reject also if some distinct i, j, k satisfy 1ᵢ ≥ 1ⱼ + 1ₖ on every retained mask, with 1ᵢ the membership indicator. Integrating this inequality over lines yields sᵢ ≥ sⱼ + sₖ ≥ 2m. Apply this test only for n ≥ 8, when it gives A ≥ (n + 3)m² ≥ 11m².
+| n | Orders | After width | After cycles
+| 4 | 13 | 12 | 12
+| 5 | 79 | 60 | 60
+| 6 | 567 | 284 | 284
+| 7 | 4,425 | 1,724 | 1,724
+| 8 | 36,169 | 3,422 | 3,422
+| 9 | 304,536 | 20,716 | 16,219
+| 10 | 2,607,263 | 108,378 | 74,784
+---
+# 18   Matching both projections
+! Independent verifier specification, third stage
+| n | Normalized kernels | Cover all labels | After indicators
+| 4 | 3 | 0 | 0
+| 5 | 21 | 0 | 0
+| 6 | 33 | 0 | 0
+| 7 | 433 | 2 | 2
+| 8 | 726 | 34 | 4
+| 9 | 2,596 | 0 | 0
+| 10 | 12,404 | 257 | 57
+The kernel column counts normalized solutions before offsets. The other columns include offsets. For (n,p) = (7,7), (8,5), (10,5), (10,7) the last column splits as 2, 4, 13, 44. The full orders, residues and masks are in the reference output.
+Pair all ordered survivors with equal p and n, including self-pairs. For every bijection f from first-axis labels to second-axis labels, require the two edge residue lists to agree up to a single nonzero factor. For every nonempty elementary strip of the first order, its live labels mapped by f must be a mask of the second. Impose the inverse condition for the other order.
+During matching keep only masks agreeing with the partial bijection on all assigned labels. Repeated copies of an identical interval are interchangeable. Require increasing images inside each class of identical first-axis intervals, and increasing preimages inside each second-axis class. The lexicographically least bijection under these permutations has both properties. Swapping either inversion would decrease it.
+## Real lengths forced equal
+Let X and Y be the two zero-one matrices indicating which consecutive rank gaps belong to each interval. With positive real gap widths u and v the equations Xᵢu = Y_{f(i)}v must hold for all i. Compute the rational row span of the matrix with rows (Xᵢ, −Y_{f(i)}). If (Xᵢ − Xⱼ, 0) belongs to it, the corresponding sides are exactly equal over the reals. Reject if their first-axis residues differ. This test needs no bound on physical widths.
+| n | p | Matched | Unresolved
+| 7 | 7 | 0 | 0
+| 8 | 5 | 32 | 0
+| 10 | 5 | 212 | 0
+| 10 | 7 | 1,024 | 0
+All 1,268 representatives yield a forced equality at distinct residues. They cover 1,133,120 labelled matches. This proves the planar assertion subject to the finite check. All the tests are necessary conditions. They do not presume that an order, residue vector or pair of orders is realizable.
+---
+# 19   Context and references
+! Literature and online statements checked on 29 December 2026 UTC
+Erdős discusses Hadwiger's question and Meier's cutoff on page 199 of the 1974 paper below. He separately expresses confidence in c(d) > d^{d} when d + 1 is prime. We use the inclusive convention k ≥ c(d) for homothetic cubes, consistent with c(2) = 6. A largest unattainable count is one less than this cutoff.
+@ P. Erdős, Remarks on some problems in number theory, p. 199|https://users.renyi.hu/~p_erdos/1974-27.pdf
+@ M. Hudelson, Dissecting d-Cubes into Smaller d-Cubes, JCTA 81 (1998)|https://doi.org/10.1006/jcta.1997.2837
+@ P. Connor and P. Marmorino, Decomposing cubes into smaller cubes (2018)|https://doi.org/10.1007/s00022-018-0424-4
+@ Prather, Hypercubic Self-Tilings (2019), including low-dimensional constructions|https://arxiv.org/abs/1910.06206
+Hudelson gives c(d) < 6^{d} under coprimality of 2^{d} − 1 and 3^{d} − 1. Connor and Marmorino give upper bounds e²d^{d} for d + 1 composite and 1.8d^{d+1} for d + 1 prime. Connor and Marmorino also give the lower bound 2^{d+1} − 1 for d ≥ 3. For d + 1 prime, Davis with OpenAI Codex reports c(d) < (39/40)d^{d+1}. The review linked below also reports a lower estimate of order d·2^{d} by Korsky for large even d.
+@ C. Davis, Reaching cube counts from both directions modulo a prime|https://itsdavis.com/solved-conjectures/docs/research-results/erdos-769-cube-dissection/two-way-cutoff/
+## Status of the general question
+Formal Conjectures records a refutation of a uniform lower bound by a positive constant times d^{d}, via upper bounds that are o(d^{d}) along odd dimensions. The linked proof is separate from the statement file. Existence of a limit for log c(d)/(d log d) is listed as open. Odd dimensions alone do not address the large d + 1 prime family.
+@ Formal Conjectures, problem 769 and growth-rate variant|https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean
+@ Star Fleet Math, linked Lean proof at revision 4f915a3|https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-769/Research/Solution.lean
+@ Erdős Problem a Day, problem 769 and prior lower bound|https://erdosproblemaday.com/problem/769
+@ Ivaj, earlier general bound and separate 3D work at 4f45658|https://github.com/Ivaj1/erdos-769-cube-dissection/tree/4f4565859d1b8fc33e2d70772e3c6db16c37f970
+@ Review of the earlier base-3 bound and related announcements, 28 December|https://www.erdosproblemaday.com/day/769-cube-dissection-base-3-lower-bound
+@ Secondary catalogue of recent announcements and sources|https://erdosproblems.ai/wiki/problems/discrete_geometry/E0769
+The earlier 3^{d}/18 argument supplies the scale and planar-weight ideas. Sections 3–14 rederive the needed estimates. We rely on neither the three-dimensional result nor unreviewed catalogue claims. This survey is not exhaustive.
+---
+# 20   Reproduction and limits
+! The text is the proof of Theorem A. Theorem B additionally uses finite enumeration.
+## What to run
+Use Python 3.10 or newer without optimization. For the second implementation also use a C++20 compiler with the undefined-behaviour sanitizer. From this directory run
+= python3 -B replay.py
+= bash verifier/replay.sh
+The first command checks the manifest, endpoint constants and examples. It runs the sieve, reconstructs integer identities and checks all labelled matches. The second generates endpoint graphs by multiplicities, counts spanning forests and repeats pairing without symmetry reduction. It checks the identities in endpoint coordinates. See README.md for commands and formats.
+## Controls
+A real tiling of the square of side 5 with one side 3, three sides 2 and four units has A/m² = 25. It tests the modular and matching stages with the area filters bypassed. Perturbing one residue or deleting the mask list must fail. The code checks coverage of the positive example cell by cell.
+## Why the constants apply on the entire tail
+The inequalities on d use d ≥ 2048. The fixed rational powers below 1 decrease, and factors d·r^{d} decrease when (1 + 1/2048)r < 1. For terms involving t = ⌊d/3⌋ take the first d of each residue modulo 3. The two decreasing ratios per three steps are bounded by
+= (1 + 1/682)(3/4)³(3/2),       (1 + 3/2048)(9/8)³(2/3).
+Both are less than 1. This covers the two exponential errors of Section 11. The other tail comparisons follow by direct monotonicity. The code uses rational series bounds for the few fixed logarithms and exponentials. The threshold is sufficient and has not been optimized.
+## What remains
+The sharp first nonbinary count is only a local feature of the attainable counts. Theorem A leaves open the location of much later gaps. Theorem B restricts denominators at a larger exponential scale. Extending this to a cutoff estimate would require another argument, for example an obstruction to realizing certain counts with only denominators supported on 2 and 3.
+We obtain no new upper bound and leave both the d + 1 prime question of Section 19 and the limiting exponent open. The written arguments, including the completeness of the geometric reductions, require mathematical review.

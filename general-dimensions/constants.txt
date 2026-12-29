@@ -1,0 +1,9 @@
+Sections 1-5: fixed inequalities checked
+Sections 6-8: jump excluded, excess loss <= 131309/80000
+Sections 9-11: d mod 3 = 2 checked at 2048 tail ratios < 1
+Sections 9-11: d mod 3 = 0 checked at 2049 tail ratios < 1
+Sections 9-11: d mod 3 = 1 checked at 2050 tail ratios < 1
+Sections 12-14: small residual volumes and equality cases checked
+Cell controls 2..6 and congruence controls 2..4096 passed
+Endpoint checks complete. No claim of formal verification.
+Section 15: numerator congruence controls passed

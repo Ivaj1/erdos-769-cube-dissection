@@ -1,0 +1,3 @@
+Checked 1268 integer identities.
+Labelled matches verified [((8, 5), 512), ((10, 5), 1088064), ((10, 7), 44544)]
+Total 1133120 unmatched 0
